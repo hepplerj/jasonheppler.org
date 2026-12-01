@@ -111,4 +111,4 @@ function createASnowflake(is_first) {
   return snowflakeElement;
 }
 
-window.onload = init;
+window.addEventListener("load", init);
