@@ -1,0 +1,56 @@
+{{ define "main" }}
+<h1>About</h1>
+
+<div class="lm-prose lm-about-body">
+  {{ .Content }}
+</div>
+
+{{ $posts := where site.RegularPages "Section" "in" (slice "blog" "microblog") }}
+{{ $wordCount := 0 }}
+{{ range $posts }}{{ $wordCount = add $wordCount .WordCount }}{{ end }}
+{{ $postCount := len $posts }}
+{{ $firstYear := (index (last 1 $posts) 0).Date.Year }}
+{{ $yearsActive := sub now.Year $firstYear | add 1 }}
+
+<h2>Stats</h2>
+<dl class="tt-frontmatter">
+  <dt>years</dt><dd>{{ $yearsActive }} writing here</dd>
+  <dt>posts</dt><dd>{{ $postCount | lang.FormatNumberCustom 0 }}</dd>
+  <dt>words</dt><dd>{{ div $wordCount 1000 | lang.FormatNumberCustom 0 }}k</dd>
+  <dt>links</dt><dd>{{ len (where (where site.RegularPages "Section" "microblog") ".Params.external" "ne" nil) | lang.FormatNumberCustom 0 }} shared</dd>
+  <dt>topics</dt><dd>{{ len site.Taxonomies.tags }}</dd>
+</dl>
+
+<h2>Connect</h2>
+<ul class="tt-inline">
+      {{ with site.Params.Author.email }}<li>[<a class="lm-email-link" data-name="{{ index (split . "@") 0 }}" data-domain="{{ index (split . "@") 1 }}">Email</a>]</li>{{ end }}
+      {{ with site.Params.social.bluesky }}<li>[<a href="{{ . }}">Bluesky</a>]</li>{{ end }}
+      {{ with site.Params.social.mastodon }}<li>[<a href="{{ . }}" rel="me">Mastodon</a>]</li>{{ end }}
+      <li>[<a href="https://github.com/hepplerj">GitHub</a>]</li>
+      {{ with site.Params.social.linkedin }}<li>[<a href="{{ . }}">LinkedIn</a>]</li>{{ end }}
+      {{ with site.Params.social.microblog }}<li>[<a href="{{ . }}">Micro.blog</a>]</li>{{ end }}
+      {{ with site.Params.social.google_scholar }}<li>[<a href="{{ . }}">Google Scholar</a>]</li>{{ end }}
+      {{ with site.Params.social.knowledge_commons }}<li>[<a href="{{ . }}">Knowledge Commons</a>]</li>{{ end }}
+      {{ with site.Params.social.orcid }}<li>[<a href="{{ . }}">ORCID</a>]</li>{{ end }}
+      {{ with site.Params.social.zotero }}<li>[<a href="{{ . }}">Zotero</a>]</li>{{ end }}
+      <li>[<a href="https://www.tackandink.org/">Newsletter</a>]</li>
+    </ul>
+<h2>Slash Pages</h2>
+<ul class="tt-inline">
+      <li>[<a href="/now/">/now</a>]</li>
+      <li>[<a href="/nope/">/nope</a>]</li>
+      <li>[<a href="/uses/">/uses</a>]</li>
+      <li>[<a href="/blogroll/">/blogroll</a>]</li>
+    </ul>
+<h2>Pages + Feeds</h2>
+<ul class="tt-inline">
+      <li>[<a href="/courses/">Teaching</a>]</li>
+      <li>[<a href="/office-hours/">Office Hours</a>]</li>
+      <li>[<a href="/tweets/">Twitter archive</a>]</li>
+      <li>[<a href="/norwegian/">Norwegian resources</a>]</li>
+      <li>[<a href="/colophon/">Colophon</a>]</li>
+      <li>[<a href="/feed.xml">RSS</a>]</li>
+      <li>[<a href="/feed.json">JSON Feed</a>]</li>
+    </ul>
+
+{{ end }}

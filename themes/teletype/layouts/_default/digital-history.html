@@ -1,0 +1,17 @@
+{{ define "main" }}
+<h1>Digital History</h1>
+<div class="lm-prose">{{ .Content }}</div>
+
+<h2>Featured</h2>
+<ul class="tt-projects">
+  <li>[<a href="https://governingground.org">Governing Ground</a>]<br><span class="tt-dim">A digital history of the Sagebrush Rebellions: the recurring movements, from the 1930s to the present, over the transfer, ownership, and control of federal lands.</span></li>
+  <li>[<a href="https://westward.jasonheppler.org">Westward</a>]<br><span class="tt-dim">An endless scroll of public-domain photographs of the American West drawn from public repositories.</span></li>
+</ul>
+
+<h2>Projects</h2>
+<ul class="tt-projects">
+  {{- range where hugo.Data.dh_projects "title" "ne" "Westward" }}
+  <li>[<a href="{{ .url }}">{{ .title }}</a>]{{ with .desc }}<br><span class="tt-dim">{{ . }}</span>{{ end }}</li>
+  {{- end }}
+</ul>
+{{ end }}

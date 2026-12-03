@@ -1,0 +1,29 @@
+{{ define "main" }}
+<article class="lm-article ba-essay h-entry">
+  <header class="tt-post-head">
+    <h1 class="p-name">{{ .Title }}</h1>
+    <p class="tt-dim tt-post-date">{{ .Date.Format "January 2, 2006" }}</p>
+    {{ with .Params.lede }}<p class="tt-lede">{{ . }}</p>{{ end }}
+  </header>
+
+  {{ with .Params.hero }}
+  <figure class="lm-article-lead ba-hero">
+    <img src="/assets/images/{{ . }}" alt="{{ $.Params.hero_alt | default $.Title }}" loading="lazy" decoding="async">
+  </figure>
+  {{ else }}
+  {{ with .Params.image }}
+  <figure class="lm-article-lead">
+    <img src="/assets/images/{{ . }}" alt="{{ $.Title }}" loading="lazy" decoding="async">
+  </figure>
+  {{ end }}
+  {{ end }}
+
+  <div class="lm-prose e-content">
+    {{ .Content }}
+  </div>
+
+  {{ partial "tt/post-foot.html" . }}
+
+  <a href="https://brid.gy/publish/bluesky" class="u-syndication" hidden></a>
+</article>
+{{ end }}

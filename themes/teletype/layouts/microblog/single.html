@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="lm-article h-entry">
+  <header class="tt-post-head">
+    <h1 class="p-name">{{ .Title }}</h1>
+    <p class="tt-dim tt-post-date">{{ .Date.Format "January 2, 2006" }}</p>
+  </header>
+
+  <div class="lm-prose e-content">
+    {{ .Content }}
+    {{ with .Params.external }}
+    <p class="lm-link-out">&rarr; <a class="u-bookmark-of" href="{{ . }}">{{ strings.TrimPrefix "www." (urls.Parse .).Host }}</a></p>
+    {{ end }}
+  </div>
+
+  {{ partial "tt/post-foot.html" . }}
+
+  <a href="https://brid.gy/publish/bluesky" class="u-syndication" hidden></a>
+</article>
+{{ end }}

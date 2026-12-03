@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Locale | default "en" }}">
+<head>
+  {{ partial "min/head.html" . }}
+  {{ $ba := resources.Get "stylesheets/bluestem.css" | resources.Minify | resources.Fingerprint "sha512" }}
+  <link rel="stylesheet" href="{{ $ba.RelPermalink }}">
+  {{ $tt := resources.Get "stylesheets/teletype.css" | resources.Minify | resources.Fingerprint "sha512" }}
+  <link rel="stylesheet" href="{{ $tt.RelPermalink }}">
+</head>
+<body class="bf">
+  {{ partial "sb-header.html" . }}
+  <main class="tt-home">
+    <h1>About</h1>
+    <p>Jason A. Heppler writes about the environmental history of the North American West and Great Plains, political economy, technology, and the politics of land.</p>
+    <p>He is senior developer-scholar at the [<a href="https://rrchnm.org">Roy Rosenzweig Center for History and New Media</a>] and [<a href="https://historyarthistory.gmu.edu/people/jheppler">Adjunct Professor of History</a>] at George Mason University, and an Affiliate Fellow at the [<a href="https://plains.unl.edu">Center for Great Plains Studies</a>] at the University of Nebraska-Lincoln.</p>
+    <p>Reach out by [<a data-name="jason" data-domain="jasonheppler.org">email</a>] or read the [<a href="https://jasonheppler.org/files/jah-cv.pdf">full CV</a>].</p>
+
+    <h2>Books</h2>
+    <ul class="tt-ledger">
+      {{- range sort (where site.RegularPages "Section" "publications") "Params.year" "desc" }}
+      <li><span class="tt-dim">{{ .Params.year }}</span><span>[<a href="{{ .RelPermalink }}">{{ .Title }}</a>]</span></li>
+      {{- end }}
+    </ul>
+
+    <h2>Recent writing</h2>
+    <ul class="tt-ledger">
+      {{- range first 5 (where site.RegularPages "Section" "blog") }}
+      <li><span class="tt-dim">{{ .Date.Format "2006-01-02" }}</span><span>[<a href="{{ .RelPermalink }}">{{ .Title }}</a>]</span></li>
+      {{- end }}
+    </ul>
+
+    <h2>Elsewhere</h2>
+    <ul>
+      {{ with site.Params.social.bluesky }}<li>[<a href="{{ . }}">Bluesky</a>]</li>{{ end }}
+      {{ with site.Params.social.microblog }}<li>[<a href="{{ . }}">micro.blog</a>]</li>{{ end }}
+      {{ with site.Params.social.mastodon }}<li>[<a href="{{ . }}" rel="me">Mastodon</a>]</li>{{ end }}
+      {{ with site.Params.social.github }}<li>[<a href="{{ . }}">GitHub</a>]</li>{{ end }}
+      {{ with site.Params.social.google_scholar }}<li>[<a href="{{ . }}">Google Scholar</a>]</li>{{ end }}
+      {{ with site.Params.social.orcid }}<li>[<a href="{{ . }}">ORCID</a>]</li>{{ end }}
+    </ul>
+  </main>
+  {{ partial "sb-footer.html" . }}
+  {{ partial "min/scripts.html" . }}
+</body>
+</html>

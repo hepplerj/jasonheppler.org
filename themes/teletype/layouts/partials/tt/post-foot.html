@@ -1,0 +1,25 @@
+  <footer class="tt-post-foot">
+    <p class="tt-divider" aria-hidden="true">~*~</p>
+    {{ partial "tt/frontmatter.html" . }}
+    <p>Written by Jason A. Heppler, environmental &amp; digital historian. {{ with site.Params.social.bluesky }}[<a href="{{ . }}">Bluesky</a>]{{ end }} {{ with site.Params.social.mastodon }}[<a href="{{ . }}" rel="me">Mastodon</a>]{{ end }}</p>
+    {{ $grams := div (add (mul .WordCount 7.0) 30000.0) 2000000.0 }}
+    <p class="tt-dim">This page weighs about {{ printf "%.3f" $grams }}g CO2 per visit. [<a href="/low-impact/">low impact</a>]</p>
+
+    {{ $pages := where site.RegularPages "Section" .Section }}
+    <h2>More</h2>
+    <ul class="tt-ledger">
+      {{ with $pages.Next . }}<li><span class="tt-dim">&larr; newer</span><span>[<a href="{{ .RelPermalink }}">{{ .Title }}</a>]</span></li>{{ end }}
+      {{ with $pages.Prev . }}<li><span class="tt-dim">older &rarr;</span><span>[<a href="{{ .RelPermalink }}">{{ .Title }}</a>]</span></li>{{ end }}
+    </ul>
+
+    {{ $pool := where (where site.RegularPages "Section" "in" (slice "blog" "microblog")) "RelPermalink" "ne" .RelPermalink }}
+    {{ $related := slice }}
+    {{ with .Params.tags }}{{ $related = (where $pool ".Params.tags" "intersect" .).ByDate.Reverse }}{{ end }}
+    {{ $related = first 3 $related }}
+    {{ with $related }}
+    <h2>Related</h2>
+    <ul class="tt-ledger">
+      {{ range . }}<li><span class="tt-dim">{{ .Date.Format "2006-01-02" }}</span><span>[<a href="{{ .RelPermalink }}">{{ .Title }}</a>]</span></li>{{ end }}
+    </ul>
+    {{ end }}
+  </footer>

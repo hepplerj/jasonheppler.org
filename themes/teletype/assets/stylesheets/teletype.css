@@ -1,0 +1,140 @@
+/* Teletype: everything is a monospace text file. Loaded after bluestem.css; overrides only. */
+:root {
+  color-scheme: light dark;
+  --tt-gray: oklch(65% 0.01 286);
+  --tt-bg: #f7f7f8;
+  --tt-fg: color-mix(in srgb, black 95%, var(--tt-gray));
+  --tt-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+:root[data-theme="dark"] { --tt-bg: #151516; --tt-fg: color-mix(in srgb, white 80%, var(--tt-gray)); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --tt-bg: #151516; --tt-fg: color-mix(in srgb, white 80%, var(--tt-gray)); }
+}
+
+html, body.bf { background: var(--tt-bg) !important; color: var(--tt-fg) !important; }
+body.bf { padding: 40px; margin: 0; -webkit-font-smoothing: antialiased; }
+/* ponytail: blanket !important flattens bluestem's type scale; scope it down if a page needs real hierarchy */
+body.bf, body.bf * {
+  font-family: var(--tt-mono) !important;
+  font-size: 12px !important;
+  line-height: 20px !important;
+  letter-spacing: 0 !important;
+  color: inherit;
+}
+::selection { background: #ff0; color: #000; }
+
+body.bf a { color: inherit !important; text-decoration: underline; text-underline-offset: 2px; }
+body.bf a:hover { background: var(--tt-fg); color: var(--tt-bg) !important; text-decoration: none; }
+
+/* Single 560px column, left aligned, like a file */
+body.bf main, .sb-main, .sb-main.sb-wide, .tt-home { max-width: 560px !important; margin: 0 !important; padding: 0 !important; }
+body.bf img { max-width: 100%; height: auto; filter: grayscale(1); }
+
+body.bf h1, body.bf h2, body.bf h3, body.bf h4 { font-weight: 700 !important; text-transform: uppercase; margin: 20px 0 !important; }
+body.bf h1::before { content: "# "; color: var(--tt-gray); }
+body.bf h2::before { content: "## "; color: var(--tt-gray); }
+body.bf h3::before { content: "### "; color: var(--tt-gray); }
+body.bf p { margin: 0 0 20px !important; }
+body.bf ul { list-style: none; padding: 0; margin: 0 0 20px; }
+body.bf ul > li::before { content: "- "; }
+body.bf hr { border: 0; text-align: left; }
+body.bf hr::after { content: "~*~"; }
+body.bf blockquote { border-left: 0; margin: 0 0 20px; padding-left: 2ch; }
+body.bf blockquote::before { content: "> "; float: left; margin-left: -2ch; color: var(--tt-gray); }
+body.bf code, body.bf pre { background: none !important; }
+body.bf em, body.bf i { font-style: italic; }
+
+/* Header: three plain lines and a link list */
+.tt-header { display: flex; flex-direction: column; margin-bottom: 20px; max-width: 560px; }
+.tt-masthead { display: flex; justify-content: space-between; gap: 2ch; }
+.tt-brand { text-decoration: none !important; font-weight: 700 !important; padding-right: .75ch; }
+.tt-cursor { animation: tt-flash 1s infinite; }
+@keyframes tt-flash { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+.tt-nav { display: flex; flex-wrap: wrap; gap: 0 1ch; margin-top: 20px; }
+body.bf .tt-divider { margin: 40px 0 0 !important; }
+/* Theme toggle: one circle beside the tagline; half / empty / full = system / light / dark (bluestem shows the matching .lm-ic-*) */
+.tt-tagline { display: inline-flex; align-items: center; gap: 1ch; }
+body.bf .tt-tagline .lm-theme { all: unset; cursor: pointer; display: inline-flex; color: inherit; }
+body.bf .tt-tagline .lm-theme svg { width: 12px; height: 12px; }
+body.bf .tt-tagline .lm-theme:hover { opacity: .6; }
+body.bf .tt-tagline .lm-theme:focus-visible { outline: 1px solid var(--tt-fg); outline-offset: 2px; }
+body.bf .tt-dim, body.bf time { color: var(--tt-gray); }
+
+.tt-footer { margin-top: 60px; padding-top: 20px; max-width: 560px; }
+.tt-footer::before { content: "----"; display: block; margin-bottom: 20px; color: var(--tt-gray); }
+body.bf .tt-colophon { color: var(--tt-gray); }
+
+@media (prefers-reduced-motion: reduce) { .tt-cursor { animation: none; } }
+@media (max-width: 600px) { body.bf { padding: 20px; } }
+
+/* Flatten bluestem furniture: no drop caps, rules, pills, boxes */
+body.bf *::first-letter { all: unset !important; }
+body.bf * { border-color: transparent !important; border-radius: 0 !important; box-shadow: none !important; }
+body.bf input, body.bf button:not(.lm-theme) { background: none !important; color: inherit !important; padding: 0 !important; }
+body.bf input { border-bottom: 1px dashed var(--tt-gray) !important; }
+.lm-chip::before { content: "["; } .lm-chip::after { content: "]"; }
+.lm-chip.on { font-weight: 700 !important; }
+.lm-chip.on::before { content: "[*"; }
+body.bf header:not(.tt-header), body.bf .sb-main > * { margin-top: 0; padding-top: 0; }
+
+/* Ledger: date column + title, aligned on the monospace grid */
+body.bf .tt-ledger li { display: grid; grid-template-columns: 12ch 1fr; }
+body.bf .tt-ledger li::before { content: none; }
+
+/* ---- Essay: front matter header, plain body, text footer ---- */
+body.bf .tt-post-head h1 { margin-top: 0 !important; }
+body.bf .tt-lede { font-style: italic; }
+.tt-frontmatter { display: grid; grid-template-columns: 12ch 1fr; margin: 0 0 40px; }
+.tt-frontmatter::before, .tt-frontmatter::after { content: "---"; grid-column: 1 / -1; color: var(--tt-gray); }
+body.bf .tt-frontmatter dt { color: var(--tt-gray); font-weight: 400 !important; }
+.tt-frontmatter dt::after { content: ":"; }
+.tt-frontmatter dd { margin: 0; }
+/* Bracket links inside prose, like the rest of the site */
+.lm-prose a:not(.footnote-ref):not(.footnote-backref)::before { content: "["; }
+.lm-prose a:not(.footnote-ref):not(.footnote-backref)::after { content: "]"; }
+/* Footnote refs as [^n] */
+body.bf .lm-prose sup { vertical-align: baseline; }
+.lm-prose .footnote-ref::before { content: "[^"; }
+.lm-prose .footnote-ref::after { content: "]"; }
+body.bf .footnotes hr::after { content: "[^]"; color: var(--tt-gray); }
+body.bf .footnotes ol { padding-left: 4ch; }
+/* Callouts and figures sit flat on the page */
+body.bf .lm-prose aside { background: none !important; padding: 0 0 0 2ch !important; margin: 0 0 20px !important; border-left: 1px solid var(--tt-gray) !important; }
+body.bf .lm-prose figure { margin: 0 0 20px !important; text-align: left; }
+body.bf .lm-prose figure img { margin: 0 !important; }
+body.bf figcaption { color: var(--tt-gray); text-align: left !important; }
+body.bf figcaption::before { content: "^ "; }
+.tt-post-foot { margin-top: 40px; }
+.tt-post-foot .tt-divider { margin: 0 0 20px !important; }
+body.bf figcaption p { display: inline; margin: 0 !important; }
+
+/* ---- Publications + About ---- */
+body.bf .tt-ledger-year li { grid-template-columns: 6ch 1fr; margin-bottom: 10px; }
+body.bf ul.tt-inline { display: flex; flex-wrap: wrap; gap: 0 1ch; }
+body.bf ul.tt-inline > li::before { content: none; }
+body.bf img.tt-cover { display: block; width: 160px; margin: 0 0 20px; }
+
+/* ---- Bookshelf + Digital History ---- */
+body.bf .tt-book summary { cursor: pointer; list-style: none; }
+body.bf .tt-book summary::-webkit-details-marker { display: none; }
+body.bf .tt-book summary::after { content: " +"; color: var(--tt-gray); }
+body.bf .tt-book[open] summary::after { content: " -"; }
+body.bf .tt-book[open] { margin-bottom: 10px; }
+body.bf .tt-projects li { margin-bottom: 10px; padding-left: 2ch; text-indent: -2ch; }
+body.bf .tt-projects li .tt-dim { display: inline-block; text-indent: 0; }
+body.bf .tt-post-foot .tt-frontmatter { margin-bottom: 20px; }
+body.bf .tt-post-head h1 { margin-bottom: 0 !important; }
+
+/* ---- Archive: ledger rows (date · title · type); only the title inverts on hover ---- */
+body.bf .lm-archive-row, body.bf .lm-row {
+  display: grid; grid-template-columns: 12ch 1fr auto; gap: 0 2ch;
+  padding: 0 !important; text-decoration: none !important;
+}
+body.bf .lm-row { grid-template-columns: 12ch 1fr; }
+body.bf .lm-row-date { order: -1; color: var(--tt-gray) !important; }
+body.bf .lm-archive-row:hover, body.bf .lm-row:hover { background: none; color: inherit !important; }
+body.bf .lm-archive-row-meta { display: contents; }
+body.bf .lm-archive-date { order: -1; }
+body.bf .lm-archive-row-title, body.bf .lm-row-title { justify-self: start; text-decoration: underline; text-underline-offset: 2px; }
+body.bf .lm-archive-row:hover .lm-archive-row-title, body.bf .lm-row:hover .lm-row-title { background: var(--tt-fg); color: var(--tt-bg) !important; text-decoration: none; }
+body.bf .lm-archive-date, body.bf .lm-type, body.bf .lm-archive-row-source { color: var(--tt-gray) !important; text-transform: lowercase; }

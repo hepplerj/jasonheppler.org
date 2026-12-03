@@ -1,0 +1,9 @@
+{{ $p := . }}
+    <dl class="tt-frontmatter">
+      <dt>type</dt><dd><a href="/archive/">{{ if eq .Section "blog" }}essay{{ else }}microblog{{ end }}</a></dd>
+      <dt>date</dt><dd><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></dd>
+      <dt>author</dt><dd class="p-author">Jason A. Heppler</dd>
+      {{ if eq .Section "blog" }}<dt>read</dt><dd>{{ .ReadingTime }} min</dd>{{ end }}
+      {{ with .Params.published_in }}<dt>first_in</dt><dd>{{ with $p.Params.published_in_url }}[<a href="{{ . }}">{{ $p.Params.published_in }}</a>]{{ else }}{{ . }}{{ end }}</dd>{{ end }}
+      {{ with .Params.tags }}<dt>tags</dt><dd>{{ range . }}[<a href="/tags/{{ . | urlize }}/">{{ . | urlize }}</a>] {{ end }}</dd>{{ end }}
+    </dl>

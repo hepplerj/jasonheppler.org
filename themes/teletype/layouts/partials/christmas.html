@@ -1,0 +1,13 @@
+{{/* Seasonal snow — include/remove in min/head.html each December. */}}
+{{ $snow := resources.Get "javascripts/snow.js" | resources.Minify | resources.Fingerprint "sha512" }}
+<script src="{{ $snow.RelPermalink }}" async></script>
+<style>
+.snowflake{position:absolute;z-index:9999;top:-100px;width:1em;height:1em;text-align:center;color:#fff;font-size:16px;text-shadow:rgba(0,0,0,.7) 1px 1px 2px;pointer-events:none;animation-iteration-count:infinite,20;animation-timing-function:linear,ease-in}
+.snowflake span{position:absolute;display:block;width:1em;height:1em;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out;transform-origin:50% -100%}
+.snowflake.tiny{font-size:.5em}.snowflake.small{font-size:1em}.snowflake.medium{font-size:2em}.snowflake.large{font-size:3em}.snowflake.massive{font-size:7em}
+@keyframes fade{0%,85%{opacity:1}100%{opacity:0}}
+@keyframes drop{0%{transform:translate(0,-50px)}100%{transform:translate(0,650px)}}
+@keyframes clockwiseSpin{0%{transform:rotate(-50deg)}100%{transform:rotate(50deg)}}
+@keyframes counterclockwiseSpin{0%{transform:rotate(50deg)}100%{transform:rotate(-50deg)}}
+@media (prefers-reduced-motion:reduce){.snowflake{display:none}}
+</style>

@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{ if .Params.image }}
+<p class="tt-dim">[<a href="/publications/">&larr; Publications</a>]</p>
+<h1>{{ .Title }}</h1>
+<img class="tt-cover" src="/assets/images/{{ .Params.image }}" alt="Cover of {{ .Title }}" loading="lazy" decoding="async">
+<dl class="tt-frontmatter">
+  {{ with .Params.author }}<dt>author</dt><dd>{{ . }}</dd>{{ end }}
+  {{ with .Params.publisher }}<dt>publisher</dt><dd>{{ . }}</dd>{{ end }}
+  {{ with .Params.year }}<dt>year</dt><dd>{{ . }}</dd>{{ end }}
+  {{ with .Params.isbn_paperback }}<dt>paperback</dt><dd>{{ . }}</dd>{{ end }}
+  {{ with .Params.isbn_hardcover }}<dt>hardcover</dt><dd>{{ . }}</dd>{{ end }}
+  {{ with .Params.isbn_ebook }}<dt>ebook</dt><dd>{{ . }}</dd>{{ end }}
+  {{ if .Params.purchase_links }}<dt>buy</dt><dd>{{ range .Params.purchase_links }}[<a href="{{ .url }}">{{ .name }}</a>] {{ end }}</dd>{{ end }}
+  {{ with .Params.library_link }}{{ if .url }}<dt>borrow</dt><dd>[<a href="{{ .url }}">{{ .name | default "Find in a library" }}</a>]</dd>{{ end }}{{ end }}
+</dl>
+
+<div class="lm-prose">{{ .Content }}</div>
+
+{{ with .Params.endorsements }}
+<h2>Praise</h2>
+{{ range . }}
+<blockquote><p>&ldquo;{{ .quote }}&rdquo;</p><p class="tt-dim">&mdash; {{ .author }}</p></blockquote>
+{{ end }}
+{{ end }}
+
+{{ with .Params.reviews }}
+<h2>Reviews</h2>
+{{ range . }}
+{{ $pub := .publication }}{{ $url := .url }}
+<blockquote>{{ with .quote }}<p>&ldquo;{{ . }}&rdquo;</p>{{ end }}<p class="tt-dim">&mdash; {{ .author }}{{ with $pub }}, {{ if $url }}[<a href="{{ $url }}">{{ . }}</a>]{{ else }}{{ . }}{{ end }}{{ end }}</p></blockquote>
+{{ end }}
+{{ end }}
+
+{{ else }}
+<h1>{{ .Title }}</h1>
+<div class="lm-prose">{{ .Content }}</div>
+{{ end }}
+{{ end }}

@@ -1,0 +1,34 @@
+{{ define "main" }}
+<h1>Publications</h1>
+<p class="tt-inline">[<a href="#books">Books</a>] [<a href="#articles">Articles &amp; Chapters</a>] [<a href="#essays">Essays</a>] [<a href="/files/jah-cv.pdf">Full CV</a>]</p>
+
+<h2 id="books">Books</h2>
+<ul class="tt-ledger tt-ledger-year">
+  {{- range where .Pages.ByDate.Reverse ".Params.image" "ne" nil }}
+  <li><span class="tt-dim">{{ .Params.year }}</span><span>[<a href="{{ .RelPermalink }}">{{ .Title }}</a>]<br><span class="tt-dim">{{ .Params.publisher }}</span></span></li>
+  {{- end }}
+</ul>
+
+{{ with hugo.Data.essays_criticism }}
+{{ $all := where . "published" "ne" false }}
+{{ $articles := where $all "type" "in" (slice "Article" "Chapter") }}
+{{ if $articles }}
+<h2 id="articles">Articles &amp; Book Chapters</h2>
+<ul class="tt-ledger tt-ledger-year">
+  {{- range sort $articles "year" "desc" }}
+  <li><span class="tt-dim">{{ .year }}</span><span>{{ with .coauthor }}With {{ . }}. {{ end }}{{ if .url }}[<a href="{{ .url }}">{{ .title }}</a>]{{ else }}&ldquo;{{ .title }}&rdquo;{{ end }}{{ with .publication }} <em>{{ . }}</em>{{ end }}{{ with .note }} <span class="tt-dim">{{ . }}</span>{{ end }}</span></li>
+  {{- end }}
+</ul>
+{{ end }}
+
+{{ $essays := where $all "type" "in" (slice "Essay" "Review") }}
+{{ if $essays }}
+<h2 id="essays">Essays &amp; Criticism</h2>
+<ul class="tt-ledger tt-ledger-year">
+  {{- range sort $essays "year" "desc" }}
+  <li><span class="tt-dim">{{ .year }}</span><span>{{ with .coauthor }}With {{ . }}. {{ end }}{{ if .url }}[<a href="{{ .url }}">{{ .title }}</a>]{{ else }}&ldquo;{{ .title }}&rdquo;{{ end }}{{ with .publication }} <em>{{ . }}</em>{{ end }}</span></li>
+  {{- end }}
+</ul>
+{{ end }}
+{{ end }}
+{{ end }}

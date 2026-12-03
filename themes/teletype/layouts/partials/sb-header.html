@@ -1,0 +1,18 @@
+<header class="tt-header">
+  <div class="tt-masthead">
+    <a href="/" class="tt-brand">JASON A. HEPPLER <span class="tt-cursor" aria-hidden="true">█</span></a>
+    <span class="tt-tagline">WRITER AND HISTORIAN
+      <button type="button" class="lm-theme" aria-label="Switch color theme (system, light, dark)" title="Theme: system / light / dark">
+        <svg class="lm-ic-auto" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor"/><path d="M6 1a5 5 0 0 0 0 10z" fill="currentColor"/></svg>
+        <svg class="lm-ic-light" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor"/></svg>
+        <svg class="lm-ic-dark" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="currentColor" stroke="currentColor"/></svg>
+      </button>
+    </span>
+  </div>
+  <nav class="tt-nav" id="lmNav">
+    {{- range slice (slice "Writing" "/archive/") (slice "Digital History" "/research/") (slice "Publications" "/publications/") (slice "Bookshelf" "/books/") (slice "About" "/about/") }}
+    <span>[<a href="{{ index . 1 }}">{{ index . 0 }}</a>]</span>
+    {{- end }}
+  </nav>
+  <p class="tt-divider" aria-hidden="true">~*~</p>
+</header>
