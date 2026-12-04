@@ -31,9 +31,9 @@
 
 {{ if gt $paginator.TotalPages 1 }}
 <nav class="lm-pager" aria-label="Microblog pages">
-  {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}" class="lm-pager-link">&larr; Newer</a>{{ else }}<span class="lm-pager-link lm-pager-off">&larr; Newer</span>{{ end }}
+  {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}" class="lm-pager-link" rel="prev">&larr; Newer</a>{{ else }}<span class="lm-pager-link lm-pager-off">&larr; Newer</span>{{ end }}
   <span class="lm-pager-count">{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
-  {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}" class="lm-pager-link">Older &rarr;</a>{{ else }}<span class="lm-pager-link lm-pager-off">Older &rarr;</span>{{ end }}
+  {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}" class="lm-pager-link" rel="next">Older &rarr;</a>{{ else }}<span class="lm-pager-link lm-pager-off">Older &rarr;</span>{{ end }}
 </nav>
 {{ end }}
 {{ end }}

@@ -43,6 +43,7 @@ outputs:
     - RSS
     - JSONFeed
     - JSON
+    - Markdown
   page:
     - HTML
   section:
@@ -66,11 +67,20 @@ markup:
     codeFences: false
 
 mediaTypes:
+  "text/markdown":
+    suffixes:
+      - md
   "application/feed+json":
     suffixes:
       - json
 
 outputFormats:
+  # Plain-Markdown copies of posts (/…/slug/index.md) and /index.md; adapted from
+  # Manton Reece's "Markdown everywhere!" Micro.blog plugin (MIT)
+  Markdown:
+    mediaType: "text/markdown"
+    baseName: index
+    isPlainText: true
   RSS:
     mediatype: application/rss
     baseName: feed
@@ -79,6 +89,15 @@ outputFormats:
     baseName: feed
     isPlainText: true
     notAlternative: false
+
+# Markdown output only for essays and microblog posts
+cascade:
+  - target:
+      path: "{/blog/**,/microblog/**}"
+      kind: page
+    outputs:
+      - HTML
+      - Markdown
 
 sitemap:
   changefreq: weekly

@@ -42,50 +42,7 @@
 
   {{ partial "min/author-card.html" . }}
 
-  {{ $pages := where site.RegularPages "Section" "blog" }}
-  {{ $prev := $pages.Prev . }}
-  {{ $next := $pages.Next . }}
-  {{ if or $prev $next }}
-  <nav class="lm-prevnext">
-    {{ with $prev }}
-    <a href="{{ .RelPermalink }}" class="lm-prevnext-item">
-      <span class="lm-prevnext-label">&larr; Previous</span>
-      <span class="lm-prevnext-title">{{ .Title }}</span>
-    </a>
-    {{ else }}<span></span>{{ end }}
-    {{ with $next }}
-    <a href="{{ .RelPermalink }}" class="lm-prevnext-item lm-prevnext-next">
-      <span class="lm-prevnext-label">Next &rarr;</span>
-      <span class="lm-prevnext-title">{{ .Title }}</span>
-    </a>
-    {{ else }}<span></span>{{ end }}
-  </nav>
-  {{ end }}
-
-  {{ $pool := where (where site.RegularPages "Section" "in" (slice "blog" "microblog")) "RelPermalink" "ne" .RelPermalink }}
-  {{ $related := slice }}
-  {{ with .Params.tags }}
-    {{ $related = (where $pool ".Params.tags" "intersect" .).ByDate.Reverse }}
-  {{ end }}
-  {{ $related = first 3 $related }}
-  {{ if lt (len $related) 3 }}
-    {{ range first 8 $pool.ByDate.Reverse }}
-      {{ if and (lt (len $related) 3) (not (in $related .)) }}{{ $related = $related | append . }}{{ end }}
-    {{ end }}
-  {{ end }}
-  {{ with $related }}
-  <section class="lm-related">
-    <p class="lm-label">Related reading</p>
-    <div class="lm-related-grid">
-      {{ range . }}
-      <a href="{{ .RelPermalink }}" class="lm-related-item">
-        <span class="lm-related-title">{{ .Title }}</span>
-        <time class="lm-related-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
-      </a>
-      {{ end }}
-    </div>
-  </section>
-  {{ end }}
+  {{ partial "min/post-nav.html" . }}
 
   <a href="https://brid.gy/publish/bluesky" class="u-syndication" hidden></a>
 </article>

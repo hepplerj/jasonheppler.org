@@ -117,6 +117,13 @@ function initSearch(userConfig = {}) {
       return;
     }
 
+    // Vim-style: bare '/' opens search
+    if (event.key === '/' && !searchVisible && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      event.preventDefault();
+      openSearch();
+      return;
+    }
+
     if (event.key === 'Escape' && searchVisible) { closeSearch(); return; }
 
     if (event.key === 'Enter' && searchVisible) {
@@ -190,7 +197,7 @@ function initSearch(userConfig = {}) {
       <li>
         <a href="${escapeHtml(item.permalink)}" tabindex="0">
           <span class="title">${escapeHtml(item.title)}</span>
-          <span class="meta"><span class="sc">${escapeHtml(item.section)}</span> &mdash; ${escapeHtml(item.date)}</span>
+          <span class="meta"><span class="sc">${escapeHtml(item.section)}</span>${item.date ? ` &mdash; ${escapeHtml(item.date)}` : ''}</span>
           ${item.desc ? `<span class="desc">${escapeHtml(item.desc)}</span>` : ''}
         </a>
       </li>
