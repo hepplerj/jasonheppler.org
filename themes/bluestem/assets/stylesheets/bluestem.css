@@ -1931,6 +1931,11 @@ a {
   color: var(--muted);
 }
 
+/* Goldmark opens footnotes with an <hr>; the border-top above already draws the rule */
+.lm-prose .footnotes > hr {
+  display: none;
+}
+
 .lm-prose .footnotes ol {
   padding-left: 1.2em;
 }
