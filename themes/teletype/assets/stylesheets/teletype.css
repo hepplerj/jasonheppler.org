@@ -138,3 +138,28 @@ body.bf .lm-archive-date { order: -1; }
 body.bf .lm-archive-row-title, body.bf .lm-row-title { justify-self: start; text-decoration: underline; text-underline-offset: 2px; }
 body.bf .lm-archive-row:hover .lm-archive-row-title, body.bf .lm-row:hover .lm-row-title { background: var(--tt-fg); color: var(--tt-bg) !important; text-decoration: none; }
 body.bf .lm-archive-date, body.bf .lm-type, body.bf .lm-archive-row-source { color: var(--tt-gray) !important; text-transform: lowercase; }
+
+/* Vim easter egg message box (created by hepp.js); beats the blanket pre/border rules above */
+body.bf .vim-msg {
+  background: var(--tt-bg) !important;
+  border: 1px solid var(--tt-fg) !important;
+  padding: 10px 2ch !important;
+  font-size: 12px !important; line-height: 20px !important;
+  box-shadow: 4px 4px 0 var(--tt-fg) !important;
+}
+
+/* Search overlay (⌘K or /): a plain text box, inverted selection like links */
+body.bf #fastSearch { background: color-mix(in srgb, var(--tt-bg) 70%, transparent); }
+body.bf .fast-search-box { max-width: 560px; background: var(--tt-bg); border: 1px solid var(--tt-fg); border-radius: 0; box-shadow: none; }
+body.bf #searchInput { padding: 10px 2ch; color: var(--tt-fg); border-bottom: 1px dashed var(--tt-gray); }
+body.bf #searchInput::placeholder { color: var(--tt-gray); }
+body.bf #searchResults { margin: 0; }
+body.bf #searchResults > li { border: 0; }
+body.bf #searchResults > li::before { content: none; }
+body.bf #searchResults a { display: block; padding: 10px 2ch; text-decoration: none; }
+body.bf #searchResults a:hover, body.bf #searchResults a:focus { background: var(--tt-fg); color: var(--tt-bg) !important; }
+body.bf #searchResults .title { font-weight: 700; }
+body.bf #searchResults .meta, body.bf #searchResults .desc { color: var(--tt-gray); margin: 0; }
+body.bf #searchResults a:hover *, body.bf #searchResults a:focus * { color: var(--tt-bg); }
+body.bf #searchResults .desc { white-space: normal; }
+body.bf .search-message { padding: 10px 2ch; font-style: normal; color: var(--tt-gray); }

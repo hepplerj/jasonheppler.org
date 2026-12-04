@@ -8,8 +8,8 @@
     {{ $pages := where site.RegularPages "Section" .Section }}
     <h2>More</h2>
     <ul class="tt-ledger">
-      {{ with $pages.Next . }}<li><span class="tt-dim">&larr; newer</span><span>[<a href="{{ .RelPermalink }}">{{ .Title }}</a>]</span></li>{{ end }}
-      {{ with $pages.Prev . }}<li><span class="tt-dim">older &rarr;</span><span>[<a href="{{ .RelPermalink }}">{{ .Title }}</a>]</span></li>{{ end }}
+      {{ with $pages.Next . }}<li><span class="tt-dim">&larr; newer</span><span>[<a href="{{ .RelPermalink }}" rel="prev">{{ .Title }}</a>]</span></li>{{ end }}
+      {{ with $pages.Prev . }}<li><span class="tt-dim">older &rarr;</span><span>[<a href="{{ .RelPermalink }}" rel="next">{{ .Title }}</a>]</span></li>{{ end }}
     </ul>
 
     {{ $pool := where (where site.RegularPages "Section" "in" (slice "blog" "microblog")) "RelPermalink" "ne" .RelPermalink }}
