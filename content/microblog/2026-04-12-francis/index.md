@@ -1,6 +1,6 @@
 ---
 title: Trust in Others
-date: 2026-04-12
+date: 2027-04-12
 draft: true
 external: https://www.vatican.va/content/francesco/en/messages/urbi/documents/20250420-urbi-et-orbi-pasqua.html
 lede: Christ is risen!
