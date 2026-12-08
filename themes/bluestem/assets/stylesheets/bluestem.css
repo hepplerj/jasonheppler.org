@@ -149,8 +149,9 @@ a {
   }
 }
 
-/* Theme switcher */
-.lm-theme {
+/* Theme switcher (+ seasonal snow toggle) */
+.lm-theme,
+.lm-snow {
   appearance: none;
   background: none;
   border: none;
@@ -164,7 +165,8 @@ a {
   transition: color 0.15s ease;
 }
 
-.lm-theme:hover {
+.lm-theme:hover,
+.lm-snow:hover {
   color: var(--pine);
 }
 
@@ -172,6 +174,19 @@ a {
   width: 18px;
   height: 18px;
   display: none;
+}
+
+.lm-snow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.lm-snow[hidden] {
+  display: none;
+}
+
+.lm-snow[aria-pressed="false"] {
+  opacity: .4;
 }
 
 :root[data-mode="light"] .lm-ic-light,

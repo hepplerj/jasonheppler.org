@@ -1,6 +1,5 @@
-{{/* Seasonal snow — include/remove in min/head.html each December. */}}
+{{/* Seasonal snow — runs Nov 25 through Feb (checked in the browser, no rebuild needed). */}}
 {{ $snow := resources.Get "javascripts/snow.js" | resources.Minify | resources.Fingerprint "sha512" }}
-<script src="{{ $snow.RelPermalink }}" async></script>
 <style>
 .snowflake{position:absolute;z-index:9999;top:-100px;width:1em;height:1em;text-align:center;color:#fff;font-size:16px;text-shadow:rgba(0,0,0,.7) 1px 1px 2px;pointer-events:none;animation-iteration-count:infinite,20;animation-timing-function:linear,ease-in}
 .snowflake span{position:absolute;display:block;width:1em;height:1em;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out;transform-origin:50% -100%}
@@ -9,5 +8,30 @@
 @keyframes drop{0%{transform:translate(0,-50px)}100%{transform:translate(0,650px)}}
 @keyframes clockwiseSpin{0%{transform:rotate(-50deg)}100%{transform:rotate(50deg)}}
 @keyframes counterclockwiseSpin{0%{transform:rotate(50deg)}100%{transform:rotate(-50deg)}}
+:root[data-snow="off"] .snowflake{display:none}
 @media (prefers-reduced-motion:reduce){.snowflake{display:none}}
 </style>
+<script>
+(function () {
+  var d = new Date(), m = d.getMonth(); // 0 = Jan
+  if (!(m <= 1 || m === 11 || (m === 10 && d.getDate() >= 25))) return;
+  var s = document.createElement('script');
+  s.src = '{{ $snow.RelPermalink }}';
+  s.async = true;
+  document.head.appendChild(s);
+  var root = document.documentElement;
+  try { if (localStorage.getItem('snow') === 'off') root.setAttribute('data-snow', 'off'); } catch (e) {}
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.querySelector('.lm-snow');
+    if (!btn) return;
+    btn.hidden = false;
+    btn.setAttribute('aria-pressed', root.getAttribute('data-snow') !== 'off');
+    btn.addEventListener('click', function () {
+      var off = root.getAttribute('data-snow') !== 'off';
+      if (off) root.setAttribute('data-snow', 'off'); else root.removeAttribute('data-snow');
+      btn.setAttribute('aria-pressed', !off);
+      try { localStorage.setItem('snow', off ? 'off' : 'on'); } catch (e) {}
+    });
+  });
+})();
+</script>

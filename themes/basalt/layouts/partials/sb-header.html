@@ -30,6 +30,7 @@
       <a href="/about/"{{ if eq .RelPermalink "/about/" }} class="bf-nav-active"{{ end }}>About</a>
       <a href="/books/"{{ if eq .Section "books" }} class="bf-nav-active"{{ end }}>Bookshelf</a>
     </div>
+    <div class="ba-nav-col">
     <button class="lm-theme" type="button" aria-label="Switch color theme (auto, light, dark)" title="Theme">
       <svg class="lm-ic-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
@@ -43,5 +44,11 @@
         <path d="M20 14.5A8 8 0 1 1 9.5 4 6.3 6.3 0 0 0 20 14.5Z"/>
       </svg>
     </button>
+    <button class="lm-snow" type="button" aria-label="Toggle snowflakes" aria-pressed="true" title="Snow" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2.5 16.5 8.5h-2l4 5h-2.5l3.5 4.5h-15L8 13.5H5.5l4-5h-2Z" fill="currentColor" stroke-width="2"/><path d="M12 18v3" stroke-width="3"/>
+      </svg>
+    </button>
+    </div>
   </nav>
 </header>
