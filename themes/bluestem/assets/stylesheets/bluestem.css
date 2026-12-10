@@ -5124,12 +5124,9 @@ body.bf {
   color: var(--ba-accent);
 }
 
-/* ---- Homepage: intro only — bio left, portrait + book right ---- */
+/* ---- Homepage: first-person letter, one reading column ---- */
 .qs-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 200px;
-  gap: 48px;
-  max-width: 860px;
+  max-width: 700px;
   margin: 64px auto 24px;
   padding: 0 24px;
   font-size: 19px;
@@ -5140,34 +5137,29 @@ body.bf {
   margin: 0 0 18px;
 }
 
-.qs-intro-side {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+.qs-intro-text ul {
+  margin: 0 0 18px;
+  padding-left: 1.2em;
 }
 
-.qs-intro-side img {
-  display: block;
-  width: 100%;
-  height: auto;
+.qs-intro-text li {
+  margin: 4px 0;
+}
+
+.qs-intro-text hr {
+  border: 0;
+  border-top: 1px solid var(--ba-hair);
+  margin: 32px 0;
+}
+
+.qs-intro-text .lm-social {
+  padding-top: 0;
 }
 
 @media (max-width: 720px) {
   .qs-intro {
-    grid-template-columns: 1fr;
-    gap: 32px;
     margin-top: 32px;
     padding: 0 16px;
-  }
-
-  .qs-intro-side {
-    flex-direction: row;
-    align-items: flex-start;
-  }
-
-  .qs-intro-side > * {
-    flex: 1;
-    min-width: 0;
   }
 }
 

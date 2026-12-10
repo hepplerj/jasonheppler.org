@@ -11,14 +11,41 @@
 
   <main class="ba-home">
 
-    {{/* Intro — bio left, portrait + latest book right (after quinnslobodian.com) */}}
+    {{/* Intro — first-person letter in a single column (after ayjay.org) */}}
     <section class="qs-intro">
       <div class="qs-intro-text">
-        <p>Jason A. Heppler writes about the environmental history of the North American West and Great Plains, political economy, technology, and the politics of land.</p>
-        <p>He is senior developer-scholar at the <a href="https://rrchnm.org">Roy Rosenzweig Center for History and New Media</a> and <a href="https://historyarthistory.gmu.edu/people/jheppler">Adjunct Professor of History</a> at George Mason University, and an Affiliate Fellow at the <a href="https://plains.unl.edu">Center for Great Plains Studies</a> at the University of Nebraska-Lincoln.</p>
-        <p>He is the author of <a href="/publications/silicon-valley/"><em>Silicon Valley and the Environmental Inequalities of High-Tech Urbanism</em></a>, which the <em>LA Review of Books</em> called &ldquo;a subversive view of Silicon Valley&rsquo;s history,&rdquo; and co-editor of <em><a href="/publications/digital-community-engagement/">Digital Community Engagement: Partnering Communities with the Academy</a></em>, winner of the National Council on Public History's 2021 book award.</p>
-        <p>He has written for the <em>Washington Post</em> and <em>The Conversation</em>, among <a href="/publications/">others</a>.</p>
-        <p>More <a href="/about/">about Jason</a>. Here is his <a href="https://jasonheppler.org/files/jah-cv.pdf">full CV</a>.</p>
+        <p><strong>Hello. My name is <a href="/about/">Jason Heppler</a></strong>. I am a historian of the twentieth-century North American West, Great Plains, and Canadian Prairies. I am the senior developer-scholar at the <a href="https://rrchnm.org">Roy Rosenzweig Center for History and New Media</a> and <a href="https://historyarthistory.gmu.edu/people/jheppler">Adjunct Professor of History</a> at George Mason University, and an Affiliate Fellow at the <a href="https://plains.unl.edu">Center for Great Plains Studies</a> at the University of Nebraska-Lincoln. I split my time between Nebraska and Virginia.</p>
+
+        <p>Because we live in an era of climate emergency, most of my work is concerned with land, water, and energy, and the history tied up within these: who controlled access to them, how they were owned and used, what stories we tell about places, and how the landscape is a record of history and power.</p>
+
+        <p><strong>My most recent book</strong> is <a href="/publications/silicon-valley/"><em>Silicon Valley and the Environmental Inequalities of High-Tech Urbanism</em></a>, which the <em>LA Review of Books</em> called &ldquo;a subversive view of Silicon Valley&rsquo;s history.&rdquo; I also co-edited <a href="/publications/digital-community-engagement/"><em>Digital Community Engagement: Partnering Communities with the Academy</em></a>, winner of the National Council on Public History&rsquo;s 2021 book award.</p>
+
+        <p>I have several large writing projects under way, in order of the attention they are currently receiving:</p>
+
+        <ul>
+          <li>a new regional history of the Sagebrush Rebellion, with a digital companion at <a href="https://governingground.org">Governing Ground</a></li>
+          <li>a biography of the Murie brothers</li>
+          <li>a new biography of Wallace Stegner</li>
+          <li>an environmental history of the Platte River</li>
+        </ul>
+
+        <p>You can also find the <a href="/courses/">courses I&rsquo;ve taught</a> and my <a href="https://jasonheppler.org/files/jah-cv.pdf">full CV</a>.</p>
+
+        <hr>
+
+        <p>Here are a few essays I&rsquo;ve written:</p>
+
+        <ul>
+          {{ range sort (where (where hugo.Data.essays_criticism "type" "Essay") "published" "ne" false) "year" "desc" }}
+          <li><a href="{{ .url }}">&ldquo;{{ .title }}&rdquo;</a> in <em>{{ .publication }}</em></li>
+          {{ end }}
+        </ul>
+
+        <p>The rest of my writing is listed <a href="/publications/">here</a>.</p>
+
+        <hr>
+
+        <p>I spend most of my time on the indie web, but there are a few other places you can find me:</p>
         <div class="lm-social ba-bio-social">
           <a data-name="jason" data-domain="jasonheppler.org">Email</a>
           {{ with site.Params.social.bluesky }}<a href="{{ . }}">Bluesky</a>{{ end }}
@@ -30,10 +57,6 @@
           {{ with site.Params.social.orcid }}<a href="{{ . }}">ORCID</a>{{ end }}
           {{ with site.Params.social.zotero }}<a href="{{ . }}">Zotero</a>{{ end }}
         </div>
-      </div>
-      <div class="qs-intro-side">
-        <img src="/assets/images/portrait.webp" alt="Jason A. Heppler" loading="eager" decoding="async">
-        <a href="/publications/silicon-valley/"><img src="/assets/images/book_sv.webp" alt="Silicon Valley and the Environmental Inequalities of High-Tech Urbanism" loading="eager" decoding="async"></a>
       </div>
     </section>
 
