@@ -35,7 +35,7 @@ function durationValue(value) {
 }
 
 function createASnowflake(is_first) {
-  let flakes = ["2746", "2745", "2744", "2733"];
+  let flakes = ["2022"]; // a plain dot (bullet)
   let superFlakes = [
     "2746",
     "2745",
@@ -67,8 +67,6 @@ function createASnowflake(is_first) {
     "medium",
     "medium",
     "medium",
-    "large",
-    "massive",
   ];
 
   /* Start by creating a wrapper div, and an empty span  */

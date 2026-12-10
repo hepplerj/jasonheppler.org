@@ -1,15 +1,27 @@
 {{/* Seasonal snow — runs Nov 25 through Feb (checked in the browser, no rebuild needed). */}}
 {{ $snow := resources.Get "javascripts/snow.js" | resources.Minify | resources.Fingerprint "sha512" }}
 <style>
-.snowflake{position:absolute;z-index:9999;top:-100px;width:1em;height:1em;text-align:center;color:#fff;font-size:16px;text-shadow:rgba(0,0,0,.7) 1px 1px 2px;pointer-events:none;animation-iteration-count:infinite,20;animation-timing-function:linear,ease-in}
+.snowflake{position:absolute;z-index:9999;top:-100px;width:1em;height:1em;text-align:center;color:#fff;font-size:16px;text-shadow:rgba(0,0,0,.5) 0 0 3px;pointer-events:none;animation-iteration-count:infinite,20;animation-timing-function:linear,ease-in}
 .snowflake span{position:absolute;display:block;width:1em;height:1em;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out;transform-origin:50% -100%}
-.snowflake.tiny{font-size:.5em}.snowflake.small{font-size:1em}.snowflake.medium{font-size:2em}.snowflake.large{font-size:3em}.snowflake.massive{font-size:7em}
+.snowflake.tiny{font-size:.5em}.snowflake.small{font-size:1em}.snowflake.medium{font-size:2em}
 @keyframes fade{0%,85%{opacity:1}100%{opacity:0}}
 @keyframes drop{0%{transform:translate(0,-50px)}100%{transform:translate(0,650px)}}
 @keyframes clockwiseSpin{0%{transform:rotate(-50deg)}100%{transform:rotate(50deg)}}
 @keyframes counterclockwiseSpin{0%{transform:rotate(50deg)}100%{transform:rotate(-50deg)}}
 :root[data-snow="off"] .snowflake{display:none}
 @media (prefers-reduced-motion:reduce){.snowflake{display:none}}
+/* string of lights, in season only: a wire that sags in swags below the header rule (::before, a mask so it
+   takes the theme's ink) with four bulbs hanging along each arc (::after). The bulbs are two alternating sets
+   whose brightness is animated through registered custom properties. "round" fits whole swags to any width. */
+@property --tw-a{syntax:"<number>";inherits:false;initial-value:1}
+@property --tw-b{syntax:"<number>";inherits:false;initial-value:1}
+:root[data-season="winter"] .bf-header{position:relative}
+:root[data-season="winter"] .bf-header::before,:root[data-season="winter"] .bf-header::after{content:"";position:absolute;left:0;right:0;top:100%;height:15px;pointer-events:none}
+:root[data-season="winter"] .bf-header::before{background:var(--ba-hair-strong);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 15' preserveAspectRatio='none'%3E%3Cpath d='M0 .5Q72 18.5 144 .5' fill='none' stroke='%23000'/%3E%3C/svg%3E") 0 0/144px 15px round;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 15' preserveAspectRatio='none'%3E%3Cpath d='M0 .5Q72 18.5 144 .5' fill='none' stroke='%23000'/%3E%3C/svg%3E") 0 0/144px 15px round}
+:root[data-season="winter"] .bf-header::after{background:radial-gradient(circle at 18px 7px,rgb(192 69 47/var(--tw-a)) 2.5px,transparent 3.5px),radial-gradient(circle at 54px 11.5px,rgb(217 164 65/var(--tw-b)) 2.5px,transparent 3.5px),radial-gradient(circle at 90px 11.5px,rgb(79 138 91/var(--tw-a)) 2.5px,transparent 3.5px),radial-gradient(circle at 126px 7px,rgb(79 134 168/var(--tw-b)) 2.5px,transparent 3.5px);background-size:144px 15px;background-repeat:round;animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{--tw-a:1;--tw-b:.25}50%{--tw-a:.25;--tw-b:1}}
+:root[data-snow="off"] .bf-header::before,:root[data-snow="off"] .bf-header::after{display:none}
+@media (prefers-reduced-motion:reduce){:root[data-season="winter"] .bf-header::after{animation:none}}
 </style>
 <script>
 (function () {
@@ -20,16 +32,19 @@
   s.async = true;
   document.head.appendChild(s);
   var root = document.documentElement;
+  root.setAttribute('data-season', 'winter'); // switches on the header lights
   try { if (localStorage.getItem('snow') === 'off') root.setAttribute('data-snow', 'off'); } catch (e) {}
   document.addEventListener('DOMContentLoaded', function () {
     var btn = document.querySelector('.lm-snow');
     if (!btn) return;
     btn.hidden = false;
     btn.setAttribute('aria-pressed', root.getAttribute('data-snow') !== 'off');
+    btn.title = root.getAttribute('data-snow') === 'off' ? 'Turn on snow' : 'Turn off snow';
     btn.addEventListener('click', function () {
       var off = root.getAttribute('data-snow') !== 'off';
       if (off) root.setAttribute('data-snow', 'off'); else root.removeAttribute('data-snow');
       btn.setAttribute('aria-pressed', !off);
+      btn.title = off ? 'Turn on snow' : 'Turn off snow';
       try { localStorage.setItem('snow', off ? 'off' : 'on'); } catch (e) {}
     });
   });
