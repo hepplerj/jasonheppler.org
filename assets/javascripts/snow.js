@@ -1,112 +1,140 @@
-const SNOWFLAKES = 10;
-
-function init() {
-  /* Fill the empty container with freshly driven snow */
-  let first = true;
-  for (let i = 0; i < SNOWFLAKES; i++) {
-    document.body.appendChild(createASnowflake(first));
-    first = false;
-  }
-}
-
 /*
-		Receives the lowest and highest values of a range and
-		returns a random integer that falls within that range.
-	*/
-function randomInteger(low, high) {
-  return low + Math.floor(Math.random() * (high - low));
+ * Seasonal snowfall: the <snow-fall> web component.
+ *
+ * From the Micro.blog Snow fall plug-in (https://github.com/microdotblog/plugin-snowfall),
+ * MIT License, Copyright (c) 2024 Micro.blog, which is based on snow-fall by Zach Leatherman
+ * (https://github.com/zachleat/snow-fall), MIT License.
+ *
+ * Colour and size come from the --snow-fall-color / --snow-fall-size custom properties,
+ * set in layouts/partials/christmas.html. The component is unchanged; only the few lines
+ * at the bottom that add it to the page are ours.
+ */
+class Snow extends HTMLElement {
+	static random(min, max) {
+		return min + Math.floor(Math.random() * (max - min) + 1);
+	}
+
+	static attrs = {
+		count: "count", // default: 100
+		mode: "mode",
+		text: "text", // text in snow flake (emoji, too)
+	}
+
+	generateCss(mode, count) {
+		let css = [];
+		css.push(`
+:host([mode="element"]) {
+	display: block;
+	position: relative;
+	overflow: hidden;
+}
+:host([mode="page"]) {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+}
+:host([mode="page"]),
+:host([mode="element"]) > * {
+	pointer-events: none;
+}
+:host([mode="element"]) ::slotted(*) {
+	pointer-events: all;
+}
+* {
+	position: absolute;
+}
+:host([text]) * {
+	font-size: var(--snow-fall-size, 1em);
+}
+:host(:not([text])) * {
+	width: var(--snow-fall-size, 10px);
+	height: var(--snow-fall-size, 10px);
+	background: var(--snow-fall-color, rgba(255,255,255,.5));
+	border-radius: 50%;
+}
+`);
+
+		// using vw units (max 100)
+		let dimensions = { width: 100, height: 100 };
+		let units = { x: "vw", y: "vh"};
+
+		if(mode === "element") {
+			dimensions = {
+				width: this.firstElementChild.clientWidth,
+				height: this.firstElementChild.clientHeight,
+			};
+			units = { x: "px", y: "px"};
+		}
+
+		// Thank you @alphardex: https://codepen.io/alphardex/pen/dyPorwJ
+		for(let j = 1; j<= count; j++ ) {
+			let x = Snow.random(1, 100) * dimensions.width/100; // vw
+			let offset = Snow.random(-10, 10) * dimensions.width/100; // vw
+
+			let yoyo = Math.round(Snow.random(30, 100)); // % time
+			let yStart = yoyo * dimensions.height/100; // vh
+			let yEnd = dimensions.height; // vh
+
+			let scale = Snow.random(1, 10000) * .0001;
+			let duration = Snow.random(10, 30);
+			let delay = Snow.random(0, 30) * -1;
+
+			css.push(`
+:nth-child(${j}) {
+	opacity: ${Snow.random(0, 1000) * 0.001};
+	transform: translate(${x}${units.x}, -10px) scale(${scale});
+	animation: fall-${j} ${duration}s ${delay}s linear infinite;
 }
 
-/*
-	   Receives the lowest and highest values of a range and
-	   returns a random float that falls within that range.
-	*/
-function randomFloat(low, high) {
-  return low + Math.random() * (high - low);
+@keyframes fall-${j} {
+	${yoyo}% {
+		transform: translate(${x + offset}${units.x}, ${yStart}${units.y}) scale(${scale});
+	}
+
+	to {
+		transform: translate(${x + offset / 2}${units.x}, ${yEnd}${units.y}) scale(${scale});
+	}
+}`)
+		}
+		return css.join("\n");
+	}
+
+	connectedCallback() {
+		// https://caniuse.com/mdn-api_cssstylesheet_replacesync
+		if(this.shadowRoot || !("replaceSync" in CSSStyleSheet.prototype)) {
+			return;
+		}
+
+		let count = parseInt(this.getAttribute(Snow.attrs.count)) || 100;
+
+		let mode;
+		if(this.hasAttribute(Snow.attrs.mode)) {
+			mode = this.getAttribute(Snow.attrs.mode);
+		} else {
+			mode = this.firstElementChild ? "element" : "page";
+			this.setAttribute(Snow.attrs.mode, mode);
+		}
+
+		let sheet = new CSSStyleSheet();
+		sheet.replaceSync(this.generateCss(mode, count));
+
+		let shadowroot = this.attachShadow({ mode: "open" });
+		shadowroot.adoptedStyleSheets = [sheet];
+
+		let d = document.createElement("div");
+		let text = this.getAttribute(Snow.attrs.text);
+		d.innerText = text || "";
+		for(let j = 0, k = count; j<k; j++) {
+			shadowroot.appendChild(d.cloneNode(true));
+		}
+
+		shadowroot.appendChild(document.createElement("slot"));
+	}
 }
 
-function randomItem(items) {
-  return items[randomInteger(0, items.length - 1)];
-}
+customElements.define("snow-fall", Snow);
 
-/* Returns a duration value for the falling animation.*/
-function durationValue(value) {
-  return value + "s";
-}
-
-function createASnowflake(is_first) {
-  let flakes = ["2022"]; // a plain dot (bullet)
-  let superFlakes = [
-    "2746",
-    "2745",
-    "2744",
-    "fc7",
-    "274b",
-    "2749",
-    "2747",
-    "2746",
-    "273c",
-    "273b",
-    "2734",
-    "2733",
-    "2732",
-    "2731",
-    "2725",
-  ];
-  let sizes = [
-    "tiny",
-    "tiny",
-    "tiny",
-    "small",
-    "small",
-    "small",
-    "small",
-    "medium",
-    "medium",
-    "medium",
-    "medium",
-    "medium",
-    "medium",
-  ];
-
-  /* Start by creating a wrapper div, and an empty span  */
-  let snowflakeElement = document.createElement("div");
-  snowflakeElement.className = "snowflake " + randomItem(sizes);
-
-  let snowflake = document.createElement("span");
-  snowflake.innerHTML = "&#x" + randomItem(flakes) + ";";
-
-  snowflakeElement.appendChild(snowflake);
-
-  /* Randomly choose a spin animation */
-  let spinAnimationName =
-    Math.random() < 0.5 ? "clockwiseSpin" : "counterclockwiseSpin";
-
-  /* Randomly choose a side to anchor to, keeps the middle more dense and fits liquid layout */
-  let anchorSide = Math.random() < 0.5 ? "left" : "right";
-
-  /* Figure out a random duration for the fade and drop animations */
-  let fadeAndDropDuration = durationValue(randomFloat(5, 11));
-
-  /* Figure out another random duration for the spin animation */
-  let spinDuration = durationValue(randomFloat(4, 8));
-
-  // how long to wait before the flakes arrive
-  let flakeDelay = is_first ? 0 : durationValue(randomFloat(0, 10));
-
-  snowflakeElement.style.webkitAnimationName = "fade, drop";
-  snowflakeElement.style.webkitAnimationDuration =
-    fadeAndDropDuration + ", " + fadeAndDropDuration;
-  snowflakeElement.style.webkitAnimationDelay = flakeDelay;
-
-  /* Position the snowflake at a random location along the screen, anchored to either the left or the right*/
-  snowflakeElement.style[anchorSide] = randomInteger(0, 60) + "%";
-
-  snowflake.style.webkitAnimationName = spinAnimationName;
-  snowflake.style.webkitAnimationDuration = spinDuration;
-
-  /* Return this snowflake element so it can be added to the document */
-  return snowflakeElement;
-}
-
-window.addEventListener("load", init);
+// This script is loaded async, so the page may or may not have finished parsing.
+const addSnow = () => document.body.appendChild(document.createElement("snow-fall"));
+if (document.body) addSnow(); else document.addEventListener("DOMContentLoaded", addSnow);
