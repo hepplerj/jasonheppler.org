@@ -71,11 +71,6 @@
   url: "https://www.neh.gov/blog/announcing-new-odh-awards-july-2020"
   image: "portfolio_interstate.webp"
 
-- title: "Mapping Identity in Magna Graecia"
-  desc: "Mapping instances of Hephaistion across areas with linguistic Attic-Ionic foundation."
-  url: "https://unolibraries.shinyapps.io/mappingidentity/"
-  image: "portfolio_greece.webp"
-
 - title: "a thousand little fires"
   desc: "Share what we create while reconciling with self-isolation."
   url: "https://littlefires.github.io"
@@ -121,11 +116,6 @@
   url: "https://twitter.com/everylotoma"
   image: "portfolio_omalotbot.webp"
 
-- title: "#deletefacebook"
-  desc: "Scraping Twitter to explore trends in #deletefacebook."
-  url: "https://jheppler.shinyapps.io/deletefacebook/"
-  image: "portfolio_deletefacebook.webp"
-
 - title: "Endangered Data Week"
   desc: "Raising awareness about threats to public data."
   url: "http://endangereddataweek.org"
@@ -140,16 +130,6 @@
   desc: "Digitizing Indigenous newspapers, photographs, and archival materials across Native North America."
   url: "http://aidhp.com"
   image: "portfolio_aidhp.webp"
-
-- title: "Mapping Omaha Bikes"
-  desc: "The most dangerous areas in Omaha for bicyclists and pedestrians."
-  url: "https://jheppler.shinyapps.io/omaha-bikes/"
-  image: "portfolio_omahabikes.webp"
-
-- title: "Western Federal Lands"
-  desc: "Visualizing the federal government's holdings of Western land."
-  url: "https://blogwest.org/2016/01/07/federal-policy-western-lands-and-malheur/"
-  image: "portfolio_federallands.webp"
 
 - title: "Prussian Foodstuffs"
   desc: "Exploring changes in taste among food items at the palace in Königsberg, Prussia during the reign of Friedrich Wilhelm. Collaboration with Molly Taylor-Poleskey."
