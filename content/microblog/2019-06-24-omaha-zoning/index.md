@@ -11,8 +11,8 @@ A few days ago [the *New York Times* Upshot ran a piece](https://www.nytimes.com
 
 I wanted to take a look at Omaha, and tried to generate a similar map. Pink represents single-family zoning, blue is multifamily zoning.
 
-![Omaha zoning.](https://jasonheppler.org/projects/omaha-zoning/oma.png)
+![Omaha zoning.](/assets/images/oma.webp)
 
 The housing units here fall into [what Omaha zones](https://urbanplanning.cityofomaha.org/57-zoning/90-residential-and-agriculture-zoning-districts) as R*n* residential that varies from high density to low density, as well as what Omaha calls "urban family residential" which includes single-family housing, duplexes, and townhouses. While Omaha allows for additional housing in areas not necessarily zoned for residences (such as apartments built over offices), the map looks only at land set aside exclusively for housing. 
 
-The [higher resolution version is here](https://jasonheppler.org/projects/omaha-zoning/oma.png). Thanks to the City of Omaha for providing open datasets for building footprints, zoning, and city limits.
+The [higher resolution version is here](/assets/images/oma.webp). Thanks to the City of Omaha for providing open datasets for building footprints, zoning, and city limits.
