@@ -5152,6 +5152,123 @@ body.bf {
   margin: 32px 0;
 }
 
+/* Latest book: a compact card in the letter column (cover · title · press · short quote) */
+.qs-book {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 24px;
+  align-items: start;
+  margin: 28px 0 24px;
+}
+
+.qs-book-cover img {
+  display: block;
+  width: 110px;
+  height: auto;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .14);
+}
+
+.qs-intro-text .qs-book-body p {
+  margin: 0;
+}
+
+.qs-book-label,
+.qs-book-meta {
+  font-family: var(--ui);
+  font-size: 13px;
+  color: var(--ba-muted);
+}
+
+.qs-book-label {
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: 11px;
+  margin-bottom: 6px !important;
+}
+
+.qs-book-title {
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.qs-intro .qs-book-title a {
+  text-decoration: none;
+}
+
+.qs-intro .qs-book-title a:hover {
+  text-decoration: underline;
+}
+
+.qs-book-meta {
+  margin-top: 6px !important;
+}
+
+.qs-book-quote {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  font-size: 17px;
+}
+
+.qs-book-quote cite {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--ui);
+  font-size: 13px;
+  font-style: normal;
+  color: var(--ba-muted);
+}
+
+@media (max-width: 560px) {
+  .qs-book { grid-template-columns: 80px 1fr; gap: 16px; }
+  .qs-book-cover img { width: 80px; }
+}
+
+/* Recent writing: a dated ledger after Trailhead's index (date · title · type) */
+.qs-intro-text .qs-ledger {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  border-top: 1px solid var(--ba-hair);
+}
+
+.qs-ledger li {
+  display: grid;
+  grid-template-columns: 6.5em 1fr auto;
+  gap: 0 16px;
+  align-items: baseline;
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ba-hair);
+}
+
+.qs-ledger time,
+.qs-ledger-type {
+  font-family: var(--ui);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ba-muted);
+}
+
+.qs-ledger-type {
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: 11px;
+}
+
+.qs-intro .qs-ledger a {
+  text-decoration: none;
+}
+
+.qs-intro .qs-ledger a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .qs-ledger li { grid-template-columns: 1fr; }
+  .qs-ledger-type { display: none; }
+}
+
 .qs-intro-text .lm-social {
   padding-top: 0;
 }

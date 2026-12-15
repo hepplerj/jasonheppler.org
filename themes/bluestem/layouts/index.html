@@ -18,7 +18,27 @@
 
         <p>Because we live in an era of climate emergency, most of my work is concerned with land, water, and energy, and the history tied up within these: who controlled access to them, how they were owned and used, what stories we tell about places, and how the landscape is a record of history and power.</p>
 
-        <p><strong>My most recent book</strong> is <a href="/publications/silicon-valley/"><em>Silicon Valley and the Environmental Inequalities of High-Tech Urbanism</em></a>, which the <em>LA Review of Books</em> called &ldquo;a subversive view of Silicon Valley&rsquo;s history.&rdquo; I also co-edited <a href="/publications/digital-community-engagement/"><em>Digital Community Engagement: Partnering Communities with the Academy</em></a>, winner of the National Council on Public History&rsquo;s 2021 book award.</p>
+        {{/* Latest book card: the newest-year book in content/publications/ */}}
+        {{ with index (sort (where (where site.RegularPages "Section" "publications") ".Params.image" "ne" nil) ".Params.year" "desc") 0 }}
+        <div class="qs-book">
+          <a href="{{ .RelPermalink }}" class="qs-book-cover" tabindex="-1" aria-hidden="true">
+            <img src="/assets/images/{{ .Params.image }}" alt="" loading="lazy" decoding="async">
+          </a>
+          <div class="qs-book-body">
+            <p class="qs-book-label">My most recent book</p>
+            <p class="qs-book-title"><a href="{{ .RelPermalink }}"><em>{{ .Title }}</em></a></p>
+            <p class="qs-book-meta">{{ .Params.publisher }} · {{ .Params.year }}</p>
+            {{ with .Params.short_quote }}
+            <blockquote class="qs-book-quote">
+              <p>&ldquo;{{ .text }}&rdquo;</p>
+              <cite>{{ .author }}, {{ with .url }}<a href="{{ . }}">{{ end }}<em>{{ .publication }}</em>{{ with .url }}</a>{{ end }}</cite>
+            </blockquote>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+
+        <p>I also co-edited <a href="/publications/digital-community-engagement/"><em>Digital Community Engagement: Partnering Communities with the Academy</em></a>, winner of the National Council on Public History&rsquo;s 2021 book award.</p>
 
         <p>I have several large writing projects under way, in order of the attention they are currently receiving:</p>
 
@@ -30,6 +50,23 @@
         </ul>
 
         <p>You can also find the <a href="/courses/">courses I&rsquo;ve taught</a> and my <a href="https://jasonheppler.org/files/jah-cv.pdf">full CV</a>.</p>
+
+        <hr>
+
+        <p>Lately on the blog:</p>
+
+        {{/* Recent writing as a dated ledger (borrowed from Trailhead) */}}
+        <ol class="qs-ledger">
+          {{ range first 6 (where site.RegularPages "Section" "in" (slice "blog" "microblog")).ByDate.Reverse }}
+          <li>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <span class="qs-ledger-type">{{ if eq .Section "blog" }}Essay{{ else }}Note{{ end }}</span>
+          </li>
+          {{ end }}
+        </ol>
+
+        <p>Everything else is in the <a href="/archive/">archive</a>.</p>
 
         <hr>
 

@@ -25,6 +25,11 @@ endorsements:
     author: "Margaret O'Mara"
   - quote: "Heppler skillfully dissects people's shifting perceptions of the places where they lived, worked, played, polluted, and argued about the future. As subdivisions and science parks supplanted orchards and the Valley acquired more Superfund sites than any other American county, inhabitants produced a remarkably diverse range of commitments to 'nature.'"
     author: "John M. Findlay"
+short_quote:
+  text: "A subversive view of Silicon Valley's history."
+  author: "W. Patrick McCray"
+  publication: "LA Review of Books"
+  url: "https://lareviewofbooks.org/article/dirty-digits-and-pleasant-landscapes-on-jason-a-hepplers-silicon-valley-and-the-environmental-inequalities-of-high-tech-urbanism/"
 reviews:
   - author: "W. Patrick McCray"
     publication: "LA Review of Books"
