@@ -10,7 +10,7 @@
   --ink: #ebe7de;
   --muted: #979a94;
   --hair: #2b3032;
-  --accent: #e2b354;
+  --accent: var(--acc-dark, #e2b354);
   --code: #1d2124;
   /* System fonts only: zero font downloads */
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -27,7 +27,7 @@
     --ink: #1c1d1b;
     --muted: #6c6b65;
     --hair: #e5e1d7;
-    --accent: #8d5c0c;
+    --accent: var(--acc-light, #8d5c0c);
     --code: #f1ede4;
     color-scheme: light;
   }
@@ -38,10 +38,37 @@
   --ink: #1c1d1b;
   --muted: #6c6b65;
   --hair: #e5e1d7;
-  --accent: #8d5c0c;
+  --accent: var(--acc-light, #8d5c0c);
   --code: #f1ede4;
   color-scheme: light;
 }
+
+/* Colophon ink picker (Bluestem min-ui.js sets data-accent): Flexoki 600 on light, 400 on dark */
+:root[data-accent="red"] { --acc-light: #AF3029; --acc-dark: #D14D41; }
+:root[data-accent="orange"] { --acc-light: #BC5215; --acc-dark: #DA702C; }
+:root[data-accent="yellow"] { --acc-light: #AD8301; --acc-dark: #D0A215; }
+:root[data-accent="green"] { --acc-light: #66800B; --acc-dark: #879A39; }
+:root[data-accent="cyan"] { --acc-light: #24837B; --acc-dark: #3AA99F; }
+:root[data-accent="blue"] { --acc-light: #205EA6; --acc-dark: #4385BE; }
+:root[data-accent="purple"] { --acc-light: #5E409D; --acc-dark: #8B7EC8; }
+:root[data-accent="magenta"] { --acc-light: #A02F6F; --acc-dark: #CE5D97; }
+
+.ba-swatches { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 8px; }
+
+.ba-swatch {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--hair);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+
+.ba-swatch:hover { transform: scale(1.15); }
+
+.ba-swatch[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* ---- Speed: cross-document view transitions keep the chrome still ---- */
 @view-transition {
