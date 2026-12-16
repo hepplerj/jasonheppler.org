@@ -531,6 +531,38 @@ img, video, iframe { max-width: 100%; height: auto; }
 
 .tw-top:hover { color: var(--accent); }
 
+/* ---- Teaching (/courses/): .teaching rows from the page content, title left, term right ---- */
+.teaching { margin: 8px 0 0; border-top: 1px solid var(--hair); }
+
+.teaching > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.teaching > div > div:first-child { font-weight: 600; line-height: 1.4; }
+
+.teaching > div > div:first-child a { color: var(--ink); text-decoration: none; }
+
+.teaching > div > div:first-child a:hover { color: var(--accent); }
+
+.teaching > div > div:last-child {
+  flex: none;
+  max-width: 40%;
+  text-align: right;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .teaching > div { flex-direction: column; gap: 2px; }
+  .teaching > div > div:last-child { max-width: none; text-align: left; }
+}
+
 /* ---- Lists: title left, date right ---- */
 .sg-list {
   list-style: none;
