@@ -344,6 +344,68 @@ img, video, iframe { max-width: 100%; height: auto; }
 .sg-feature:hover .sg-feature-title,
 .sg-project:hover .sg-project-title { color: var(--accent); }
 
+/* ---- About: stats strip + three link columns (as in Bluestem) ---- */
+.lm-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  margin: 48px 0 0;
+  padding: 28px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.lm-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.lm-stat-num {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--accent);
+}
+
+.lm-stat-label {
+  font: 11px/1.3 var(--mono);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lm-about-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 48px 0 0;
+}
+
+.lm-link-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.lm-link-list li { margin: 0 0 6px; line-height: 1.45; }
+
+.lm-link-list a {
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lm-link-list a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .lm-stats { grid-template-columns: repeat(2, 1fr); gap: 22px 16px; }
+  .lm-about-links { grid-template-columns: 1fr; gap: 28px; }
+}
+
 /* ---- Lists: title left, date right ---- */
 .sg-list {
   list-style: none;
