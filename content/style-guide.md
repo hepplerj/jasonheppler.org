@@ -4,11 +4,11 @@ date: 2026-08-19
 description: A reference for the typography, patterns, and components that make up jasonheppler.org.
 ---
 
-This page collects the typography, patterns, and components that make up the site. The current theme is one I developed called [Paper](/colophon/): a quiet, system-font design built around a narrow reading measure, Flexoki paper and ink tones, and red-on-light / gold-on-dark links.
+This page collects the typography, patterns, and components that make up the site. The current theme is one I developed called [Windbreak](/colophon/): a quiet, system-font design with a left-hand navigation rail, warm paper and ink tones, and Flexoki red-on-light / gold-on-dark links.
 
 ## Typography
 
-Body copy is set in the reader's **system sans-serif** at 16px with a 1.6 line height. Headings, navigation, buttons, and labels use that same system family at different weights and sizes. Code and monospaced metadata use the reader's **system monospace** face.
+Body copy is set in the reader's **system sans-serif** at 18px with a 1.7 line height. Headings, navigation, buttons, and labels use that same system family at different weights and sizes. Code and monospaced metadata use the reader's **system monospace** face.
 
 ### Headings
 
@@ -166,7 +166,7 @@ Monospace text wrapped in `<pre>` alone:
 
 ## Media
 
-{{< figure src="/assets/images/sj_ponds.webp" alt="Ponds at San José, California" attr="Photo by Jason Heppler" caption="A figure with caption. It sits full-measure and picks up the theme's rule and small-caps kicker." >}}
+{{< figure src="/assets/images/sj_ponds.webp" alt="Ponds at San José, California" attr="Photo by Jason Heppler" caption="A figure with caption. It sits centered in the column with a small, muted caption below." >}}
 
 ## Horizontal rule
 

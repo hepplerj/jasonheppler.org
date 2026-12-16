@@ -1,0 +1,32 @@
+{{ define "main" }}
+<header class="sg-article-head">
+  <h1>Projects</h1>
+</header>
+<div class="sg-prose sg-lead">{{ .Content }}</div>
+
+{{/* Featured: current projects, big */}}
+{{ $featured := slice
+  (dict "title" "Governing Ground" "url" "https://governingground.org" "img" "govground-preview.jpg" "desc" "A digital history of the Sagebrush Rebellions: the recurring movements, from the 1930s to the present, over the transfer, ownership, and control of federal lands.")
+  (dict "title" "Westward" "url" "https://westward.jasonheppler.org" "img" "westward-preview.webp" "desc" "An endless scroll of public-domain photographs of the American West drawn from public repositories.")
+}}
+<div class="sg-featured">
+  {{ range $featured }}
+  <a href="{{ .url }}" class="sg-feature">
+    <img src="/assets/images/{{ .img }}" alt="" loading="lazy" decoding="async">
+    <span class="sg-feature-title">{{ .title }} <span aria-hidden="true">&nearr;</span></span>
+    <span class="sg-feature-desc">{{ .desc }}</span>
+  </a>
+  {{ end }}
+</div>
+
+<h2 class="sg-section">Earlier work</h2>
+<div class="sg-projects">
+  {{ range where hugo.Data.dh_projects "title" "ne" "Westward" }}
+  <a href="{{ .url }}" class="sg-project" rel="noopener">
+    {{ with .image }}<img src="/assets/images/{{ . }}" alt="" loading="lazy" decoding="async">{{ end }}
+    <span class="sg-project-title">{{ .title }}</span>
+    {{ with .desc }}<span class="sg-project-desc">{{ . }}</span>{{ end }}
+  </a>
+  {{ end }}
+</div>
+{{ end }}

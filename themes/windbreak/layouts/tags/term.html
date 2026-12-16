@@ -1,0 +1,7 @@
+{{ define "main" }}
+<header class="sg-article-head">
+  <h1>{{ .Title | humanize }}</h1>
+</header>
+<p class="sg-lead">{{ len .Pages }} post{{ if ne (len .Pages) 1 }}s{{ end }} tagged &ldquo;{{ .Title | humanize }}&rdquo;. <a href="/tags/">All topics</a></p>
+{{ partial "sg-list.html" .Pages.ByDate.Reverse }}
+{{ end }}

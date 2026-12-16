@@ -1,0 +1,11 @@
+{{ define "main" }}
+<header class="sg-article-head">
+  <h1>{{ .Title | default "Topics" }}</h1>
+</header>
+<p class="sg-lead">Every topic written about here, by frequency.</p>
+<div class="sg-chips sg-tag-cloud">
+  {{ range site.Taxonomies.tags.ByCount }}
+  <a href="{{ .Page.RelPermalink }}" class="sg-chip">{{ .Page.Title | humanize }} <span class="sg-chip-n">{{ .Count }}</span></a>
+  {{ end }}
+</div>
+{{ end }}

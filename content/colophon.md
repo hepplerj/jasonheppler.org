@@ -23,11 +23,13 @@ Content lives as flat Markdown files in the site's repository. I write in [Obsid
 
 ## Design Decisions
 
-Navigation sits in a compact top bar constrained to the same measure as the text. My cattle-brand mark and name link home; search and a small menu sit opposite them. The aim is to stay out of the way of the reading surface.
+On wider screens, my cattle-brand mark and the navigation sit in a narrow rail to the left of the text, with my name above the reading column; on tablets and phones they fold into a short masthead above it. The chrome never changes between pages, so moving around the site feels like turning pages rather than loading new ones. Posts end with a short list of related writing rather than previous/next links.
 
-The palette uses Flexoki's warm paper and ink tones: `paper` and `black` by day, `black` and `base-200` by night. The site follows your system preference, with a toggle in the navigation to pin either mode. Links use red ink on light paper and gold on dark by default; book covers and essay images provide most of the remaining color.
+The palette is warm paper and ink: an off-white page with near-black text by day, a deep slate page with cream text by night. The site follows your system preference, with a toggle in the navigation to pin either mode. Links use Flexoki red ink on light paper and gold on dark by default; book covers and photographs provide most of the remaining color.
 
 Performance and environmental footprint informed many choices: system fonts eliminate a font payload, images use lazy loading and `decoding="async"`, scripts are deferred, and the page weight on a typical post is kept small. The goal is a page that loads quickly on a slow connection and generates as little CO₂ as possible.
+
+Two browser features make the site feel quick without a JavaScript framework. [Speculation rules](https://developer.chrome.com/docs/web-platform/prerender-pages) let supporting browsers prerender a page as soon as you hover or press its link, and [cross-document view transitions](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document) keep the header and navigation still while the new page fades in. Browsers that support neither simply load the page as usual. Each post also carries a rough estimate of the CO₂ a visit generates, linked to my [low-impact](/low-impact/) notes.
 
 ## Inks
 

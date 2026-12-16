@@ -1,0 +1,64 @@
+{{ define "main" }}
+{{ if .Params.image }}
+<a href="/publications/" class="sg-breadcrumb">&larr; Publications</a>
+
+<section class="sg-bookhead">
+  <div class="sg-bookhead-cover">
+    <img src="/assets/images/{{ .Params.image }}" alt="Cover of {{ .Title }}" loading="lazy" decoding="async">
+  </div>
+  <div>
+    <h1 class="sg-bookhead-title">{{ .Title }}</h1>
+    {{ with .Params.author }}<p class="sg-bookhead-meta">by {{ . }}</p>{{ end }}
+    {{ with .Params.publisher }}<p class="sg-bookhead-meta">{{ . }}</p>{{ end }}
+
+    {{ if .Params.purchase_links }}
+    <div class="sg-bookhead-buy">
+      {{ range .Params.purchase_links }}<a href="{{ .url }}" class="sg-btn">{{ .name }}</a>{{ end }}
+      {{ with .Params.library_link }}{{ if .url }}<a href="{{ .url }}" class="sg-btn sg-btn-outline">Find in a library</a>{{ end }}{{ end }}
+    </div>
+    {{ end }}
+
+    {{ if or .Params.isbn_paperback .Params.isbn_hardcover .Params.isbn_ebook }}
+    <div class="sg-isbn-grid">
+      {{ with .Params.isbn_paperback }}<div class="sg-isbn-item"><span class="sg-isbn-label">Paperback ISBN</span><span class="sg-isbn-number">{{ . }}</span></div>{{ end }}
+      {{ with .Params.isbn_hardcover }}<div class="sg-isbn-item"><span class="sg-isbn-label">Hardcover ISBN</span><span class="sg-isbn-number">{{ . }}</span></div>{{ end }}
+      {{ with .Params.isbn_ebook }}<div class="sg-isbn-item"><span class="sg-isbn-label">Ebook ISBN</span><span class="sg-isbn-number">{{ . }}</span></div>{{ end }}
+    </div>
+    {{ end }}
+
+    <div class="sg-prose sg-bookhead-prose">{{ .Content }}</div>
+  </div>
+</section>
+
+{{ with .Params.endorsements }}
+<section class="sg-quotes">
+  <h2 class="sg-section">Praise</h2>
+  {{ range . }}
+  <blockquote class="sg-quote">
+    <p>&ldquo;{{ .quote }}&rdquo;</p>
+    <cite>{{ .author }}</cite>
+  </blockquote>
+  {{ end }}
+</section>
+{{ end }}
+
+{{ with .Params.reviews }}
+<section class="sg-quotes">
+  <h2 class="sg-section">Reviews</h2>
+  {{ range . }}
+  {{ $pub := .publication }}{{ $url := .url }}
+  <blockquote class="sg-quote">
+    {{ with .quote }}<p>&ldquo;{{ . }}&rdquo;</p>{{ end }}
+    <cite>{{ .author }}{{ with $pub }}, {{ if $url }}<a href="{{ $url }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}{{ end }}</cite>
+  </blockquote>
+  {{ end }}
+</section>
+{{ end }}
+
+{{ else }}
+<header class="sg-article-head">
+  <h1>{{ .Title }}</h1>
+</header>
+<div class="sg-prose">{{ .Content }}</div>
+{{ end }}
+{{ end }}

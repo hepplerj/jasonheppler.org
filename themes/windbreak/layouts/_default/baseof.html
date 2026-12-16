@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  {{ partial "sg-head.html" . }}
+  {{ $css := resources.Get "stylesheets/windbreak.css" | resources.Minify | resources.Fingerprint "sha512" }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{/* Speed: prerender same-site pages on hover/pointerdown (Chromium; others ignore it) */}}
+  <script type="speculationrules">
+  {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.{xml,json,pdf,md}"}}]},"eagerness":"moderate"}]}
+  </script>
+</head>
+<body class="sg">
+  {{ partial "sg-header.html" . }}
+  <main class="sg-main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "sg-footer.html" . }}
+  {{ partial "sg-scripts.html" . }}
+</body>
+</html>

@@ -1,0 +1,49 @@
+{{ define "main" }}
+{{ $posts := (where site.RegularPages "Section" "in" (slice "blog" "microblog")).ByDate.Reverse }}
+<div class="sg-filter">
+  <div class="sg-chips" id="sgChips">
+    <button class="sg-chip on" data-filter="all">All <span class="sg-chip-n">{{ len $posts }}</span></button>
+    <button class="sg-chip" data-filter="blog">Essays <span class="sg-chip-n">{{ len (where $posts "Section" "blog") }}</span></button>
+    <button class="sg-chip" data-filter="microblog">Microblog <span class="sg-chip-n">{{ len (where $posts "Section" "microblog") }}</span></button>
+  </div>
+  <input type="search" class="sg-search" id="sgSearch" placeholder="Search titles…" aria-label="Search titles">
+</div>
+
+<ol class="sg-list" id="sgPosts">
+  {{ range $posts }}
+  <li data-type="{{ .Section }}" data-title="{{ .Title | lower }}">
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+  </li>
+  {{ end }}
+</ol>
+<p class="sg-lead" id="sgEmpty" hidden>No posts match.</p>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('#sgChips .sg-chip');
+  var search = document.getElementById('sgSearch');
+  var rows = document.querySelectorAll('#sgPosts li');
+  var empty = document.getElementById('sgEmpty');
+  var filter = 'all';
+  function update() {
+    var q = search.value.toLowerCase().trim(), shown = 0;
+    rows.forEach(function (r) {
+      var show = (filter === 'all' || r.dataset.type === filter) && (!q || r.dataset.title.indexOf(q) !== -1);
+      r.hidden = !show;
+      if (show) shown++;
+    });
+    empty.hidden = shown > 0;
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.classList.remove('on'); });
+      c.classList.add('on');
+      filter = c.dataset.filter;
+      update();
+    });
+  });
+  search.addEventListener('input', update);
+})();
+</script>
+{{ end }}
