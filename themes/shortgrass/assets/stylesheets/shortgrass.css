@@ -21,6 +21,7 @@
   --field-bg: var(--code);
   --pine: var(--accent);
   --icon-filter: brightness(0);
+  --green: #66800B; /* Flexoki green-600 */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -32,6 +33,7 @@
     --accent: var(--acc-dark, #e2b354);
     --code: #1d2124;
     --icon-filter: brightness(0) invert(1);
+    --green: #879A39; /* Flexoki green-400 */
     color-scheme: dark;
   }
 }
@@ -44,6 +46,7 @@
   --accent: var(--acc-dark, #e2b354);
   --code: #1d2124;
   --icon-filter: brightness(0) invert(1);
+  --green: #879A39;
   color-scheme: dark;
 }
 
@@ -648,15 +651,15 @@ img, video, iframe { max-width: 100%; height: auto; }
 
 .sg-signoff { margin-left: auto; color: var(--ink); }
 
-.sg-carbon {
+.sg-tags a.sg-carbon {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--muted);
+  color: var(--green);
   text-decoration: none;
 }
 
-.sg-carbon:hover { color: var(--accent); }
+.sg-tags a.sg-carbon:hover { color: var(--green); text-decoration: underline; }
 
 .sg-carbon svg { width: 13px; height: 13px; flex: none; }
 
