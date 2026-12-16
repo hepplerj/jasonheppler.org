@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="{{ site.Language.Locale | default "en" }}">
 <head>
-  {{ partial "min/head.html" . }}
+  {{ partial "sg-head.html" . }}
   {{ $css := resources.Get "stylesheets/shortgrass.css" | resources.Minify | resources.Fingerprint "sha512" }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
   {{/* Speed: prerender same-site pages on hover/pointerdown (Chromium; others ignore it) */}}
@@ -15,6 +15,6 @@
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "sg-footer.html" . }}
-  {{ partial "min/scripts.html" . }}
+  {{ partial "sg-scripts.html" . }}
 </body>
 </html>

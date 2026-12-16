@@ -1,0 +1,7 @@
+{{ define "main" }}
+<header class="sg-article-head">
+  <h1>{{ .Title }}</h1>
+</header>
+{{ with .Content }}<div class="sg-prose sg-lead">{{ . }}</div>{{ end }}
+{{ partial "sg-list.html" .Pages.ByDate.Reverse }}
+{{ end }}

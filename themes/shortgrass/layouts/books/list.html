@@ -1,0 +1,105 @@
+{{ define "main" }}
+<header class="sg-article-head">
+  <h1>Bookshelf</h1>
+</header>
+<div class="sg-prose">
+  <blockquote>"A great good, and almost a divine benefit to the world."<br/>&mdash; <a href="https://www.gutenberg.org/files/51034/51034-h/51034-h.htm">Jakob Wimpfeling, 1505</a></blockquote>
+  <p class="sg-lead">What I'm reading and have read. For older reading logs, see <a href="https://www.librarything.com/profile/hepplerj">LibraryThing</a>.</p>
+</div>
+
+{{ $reading := where (where site.RegularPages "Section" "books") ".Params.categories" "intersect" (slice "reading") }}
+{{ with $reading }}
+<section class="sg-shelf-section">
+  <h2 class="sg-section">Currently reading</h2>
+  <div class="sg-shelf">
+    {{ range . }}
+    <div class="sg-shelf-entry">
+      <div class="sg-shelf-row">
+        <span class="sg-shelf-info">
+          <span class="sg-shelf-title">{{ .Title }}</span>
+          <span class="sg-shelf-meta">{{ .Params.author }}{{ with .Params.pub_year }} · {{ . }}{{ end }}</span>
+        </span>
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ $allBooks := where (where site.RegularPages "Section" "books") ".Date" "ge" (time "2018-01-01") }}
+<section class="sg-shelf-section">
+  <div class="sg-chips" id="shelfChips">
+      {{ $years := slice }}
+      {{ range $allBooks }}{{ $y := .Date.Format "2006" }}{{ if not (in $years $y) }}{{ $years = $years | append $y }}{{ end }}{{ end }}
+      {{ range sort $years "value" "desc" }}
+      <button class="sg-chip{{ if eq . (now.Format "2006") }} on{{ end }}" data-shelf="{{ . }}">{{ . }}</button>
+      {{ end }}
+      <button class="sg-chip" data-shelf="all">All</button>
+  </div>
+  <p class="sg-count" id="shelfCount"></p>
+
+  <div class="sg-shelf" id="shelfList">
+    {{ range $allBooks.ByDate.Reverse }}
+    {{ if not (in .Params.categories "reading") }}
+    <div class="sg-shelf-entry" data-year="{{ .Date.Format "2006" }}">
+      {{ $reviewed := "" }}{{ if .Params.reviewed }}{{ $reviewed = .Permalink }}{{ with .Params.review_url }}{{ $reviewed = . }}{{ end }}{{ end }}
+      {{ if .Params.isbn }}
+      <details class="sg-shelf-details">
+        <summary class="sg-shelf-row">
+          <span class="sg-shelf-info">
+            <span class="sg-shelf-title">{{ with $reviewed }}<a href="{{ . }}" class="sg-reviewed">Reviewed</a> {{ end }}{{ .Title }}</span>
+            <span class="sg-shelf-meta">{{ .Params.author }}{{ with .Params.pub_year }} · {{ . }}{{ end }}</span>
+          </span>
+          <span class="sg-shelf-year">{{ .Date.Format "2006" }}</span>
+        </summary>
+        <div class="sg-shelf-expanded">
+          <span class="sg-shelf-isbn">ISBN {{ .Params.isbn }}</span>
+          <span class="sg-shelf-links">
+            <a href="https://worldcat.org/isbn/{{ .Params.isbn }}">WorldCat</a>
+            <a href="https://openlibrary.org/isbn/{{ .Params.isbn }}">Open Library</a>
+            <a href="https://bookshop.org/beta-search?keywords={{ .Params.isbn }}">Bookshop</a>
+          </span>
+          {{ with .Params.publisher }}<span class="sg-shelf-publisher">{{ . }}</span>{{ end }}
+        </div>
+      </details>
+      {{ else }}
+      <div class="sg-shelf-row">
+        <span class="sg-shelf-info">
+          <span class="sg-shelf-title">{{ with $reviewed }}<a href="{{ . }}" class="sg-reviewed">Reviewed</a> {{ end }}{{ .Title }}</span>
+          <span class="sg-shelf-meta">{{ .Params.author }}{{ with .Params.pub_year }} · {{ . }}{{ end }}</span>
+        </span>
+        <span class="sg-shelf-year">{{ .Date.Format "2006" }}</span>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+    {{ end }}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var chips = document.querySelectorAll('#shelfChips .sg-chip');
+    var entries = document.querySelectorAll('#shelfList .sg-shelf-entry');
+    var count = document.getElementById('shelfCount');
+    function apply(shelf) {
+      var visible = 0;
+      entries.forEach(function (e) {
+        var show = shelf === 'all' || e.dataset.year === shelf;
+        e.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      count.textContent = visible + ' book' + (visible !== 1 ? 's' : '') + (shelf === 'all' ? '' : ' in ' + shelf);
+    }
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('on'); });
+        chip.classList.add('on');
+        apply(chip.dataset.shelf);
+      });
+    });
+    var active = document.querySelector('#shelfChips .sg-chip.on');
+    apply(active ? active.dataset.shelf : 'all');
+  })();
+</script>
+{{ end }}

@@ -12,11 +12,11 @@
   {{ if in (slice "blog" "microblog") .Section }}
   <footer class="sg-article-foot">
     {{ with .Params.tags }}<p class="sg-tags">{{ range $i, $t := . }}{{ if $i }} · {{ end }}<a href="/tags/{{ $t | urlize }}/">{{ $t | humanize }}</a>{{ end }}</p>{{ end }}
-    {{ $pages := where site.RegularPages "Section" "in" (slice "blog" "microblog") }}
-    <nav class="sg-prevnext">
-      {{ with $pages.Prev . }}<a href="{{ .RelPermalink }}" rel="prev">&larr; {{ .Title }}</a>{{ else }}<span></span>{{ end }}
-      {{ with $pages.Next . }}<a href="{{ .RelPermalink }}" rel="next">{{ .Title }} &rarr;</a>{{ end }}
-    </nav>
+    {{/* Related content: Hugo's .Related ranks by shared tags, keywords and date (default config) */}}
+    {{ with first 3 ((where site.RegularPages "Section" "in" (slice "blog" "microblog")).Related .) }}
+    <h2 class="sg-section">Related</h2>
+    {{ partial "sg-list.html" . }}
+    {{ end }}
     <a href="https://brid.gy/publish/bluesky" class="u-syndication" hidden></a>
   </footer>
   {{ end }}
