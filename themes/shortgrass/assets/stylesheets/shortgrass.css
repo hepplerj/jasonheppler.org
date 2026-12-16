@@ -406,6 +406,104 @@ img, video, iframe { max-width: 100%; height: auto; }
   .lm-about-links { grid-template-columns: 1fr; gap: 28px; }
 }
 
+/* ---- Twitter archive (/tweets/) ---- */
+.lm-search {
+  font: 15px var(--sans);
+  padding: 8px 12px;
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  min-width: 200px;
+}
+
+.lm-search:focus { outline: none; border-color: var(--accent); }
+
+.tw-histogram { margin: 30px 0 8px; overflow-x: auto; }
+
+.tw-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin: 24px 0 14px;
+}
+
+.tw-controls .lm-search { flex: 1; min-width: 220px; }
+
+.tw-replies {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tw-replies input { accent-color: var(--accent); }
+
+.tw-years { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 22px; }
+
+.tw-year-link {
+  padding: 3px 10px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.tw-year-link:hover { color: var(--accent); border-color: currentColor; }
+
+.tw-count { margin: 0 0 24px; font-size: 14px; color: var(--muted); }
+
+.tw-year-section { margin: 0 0 40px; }
+
+.sg-main .tw-year {
+  margin: 0 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 24px;
+  scroll-margin-top: 20px;
+}
+
+.sg-main .tw-month {
+  margin: 28px 0 6px;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tw-item { padding: 12px 0; border-top: 1px solid var(--hair); }
+
+.tw-text { margin: 0 0 4px; font-size: 16px; line-height: 1.55; overflow-wrap: anywhere; }
+
+.tw-meta { display: flex; gap: 14px; font-size: 13px; color: var(--muted); }
+
+.tw-meta a { color: var(--muted); text-decoration: none; }
+
+.tw-meta a:hover { color: var(--accent); }
+
+.tw-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  padding: 6px 11px;
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+
+.tw-top:hover { color: var(--accent); }
+
 /* ---- Lists: title left, date right ---- */
 .sg-list {
   list-style: none;
