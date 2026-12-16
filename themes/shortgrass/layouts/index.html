@@ -5,16 +5,15 @@
         <p>Because we live in an era of climate emergency, most of my work is concerned with land, water, and energy, and the history tied up within these: who controlled access to them, how they were owned and used, what stories we tell about places, and how the landscape is a record of history and power.</p>
 
         {{ with index (sort (where (where site.RegularPages "Section" "publications") ".Params.image" "ne" nil) ".Params.year" "desc") 0 }}
-        <div class="qs-book">
-          <a href="{{ .RelPermalink }}" class="qs-book-cover" tabindex="-1" aria-hidden="true">
+        <div class="sg-bookcard">
+          <a href="{{ .RelPermalink }}" class="sg-bookcard-cover" tabindex="-1" aria-hidden="true">
             <img src="/assets/images/{{ .Params.image }}" alt="" loading="lazy" decoding="async">
           </a>
-          <div class="qs-book-body">
-            <p class="qs-book-label">My most recent book</p>
-            <p class="qs-book-title"><a href="{{ .RelPermalink }}"><em>{{ .Title }}</em></a></p>
-            <p class="qs-book-meta">{{ .Params.publisher }} · {{ .Params.year }}</p>
+          <div class="sg-bookcard-body">
+            <p class="sg-bookcard-title"><a href="{{ .RelPermalink }}"><em>{{ .Title }}</em></a></p>
+            <p class="sg-bookcard-meta">{{ .Params.publisher }} · {{ .Params.year }}</p>
             {{ with .Params.short_quote }}
-            <blockquote class="qs-book-quote">
+            <blockquote class="sg-bookcard-quote">
               <p>&ldquo;{{ .text }}&rdquo;</p>
               <cite>{{ .author }}, {{ with .url }}<a href="{{ . }}">{{ end }}<em>{{ .publication }}</em>{{ with .url }}</a>{{ end }}</cite>
             </blockquote>
@@ -23,37 +22,5 @@
         </div>
         {{ end }}
 
-        <p>I also co-edited <a href="/publications/digital-community-engagement/"><em>Digital Community Engagement: Partnering Communities with the Academy</em></a>, winner of the National Council on Public History&rsquo;s 2021 book award.</p>
-
-        <p>I have several large writing projects under way, in order of the attention they are currently receiving:</p>
-
-        <ul>
-          <li>a new regional history of the Sagebrush Rebellion, with a digital companion at <a href="https://governingground.org">Governing Ground</a></li>
-          <li>a biography of the Murie brothers</li>
-          <li>a new biography of Wallace Stegner</li>
-          <li>an environmental history of the Platte River</li>
-        </ul>
-
-        <p>You can also find the <a href="/courses/">courses I&rsquo;ve taught</a> and my <a href="https://jasonheppler.org/files/jah-cv.pdf">full CV</a>.</p>
-
-</div>
-
-<h2 class="sg-section">Recent writing</h2>
-{{ partial "sg-list.html" (first 8 (where site.RegularPages "Section" "in" (slice "blog" "microblog")).ByDate.Reverse) }}
-<p class="sg-more"><a href="/archive/">All writing &rarr;</a></p>
-
-<div class="sg-prose">
-        <p>I spend most of my time on the indie web, but there are a few other places you can find me:</p>
-        <div class="sg-elsewhere">
-          <a data-name="jason" data-domain="jasonheppler.org">Email</a>
-          {{ with site.Params.social.bluesky }}<a href="{{ . }}">Bluesky</a>{{ end }}
-          {{ with site.Params.social.microblog }}<a href="{{ . }}">micro.blog</a>{{ end }}
-          {{ with site.Params.social.mastodon }}<a href="{{ . }}" rel="me">Mastodon</a>{{ end }}
-          {{ with site.Params.social.github }}<a href="{{ . }}">GitHub</a>{{ end }}
-          {{ with site.Params.social.google_scholar }}<a href="{{ . }}">Google Scholar</a>{{ end }}
-          {{ with site.Params.social.knowledge_commons }}<a href="{{ . }}">Knowledge Commons</a>{{ end }}
-          {{ with site.Params.social.orcid }}<a href="{{ . }}">ORCID</a>{{ end }}
-          {{ with site.Params.social.zotero }}<a href="{{ . }}">Zotero</a>{{ end }}
-        </div>
 </div>
 {{ end }}
