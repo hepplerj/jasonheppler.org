@@ -697,6 +697,46 @@ img, video, iframe { max-width: 100%; height: auto; }
 
 .sg-main figcaption p { margin: 0; }
 
+/* Photo collections: <div class="masonry-grid"> in post content */
+.sg-main .masonry-grid {
+  columns: 3;
+  column-gap: 12px;
+  margin: 2em 0;
+}
+
+.sg-main .masonry-grid img {
+  display: block;
+  width: 100%;
+  margin: 0 0 12px;
+  border-radius: 4px;
+  break-inside: avoid;
+}
+
+.sg-main .masonry-grid p { margin: 0; }
+
+@media (max-width: 860px) { .sg-main .masonry-grid { columns: 2; } }
+
+@media (max-width: 520px) { .sg-main .masonry-grid { columns: 1; } }
+
+/* Click-to-zoom overlay (hepp.js initLightbox appends .photo-lightbox) */
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / .88);
+  cursor: zoom-out;
+}
+
+.photo-lightbox img {
+  max-width: 92vw;
+  max-height: 92vh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
 /* Asides and notices: a tinted note with an accent rule */
 .sg-main aside,
 .sg-main .notice {
