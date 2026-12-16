@@ -645,6 +645,10 @@ img, video, iframe { max-width: 100%; height: auto; }
 
 .sg-signoff { margin-left: auto; color: var(--ink); }
 
+.sg-signoff-name { color: var(--ink); text-decoration: none; }
+
+.sg-signoff-name:hover { color: var(--accent); }
+
 .sg-signoff-bsky {
   display: inline-block;
   margin-left: 4px;
