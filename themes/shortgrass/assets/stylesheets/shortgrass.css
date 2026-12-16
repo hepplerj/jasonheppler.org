@@ -10,7 +10,7 @@
   --ink: #1c1d1b;
   --muted: #6c6b65;
   --hair: #e5e1d7;
-  --accent: var(--acc-light, #8d5c0c);
+  --accent: var(--acc-light, #AF3029);
   --code: #f1ede4;
   /* System fonts only: zero font downloads */
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
