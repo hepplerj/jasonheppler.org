@@ -798,6 +798,24 @@ img, video, iframe { max-width: 100%; height: auto; }
 .lm-row:hover,
 .lm-archive-row:hover { color: var(--accent); }
 
+/* No eyebrows: hide the small label Bluestem templates put above page titles
+   (Teaching, Archive, Tag, Topics, Research, section names). A course page's
+   label is its term, so that one moves under the title instead. */
+.lm-archive-head > .lm-label,
+.lm-article-head > .lm-label { display: none; }
+
+.lm-breadcrumb + .lm-archive-head { display: flex; flex-direction: column; }
+
+.lm-breadcrumb + .lm-archive-head > .lm-label {
+  display: block;
+  order: 1;
+  margin: 6px 0 0;
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 /* Publications: cover + text */
 .lm-pub-tabs { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 500 15px/1.6 var(--sans); }
 .lm-pub-tabs a { text-decoration: none; }
