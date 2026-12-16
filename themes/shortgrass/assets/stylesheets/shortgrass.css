@@ -16,6 +16,9 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: dark;
+  /* names Bluestem's christmas.html reads (snow colour, light wire) */
+  --ba-ink: var(--ink);
+  --ba-hair-strong: var(--muted);
 }
 
 @media (prefers-color-scheme: light) {
@@ -181,6 +184,58 @@ img, video, iframe { max-width: 100%; height: auto; }
   .sg-main { grid-area: 2 / 2; margin-top: 64px; }
 
   .sg-footer { grid-area: 4 / 2; }
+}
+
+/* ---- Theme + snow toggles (Bluestem's min-ui.js / christmas.html drive them) ---- */
+.sg-toggles {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.lm-theme,
+.lm-snow {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: var(--muted);
+  line-height: 0;
+}
+
+.lm-theme:hover,
+.lm-snow:hover { color: var(--accent); }
+
+.lm-theme svg,
+.lm-snow svg { width: 18px; height: 18px; }
+
+.lm-theme svg { display: none; }
+
+:root[data-mode="light"] .lm-ic-light,
+:root[data-mode="dark"] .lm-ic-dark,
+:root[data-mode="auto"] .lm-ic-auto,
+:root:not([data-mode]) .lm-ic-auto { display: block; }
+
+.lm-snow[hidden] { display: none; }
+
+.lm-snow[aria-pressed="false"] { opacity: .4; }
+
+@media (min-width: 900px) {
+  .sg-toggles { margin-top: 14px; }
+}
+
+/* ---- Season: lights hang from the top of the window; the hat sits on the mark ---- */
+.sg-lights,
+:root[data-season="winter"] .bf-header.sg-lights {
+  position: fixed;
+  view-transition-name: sg-lights;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 50;
 }
 
 /* ---- Lists: title left, date right ---- */
