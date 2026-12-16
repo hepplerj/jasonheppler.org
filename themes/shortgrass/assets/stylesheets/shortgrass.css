@@ -20,6 +20,7 @@
   --paper: var(--bg);
   --field-bg: var(--code);
   --pine: var(--accent);
+  --icon-filter: brightness(0);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -30,6 +31,7 @@
     --hair: #2b3032;
     --accent: var(--acc-dark, #e2b354);
     --code: #1d2124;
+    --icon-filter: brightness(0) invert(1);
     color-scheme: dark;
   }
 }
@@ -41,6 +43,7 @@
   --hair: #2b3032;
   --accent: var(--acc-dark, #e2b354);
   --code: #1d2124;
+  --icon-filter: brightness(0) invert(1);
   color-scheme: dark;
 }
 
@@ -645,6 +648,20 @@ img, video, iframe { max-width: 100%; height: auto; }
 
 .sg-signoff { margin-left: auto; color: var(--ink); }
 
+.sg-carbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.sg-carbon:hover { color: var(--accent); }
+
+.sg-carbon svg { width: 13px; height: 13px; flex: none; }
+
+.sg-carbon sub { font-size: .7em; vertical-align: -.15em; }
+
 .sg-signoff-name { color: var(--ink); text-decoration: none; }
 
 .sg-signoff-name:hover { color: var(--accent); }
@@ -1044,6 +1061,43 @@ a.sg-chip { text-decoration: none; font-size: 14px; padding: 4px 12px; }
   letter-spacing: .08em;
   text-transform: uppercase;
   text-decoration: none;
+}
+
+/* ---- Low Impact page: metrics panel (markup in content/page/low-impact.md) ---- */
+.sg-main .metrics_container {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  margin: 2em 0;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sg-main .metrics-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 24px;
+  text-align: center;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.sg-main .metrics-right {
+  display: flex;
+  align-items: center;
+  padding: 28px;
+}
+
+.sg-main .metrics_container p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+.sg-main .metrics-left strong { color: var(--accent); }
+
+.sg-main .metrics__img { width: 36px; height: 36px; filter: var(--icon-filter); opacity: .8; }
+
+@media (max-width: 640px) {
+  .sg-main .metrics_container { grid-template-columns: 1fr; }
 }
 
 /* ---- Small shared pieces ---- */
