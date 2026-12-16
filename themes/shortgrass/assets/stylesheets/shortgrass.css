@@ -297,7 +297,7 @@ img, video, iframe { max-width: 100%; height: auto; }
 }
 
 /* ---- Projects (/research/) ---- */
-.sg-lead { color: var(--muted); }
+.sg-lead { color: var(--ink); }
 
 .sg-featured {
   display: grid;
