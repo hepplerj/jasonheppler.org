@@ -1127,3 +1127,4 @@ a.sg-chip { text-decoration: none; font-size: 14px; padding: 4px 12px; }
 
 #searchResults .meta,
 #searchResults .desc { display: block; font-size: 13px; color: var(--muted); }
+.sg-shelf:not(#shelfList) .sg-shelf-year { display: none; } /* currently reading: no year column */

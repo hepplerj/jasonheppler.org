@@ -14,12 +14,7 @@
   <div class="sg-shelf">
     {{ range . }}
     <div class="sg-shelf-entry">
-      <div class="sg-shelf-row">
-        <span class="sg-shelf-info">
-          <span class="sg-shelf-title">{{ .Title }}</span>
-          <span class="sg-shelf-meta">{{ .Params.author }}{{ with .Params.pub_year }} · {{ . }}{{ end }}</span>
-        </span>
-      </div>
+      {{ partial "sg-shelf-entry.html" . }}
     </div>
     {{ end }}
   </div>
@@ -42,35 +37,7 @@
     {{ range $allBooks.ByDate.Reverse }}
     {{ if not (in .Params.categories "reading") }}
     <div class="sg-shelf-entry" data-year="{{ .Date.Format "2006" }}">
-      {{ $reviewed := "" }}{{ if .Params.reviewed }}{{ $reviewed = .Permalink }}{{ with .Params.review_url }}{{ $reviewed = . }}{{ end }}{{ end }}
-      {{ if .Params.isbn }}
-      <details class="sg-shelf-details">
-        <summary class="sg-shelf-row">
-          <span class="sg-shelf-info">
-            <span class="sg-shelf-title">{{ with $reviewed }}<a href="{{ . }}" class="sg-reviewed">Reviewed</a> {{ end }}{{ .Title }}</span>
-            <span class="sg-shelf-meta">{{ .Params.author }}{{ with .Params.pub_year }} · {{ . }}{{ end }}</span>
-          </span>
-          <span class="sg-shelf-year">{{ .Date.Format "2006" }}</span>
-        </summary>
-        <div class="sg-shelf-expanded">
-          <span class="sg-shelf-isbn">ISBN {{ .Params.isbn }}</span>
-          <span class="sg-shelf-links">
-            <a href="https://worldcat.org/isbn/{{ .Params.isbn }}">WorldCat</a>
-            <a href="https://openlibrary.org/isbn/{{ .Params.isbn }}">Open Library</a>
-            <a href="https://bookshop.org/beta-search?keywords={{ .Params.isbn }}">Bookshop</a>
-          </span>
-          {{ with .Params.publisher }}<span class="sg-shelf-publisher">{{ . }}</span>{{ end }}
-        </div>
-      </details>
-      {{ else }}
-      <div class="sg-shelf-row">
-        <span class="sg-shelf-info">
-          <span class="sg-shelf-title">{{ with $reviewed }}<a href="{{ . }}" class="sg-reviewed">Reviewed</a> {{ end }}{{ .Title }}</span>
-          <span class="sg-shelf-meta">{{ .Params.author }}{{ with .Params.pub_year }} · {{ . }}{{ end }}</span>
-        </span>
-        <span class="sg-shelf-year">{{ .Date.Format "2006" }}</span>
-      </div>
-      {{ end }}
+      {{ partial "sg-shelf-entry.html" . }}
     </div>
     {{ end }}
     {{ end }}
