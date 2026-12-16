@@ -1,5 +1,6 @@
 {{ $nav := slice
-  (dict "name" "About" "url" "/" "on" (or .IsHome (eq .RelPermalink "/about/")))
+  (dict "name" "Home" "url" "/" "on" .IsHome)
+  (dict "name" "About" "url" "/about/" "on" (eq .RelPermalink "/about/"))
   (dict "name" "Writing" "url" "/archive/" "on" (or (in (slice "blog" "microblog" "tags") .Section) (eq .RelPermalink "/archive/")))
   (dict "name" "Publications" "url" "/publications/" "on" (eq .Section "publications"))
   (dict "name" "Projects" "url" "/research/" "on" (or (eq .Section "projects") (eq .RelPermalink "/research/")))
