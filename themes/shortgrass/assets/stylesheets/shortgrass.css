@@ -238,6 +238,45 @@ img, video, iframe { max-width: 100%; height: auto; }
   z-index: 50;
 }
 
+/* ---- Homepage: latest-book card ---- */
+.qs-book {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 24px;
+  margin: 32px 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.qs-book-cover img { display: block; width: 100%; }
+
+.qs-book-body p { margin: 0; }
+
+.qs-book-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.qs-book-title { margin-top: 6px !important; font-size: 20px; line-height: 1.35; font-weight: 600; }
+
+.qs-book-title a { color: var(--ink); text-decoration: none; }
+
+.qs-book-title a:hover { color: var(--accent); }
+
+.qs-book-meta { margin-top: 4px !important; font-size: 15px; color: var(--muted); }
+
+.qs-book-quote { margin: 14px 0 0 !important; padding: 0 !important; border: 0 !important; color: var(--ink) !important; }
+
+.qs-book-quote cite { display: block; margin-top: 4px; font-size: 14px; font-style: normal; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .qs-book { grid-template-columns: 80px 1fr; gap: 16px; }
+}
+
 /* ---- Lists: title left, date right ---- */
 .sg-list {
   list-style: none;
