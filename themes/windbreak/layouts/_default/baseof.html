@@ -2,7 +2,7 @@
 <html lang="{{ site.Language.Locale | default "en" }}">
 <head>
   {{ partial "sg-head.html" . }}
-  {{ $css := resources.Get "stylesheets/shortgrass.css" | resources.Minify | resources.Fingerprint "sha512" }}
+  {{ $css := resources.Get "stylesheets/windbreak.css" | resources.Minify | resources.Fingerprint "sha512" }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
   {{/* Speed: prerender same-site pages on hover/pointerdown (Chromium; others ignore it) */}}
   <script type="speculationrules">

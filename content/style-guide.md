@@ -4,7 +4,7 @@ date: 2026-08-19
 description: A reference for the typography, patterns, and components that make up jasonheppler.org.
 ---
 
-This page collects the typography, patterns, and components that make up the site. The current theme is one I developed called [Shortgrass](/colophon/): a quiet, system-font design with a left-hand navigation rail, warm paper and ink tones, and Flexoki red-on-light / gold-on-dark links.
+This page collects the typography, patterns, and components that make up the site. The current theme is one I developed called [Windbreak](/colophon/): a quiet, system-font design with a left-hand navigation rail, warm paper and ink tones, and Flexoki red-on-light / gold-on-dark links.
 
 ## Typography
 

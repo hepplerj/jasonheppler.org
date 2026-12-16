@@ -1,4 +1,4 @@
-// Shortgrass UI: email links, theme switcher, ink picker.
+// Windbreak UI: email links, theme switcher, ink picker.
 
 // Email obfuscation: build the address from data attributes on click.
 document.querySelectorAll('a[data-name][data-domain]').forEach(function (el) {
