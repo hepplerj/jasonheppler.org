@@ -631,7 +631,31 @@ img, video, iframe { max-width: 100%; height: auto; }
   color: var(--muted);
 }
 
-.sg-tags { margin: 0 0 20px; }
+.sg-signoff-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 0 0 20px;
+}
+
+.sg-tags,
+.sg-signoff { margin: 0; }
+
+.sg-signoff { margin-left: auto; color: var(--ink); }
+
+.sg-signoff-bsky {
+  display: inline-block;
+  margin-left: 4px;
+  color: var(--muted);
+  vertical-align: -2px;
+  line-height: 0;
+}
+
+.sg-signoff-bsky svg { width: 15px; height: 15px; }
+
+.sg-signoff-bsky:hover { color: #1185fe; }
 
 .sg-tags a { color: var(--muted); }
 
