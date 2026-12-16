@@ -1,0 +1,3 @@
+{{ define "main" }}
+{{ partial "sg-list.html" (where site.RegularPages "Section" "in" (slice "blog" "microblog")).ByDate.Reverse }}
+{{ end }}

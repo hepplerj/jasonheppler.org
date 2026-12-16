@@ -1,0 +1,43 @@
+{{ define "main" }}
+<div class="sg-prose">
+        <p><strong>Hello. My name is <a href="/about/">Jason Heppler</a></strong>. I am a historian of the twentieth-century North American West, Great Plains, and Canadian Prairies. I am the senior developer-scholar at the <a href="https://rrchnm.org">Roy Rosenzweig Center for History and New Media</a> and <a href="https://historyarthistory.gmu.edu/people/jheppler">Adjunct Professor of History</a> at George Mason University, and an Affiliate Fellow at the <a href="https://plains.unl.edu">Center for Great Plains Studies</a> at the University of Nebraska-Lincoln. I split my time between Nebraska and Virginia.</p>
+
+        <p>Because we live in an era of climate emergency, most of my work is concerned with land, water, and energy, and the history tied up within these: who controlled access to them, how they were owned and used, what stories we tell about places, and how the landscape is a record of history and power.</p>
+
+        {{ with index (sort (where (where site.RegularPages "Section" "publications") ".Params.image" "ne" nil) ".Params.year" "desc") 0 }}
+        <p>My most recent book is <a href="{{ .RelPermalink }}"><em>{{ .Title }}</em></a> ({{ .Params.publisher }}, {{ .Params.year }}).{{ with .Params.short_quote }} &ldquo;{{ .text }}&rdquo; &mdash;{{ .author }}, <em>{{ .publication }}</em>.{{ end }}</p>
+        {{ end }}
+        <p>I also co-edited <a href="/publications/digital-community-engagement/"><em>Digital Community Engagement: Partnering Communities with the Academy</em></a>, winner of the National Council on Public History&rsquo;s 2021 book award.</p>
+
+        <p>I have several large writing projects under way, in order of the attention they are currently receiving:</p>
+
+        <ul>
+          <li>a new regional history of the Sagebrush Rebellion, with a digital companion at <a href="https://governingground.org">Governing Ground</a></li>
+          <li>a biography of the Murie brothers</li>
+          <li>a new biography of Wallace Stegner</li>
+          <li>an environmental history of the Platte River</li>
+        </ul>
+
+        <p>You can also find the <a href="/courses/">courses I&rsquo;ve taught</a> and my <a href="https://jasonheppler.org/files/jah-cv.pdf">full CV</a>.</p>
+
+</div>
+
+<h2 class="sg-section">Recent writing</h2>
+{{ partial "sg-list.html" (first 8 (where site.RegularPages "Section" "in" (slice "blog" "microblog")).ByDate.Reverse) }}
+<p class="sg-more"><a href="/archive/">All writing &rarr;</a></p>
+
+<div class="sg-prose">
+        <p>I spend most of my time on the indie web, but there are a few other places you can find me:</p>
+        <div class="sg-elsewhere">
+          <a data-name="jason" data-domain="jasonheppler.org">Email</a>
+          {{ with site.Params.social.bluesky }}<a href="{{ . }}">Bluesky</a>{{ end }}
+          {{ with site.Params.social.microblog }}<a href="{{ . }}">micro.blog</a>{{ end }}
+          {{ with site.Params.social.mastodon }}<a href="{{ . }}" rel="me">Mastodon</a>{{ end }}
+          {{ with site.Params.social.github }}<a href="{{ . }}">GitHub</a>{{ end }}
+          {{ with site.Params.social.google_scholar }}<a href="{{ . }}">Google Scholar</a>{{ end }}
+          {{ with site.Params.social.knowledge_commons }}<a href="{{ . }}">Knowledge Commons</a>{{ end }}
+          {{ with site.Params.social.orcid }}<a href="{{ . }}">ORCID</a>{{ end }}
+          {{ with site.Params.social.zotero }}<a href="{{ . }}">Zotero</a>{{ end }}
+        </div>
+</div>
+{{ end }}

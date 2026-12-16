@@ -1,0 +1,23 @@
+{{ $nav := slice
+  (dict "name" "About" "url" "/" "on" (or .IsHome (eq .RelPermalink "/about/")))
+  (dict "name" "Writing" "url" "/archive/" "on" (or (in (slice "blog" "microblog" "tags") .Section) (eq .RelPermalink "/archive/")))
+  (dict "name" "Publications" "url" "/publications/" "on" (eq .Section "publications"))
+  (dict "name" "Projects" "url" "/research/" "on" (or (eq .Section "projects") (eq .RelPermalink "/research/")))
+  (dict "name" "Books" "url" "/books/" "on" (eq .Section "books"))
+}}
+<header class="sg-header">
+  <a href="/" class="sg-mark" aria-label="Jason A. Heppler — home">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="120" cy="120" r="110"/>
+        <path d="M92 60 L92 160 Q92 185 65 179"/>
+        <line x1="152" y1="60" x2="152" y2="153"/>
+        <line x1="92" y1="103" x2="152" y2="103"/>
+      </g>
+    </svg>
+  </a>
+  <p class="sg-name"><a href="/">Jason A. Heppler</a></p>
+  <nav class="sg-nav" aria-label="Site">
+    {{ range $nav }}<a href="{{ .url }}"{{ if .on }} aria-current="page"{{ end }}>{{ .name }}</a>{{ end }}
+  </nav>
+</header>
