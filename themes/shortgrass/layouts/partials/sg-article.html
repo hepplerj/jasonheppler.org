@@ -17,6 +17,10 @@
     <h2 class="sg-section">Related</h2>
     {{ partial "sg-list.html" . }}
     {{ end }}
+    {{/* Hidden prev/next so the vim keys h / l (hepp.js) can still step through posts */}}
+    {{ $pages := where site.RegularPages "Section" .Section }}
+    {{ with $pages.Prev . }}<a href="{{ .RelPermalink }}" rel="prev" hidden></a>{{ end }}
+    {{ with $pages.Next . }}<a href="{{ .RelPermalink }}" rel="next" hidden></a>{{ end }}
     <a href="https://brid.gy/publish/bluesky" class="u-syndication" hidden></a>
   </footer>
   {{ end }}

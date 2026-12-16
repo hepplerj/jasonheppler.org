@@ -16,6 +16,10 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light;
+  /* token names some page content uses inline (style-guide swatches) */
+  --paper: var(--bg);
+  --field-bg: var(--code);
+  --pine: var(--accent);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -681,7 +685,63 @@ img, video, iframe { max-width: 100%; height: auto; }
 
 .sg-main pre code { padding: 0; background: none; }
 
-.sg-main figure { margin: 2em 0; }
+.sg-main figure { margin: 2em 0; text-align: center; }
+
+.sg-main figure img {
+  display: block;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
+.sg-main figure a { text-decoration: none; }
+
+.sg-main figcaption p { margin: 0; }
+
+/* Asides and notices: a tinted note with an accent rule */
+.sg-main aside,
+.sg-main .notice {
+  margin: 1.75em 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.sg-main aside > :first-child,
+.sg-main .notice > :first-child { margin-top: 0; }
+
+.sg-main aside > :last-child,
+.sg-main .notice > :last-child { margin-bottom: 0; }
+
+.sg-main .notice--draft { border-left-style: dashed; }
+
+.sg-main mark {
+  padding: 0 .15em;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: inherit;
+}
+
+.sg-main kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--hair);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font: .85em var(--mono);
+}
+
+.sg-main details {
+  margin: 1.5em 0;
+  padding: 10px 14px;
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+}
+
+.sg-main summary { cursor: pointer; font-weight: 600; }
+
+.sg-main details[open] summary { margin-bottom: 8px; }
 
 .sg-main figcaption {
   margin-top: 8px;
