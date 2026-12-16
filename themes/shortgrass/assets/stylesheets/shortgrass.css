@@ -832,6 +832,107 @@ img, video, iframe { max-width: 100%; height: auto; }
 .lm-pub-card-desc { font-size: 16px; }
 .lm-more { font: 500 15px/1.5 var(--sans); text-decoration: none; }
 
+/* Book pages (publications/single): cover beside details, then praise + reviews */
+.lm-breadcrumb {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 15px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lm-breadcrumb:hover { color: var(--accent); }
+
+.lm-bookhead {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.lm-bookhead-cover { position: sticky; top: 32px; }
+
+.lm-bookhead-cover img { display: block; width: 100%; border-radius: 3px; }
+
+.sg-main .lm-bookhead-title { margin: 0; font-size: 26px; line-height: 1.3; }
+
+.lm-bookhead-author,
+.lm-bookhead-publisher { margin: 4px 0 0; font-size: 16px; color: var(--muted); }
+
+.lm-bookhead-buy { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+
+.lm-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lm-btn:hover { opacity: .85; }
+
+.lm-btn-outline { background: none; color: var(--accent); }
+
+.lm-isbn-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 20px 0 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.lm-isbn-item { display: flex; flex-direction: column; }
+
+.lm-isbn-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lm-isbn-number { font: 14px/1.5 var(--mono); }
+
+.lm-bookhead-prose { margin-top: 24px; }
+
+.lm-praise,
+.lm-reviews { margin-top: 56px; }
+
+.lm-praise > .lm-label,
+.lm-reviews > .lm-label { margin: 0 0 16px; }
+
+.lm-praise-grid { display: grid; gap: 24px; }
+
+.sg-main .lm-praise-quote,
+.sg-main .lm-review-quote {
+  margin: 0 0 24px;
+  padding: 0 0 0 20px;
+  border-left: 2px solid var(--accent);
+  color: var(--ink);
+}
+
+.lm-praise-quote p,
+.lm-review-quote p { margin: 0; }
+
+.lm-praise-quote cite,
+.lm-review-quote cite {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-style: normal;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .lm-bookhead { grid-template-columns: 1fr; gap: 24px; }
+  .lm-bookhead-cover { position: static; width: 160px; }
+}
+
 /* Bookshelf: chips + rows */
 .lm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px; }
 .lm-chip {
