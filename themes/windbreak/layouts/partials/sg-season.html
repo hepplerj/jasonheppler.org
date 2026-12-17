@@ -3,7 +3,7 @@
 <style>
 /* <snow-fall> (assets/javascripts/snow.js). The colour is the plug-in's pale blue mixed with the theme's ink:
    ink is dark in light mode, so the snow turns blue-grey and shows on the pale paper; in dark mode it stays pale. */
-snow-fall{--snow-fall-color:color-mix(in srgb,var(--ink) 42%,#e0f7fa);z-index:9999}
+snow-fall{--snow-fall-color:var(--snow);z-index:9999}
 :root[data-snow="off"] snow-fall{display:none}
 @media (prefers-reduced-motion:reduce){snow-fall{display:none}}
 /* string of lights, in season only: a wire hung from the top of the window that sags in swags (::before, a mask so it

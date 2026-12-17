@@ -22,6 +22,7 @@
   --pine: var(--accent);
   --icon-filter: brightness(0);
   --green: #66800B; /* Flexoki green-600 */
+  --snow: #b8d4e2; /* icy blue: dark flakes read as dust on light paper */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -34,6 +35,7 @@
     --code: #1d2124;
     --icon-filter: brightness(0) invert(1);
     --green: #879A39; /* Flexoki green-400 */
+    --snow: color-mix(in srgb, var(--ink) 42%, #e0f7fa);
     color-scheme: dark;
   }
 }
@@ -47,6 +49,7 @@
   --code: #1d2124;
   --icon-filter: brightness(0) invert(1);
   --green: #879A39;
+  --snow: color-mix(in srgb, var(--ink) 42%, #e0f7fa);
   color-scheme: dark;
 }
 
