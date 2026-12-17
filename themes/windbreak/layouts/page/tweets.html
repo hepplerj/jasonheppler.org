@@ -135,13 +135,19 @@ function buildChart() {
   });
   var allYM = new Set([].concat(Object.keys(tweetsByMonth), Object.keys(postsByMonth), Object.keys(microByMonth), Object.keys(bskyByMonth)));
   var sorted = [...allYM].sort();
-  var data = [];
+  var data = [], months = [];
+  var fmtMonth = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
   sorted.forEach(function (ym) {
     var label = new Date(ym + "-01T00:00:00Z");
     if (tweetsByMonth[ym]) data.push({ label: label, count: tweetsByMonth[ym], type: "Tweets" });
     if (postsByMonth[ym]) data.push({ label: label, count: postsByMonth[ym], type: "Blog posts" });
     if (microByMonth[ym]) data.push({ label: label, count: microByMonth[ym], type: "Micro.blog" });
     if (bskyByMonth[ym]) data.push({ label: label, count: bskyByMonth[ym], type: "Bluesky" });
+    // One tooltip per month listing every series, instead of one per bar segment
+    var parts = [["Tweets", tweetsByMonth[ym]], ["Blog posts", postsByMonth[ym]], ["Micro.blog", microByMonth[ym]], ["Bluesky", bskyByMonth[ym]]].filter(function (p) { return p[1]; });
+    var total = parts.reduce(function (n, p) { return n + p[1]; }, 0);
+    var mid = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 15));
+    months.push({ x: mid, total: total, text: fmtMonth.format(label) + "\n" + parts.map(function (p) { return p[0] + ": " + p[1]; }).join("\n") + (parts.length > 1 ? "\nTotal: " + total : "") });
   });
   var w = Math.min(720, histEl.clientWidth);
   var chart = Plot.plot({
@@ -150,7 +156,7 @@ function buildChart() {
     y: { label: "Posts", grid: true },
     color: { domain: ["Tweets", "Blog posts", "Micro.blog", "Bluesky"], range: ["#3a6ea5", blogRed, "#c8a85a", "#1185fe"], legend: true },
     style: { background: "transparent", color: ink, fontSize: "12px", fontFamily: "var(--mono)" },
-    marks: [ Plot.rectY(data, { x: "label", interval: "month", y: "count", fill: "type", inset: 0, tip: { format: { x: "%b %Y" } } }), Plot.ruleY([0]) ]
+    marks: [ Plot.rectY(data, { x: "label", interval: "month", y: "count", fill: "type", inset: 0 }), Plot.ruleY([0]), Plot.tip(months, Plot.pointerX({ x: "x", y: "total", title: "text" })) ]
   });
   histEl.replaceChildren(chart);
 }
