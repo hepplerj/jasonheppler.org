@@ -115,6 +115,7 @@
 import * as Plot from "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6/+esm";
 var styles = getComputedStyle(document.documentElement);
 var ink = styles.getPropertyValue('--muted').trim() || '#8a8273';
+var blogRed = styles.colorScheme === 'dark' ? '#D14D41' : '#AF3029'; // Flexoki red-400 / red-600
 var search = document.getElementById('tweetSearch');
 var hideRepliesBox = document.getElementById('hideReplies');
 var countEl = document.getElementById('tweetCount');
@@ -147,7 +148,7 @@ function buildChart() {
     width: w, height: 220, marginBottom: 28,
     x: { type: "utc", label: null, ticks: w < 480 ? "5 years" : w < 680 ? "2 years" : "year", tickFormat: "%Y" },
     y: { label: "Posts", grid: true },
-    color: { domain: ["Tweets", "Blog posts", "Micro.blog", "Bluesky"], range: ["#3a6ea5", "#2f5a43", "#c8a85a", "#1185fe"], legend: true },
+    color: { domain: ["Tweets", "Blog posts", "Micro.blog", "Bluesky"], range: ["#3a6ea5", blogRed, "#c8a85a", "#1185fe"], legend: true },
     style: { background: "transparent", color: ink, fontSize: "12px", fontFamily: "var(--mono)" },
     marks: [ Plot.rectY(data, { x: "label", interval: "month", y: "count", fill: "type", inset: 0, tip: { format: { x: "%b %Y" } } }), Plot.ruleY([0]) ]
   });
