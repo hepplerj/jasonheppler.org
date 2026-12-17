@@ -25,6 +25,7 @@
 </aside>
 {{ end }}
 
+{{ if .Params.toc }}<nav class="sg-toc" aria-label="Contents"><p class="sg-label">Contents</p>{{ .TableOfContents }}</nav>{{ end }}
 <div class="sg-prose">
   {{ .Content }}
 </div>

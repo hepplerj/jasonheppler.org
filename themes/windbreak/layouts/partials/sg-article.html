@@ -5,6 +5,7 @@
     <time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
     {{ end }}
   </header>
+  {{ if .Params.toc }}<nav class="sg-toc" aria-label="Contents"><p class="sg-label">Contents</p>{{ .TableOfContents }}</nav>{{ end }}
   <div class="sg-prose e-content">
     {{ .Content }}
     {{ with .Params.external }}<p><a class="u-bookmark-of" href="{{ . }}">Visit link &rarr;</a></p>{{ end }}

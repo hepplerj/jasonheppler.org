@@ -1230,3 +1230,13 @@ a.sg-chip { text-decoration: none; font-size: 14px; padding: 4px 12px; }
 #searchResults .meta,
 #searchResults .desc { display: block; font-size: 13px; color: var(--muted); }
 .sg-shelf:not(#shelfList) .sg-shelf-year { display: none; } /* currently reading: no year column */
+
+/* Table of contents (front matter: toc: true) */
+.sg-toc { margin: 0 0 2em; padding: 14px 18px; border: 1px solid var(--hair); border-radius: 8px; font-size: 15px; }
+.sg-toc .sg-label { margin: 0 0 6px; }
+.sg-toc ul { margin: 0; padding-left: 1.1em; list-style: none; }
+.sg-toc > nav > ul { padding-left: 0; }
+.sg-toc li { margin: 2px 0; }
+.sg-toc a { color: var(--ink); text-decoration: none; }
+.sg-toc a:hover { color: var(--accent); }
+.sg-prose :is(h2, h3) { scroll-margin-top: 1.5em; }
