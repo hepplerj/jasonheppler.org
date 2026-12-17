@@ -32,7 +32,7 @@
   {{ $microMonthCounts = merge $microMonthCounts (dict .month .count) }}
 {{ end }}
 
-{{/* Bluesky counts by year-month (data/bluesky.json, from `just bluesky`) */}}
+{{/* Bluesky counts by year-month (data/bluesky.json, from `just counts`) */}}
 {{ $bskyMonthCounts := dict }}
 {{ range hugo.Data.bluesky }}
   {{ $bskyMonthCounts = merge $bskyMonthCounts (dict .month .count) }}
