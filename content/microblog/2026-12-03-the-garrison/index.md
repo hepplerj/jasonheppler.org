@@ -3,7 +3,8 @@ title: "The Garrison"
 date: "2026-12-03T21:35:46-06:00"
 slug: "auden-the-garrison"
 # external: ""
-tags: [auden, poetry]
+tags:
+  - poetry
 ---
 
 W. H. Auden, from "The Garrison":

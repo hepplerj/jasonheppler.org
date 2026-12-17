@@ -3,6 +3,7 @@ author: Jason Heppler
 date: 2011-10-12T17:03:39Z
 tags:
   - digital-history
+  - mapping-and-visualization
 title: Models for Narrative in Digital Humanities
 url: /2011/10/12/narrative-in-digital-scholarship/
 lede: A reading reflection on Franco Moretti for HIST946.

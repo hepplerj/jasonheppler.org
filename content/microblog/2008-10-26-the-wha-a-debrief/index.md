@@ -2,6 +2,7 @@
 date: 2008-10-26T16:53:47Z
 tags:
   - academia
+  - conferences
 title: "The WHA: A Debrief"
 url: /2008/10/26/the-wha-a-debrief/
 wordpress_id: 46

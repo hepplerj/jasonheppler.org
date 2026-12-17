@@ -6,4 +6,5 @@ source: The Conversation
 lede: Long before Silicon Valley became synonymous with tech startups, it was orchards and aerospace — and the chemicals that came with both.
 tags:
   - environmental-history
+  - the-west
 ---

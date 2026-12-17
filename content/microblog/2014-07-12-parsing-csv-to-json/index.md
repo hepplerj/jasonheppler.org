@@ -3,6 +3,7 @@ date: 2014-07-12T08:09:46Z
 post_type: Essay
 tags:
   - programming
+  - mapping-and-visualization
 title: Simple Parsing CSV to JSON
 url: /2014/07/12/parsing-csv-to-json/
 lede: A simple Ruby script for parsing a CSV into JSON.

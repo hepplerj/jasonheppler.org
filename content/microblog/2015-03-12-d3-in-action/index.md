@@ -5,8 +5,9 @@ external: http://www.amazon.com/gp/product/1617292117/ref=as_li_tl?ie=UTF8&camp=
 categories:
 - programming
 tags:
-- programming
-- digital-history
+  - programming
+  - digital-history
+  - mapping-and-visualization
 ---
 
 I've been remiss in pointing out that my buddy Elijah Meeks' *D3 in

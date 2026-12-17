@@ -6,7 +6,8 @@ categories:
 title: Secrets of Data Visualization
 url: /2013/02/23/secrets-of-data-visualization/
 tags:
-- programming
+  - programming
+  - mapping-and-visualization
 ---
 
 [Nate Agrin and Nick Rabinowitz offer warnings](http://www.netmagazine.com/features/seven-dirty-secrets-data-visualisation) when considering the visualization of data:

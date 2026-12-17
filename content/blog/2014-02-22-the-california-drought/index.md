@@ -1,6 +1,7 @@
 ---
 tags:
   - environmental-history
+  - the-west
 date: 2014-02-22T21:16:26Z
 hero: sj_ponds.webp
 hero_alt: "Percolation ponds along Guadalupe Creek, San Jose"

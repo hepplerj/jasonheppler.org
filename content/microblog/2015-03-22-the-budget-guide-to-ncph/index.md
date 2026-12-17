@@ -5,8 +5,9 @@ external: http://elizabethcatte.com/2015/01/27/the-budget-guide-to-nashville-ncp
 categories:
 - conferences
 tags:
-- academia
-- public-history
+  - academia
+  - public-history
+  - conferences
 ---
 
 If you, like me, will be heading to Nashville in a few weeks for the

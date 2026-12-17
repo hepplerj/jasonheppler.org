@@ -6,7 +6,8 @@ categories:
 title: Visualizing Historical Data and the Rise of Digital Humanities
 url: /2011/06/09/visualizing-historical-data-and-the-rise-of-digital-humanities/
 tags:
-- digital-history
+  - digital-history
+  - mapping-and-visualization
 ---
 
 [David Zax](http://www.fastcompany.com/1758538/the-rise-of-digital-humanities): 

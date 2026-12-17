@@ -6,6 +6,7 @@ ShowToc: false
 lede: "Analyzing Twitter during #WHA2021."
 tags:
   - academia
+  - conferences
 ---
 
 As I do after every Western History Association meeting, I like to analyze the tweets on the days leading up to and during the conference. Things were a bit different this year, with a combination of a virtual pre-conference and the in-person conference a week later -- so the tweets are a bit different this year. 

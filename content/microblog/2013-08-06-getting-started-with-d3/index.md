@@ -3,6 +3,7 @@ date: 2013-08-06T22:14:20Z
 description: Some resources for getting started with D3.js.
 tags:
   - programming
+  - mapping-and-visualization
 title: Getting Started with D3
 url: /2013/08/06/getting-started-with-d3/
 lede: An overview for getting started with D3.

@@ -5,6 +5,7 @@ slug: twitter-wha2020
 lede: "Analyzing Twitter during #WHA2020."
 tags:
   - academia
+  - conferences
 ---
 
 As usual, after every Western History Association conference I like to analyze tweets in the days leading up to the conference and for the duration of the conference itself. And although this year’s conference went virtual, it didn’t mean any less tweeting.

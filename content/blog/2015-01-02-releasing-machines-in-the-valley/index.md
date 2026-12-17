@@ -3,6 +3,7 @@ title: The Machines in the Valley Digital History Project
 date: 2015-01-02
 tags:
   - digital-history
+  - the-west
 lede: Announcing the release of my dissertation's digital history component.
 ---
 

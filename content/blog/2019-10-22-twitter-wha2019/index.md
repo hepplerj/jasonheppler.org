@@ -4,6 +4,7 @@ date: 2019-10-22T10:03:39-05:00
 lede: "Analyzing Twitter during #WHA2019."
 tags:
   - academia
+  - conferences
 ---
 
 Every year following the [Western History Association's annual meeting](http://westernhistory.org) I like to dig into the Twitter usage around the conference. We just wrapped up `#WHA2019` and it's time to dig into the data a bit. Compare this to [last year's data and analysis](https://jasonheppler.org/2018/10/23/twitter-use-at-wha2018/).

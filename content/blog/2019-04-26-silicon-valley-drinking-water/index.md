@@ -6,4 +6,5 @@ source: Washington Post
 lede: The region's long history of industrial contamination — and the legal battles it spawned — offers a model for communities confronting polluted groundwater today.
 tags:
   - environmental-history
+  - the-west
 ---

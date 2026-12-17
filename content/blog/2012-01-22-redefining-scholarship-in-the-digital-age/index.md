@@ -1,6 +1,8 @@
 ---
 date: 2012-01-22T13:01:44Z
-tags: [academia]
+tags:
+  - academia
+  - conferences
 title: Redefining Scholarship in the Digital Age
 url: /2012/01/22/redefining_scholarship_in_the_digital_age/
 lede: "Please consider endorsing our call for the AHA to evaluate the role of digital scholarship in peer review, tenure, and promotion."
