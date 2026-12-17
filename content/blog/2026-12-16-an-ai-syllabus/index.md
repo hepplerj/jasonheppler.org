@@ -1,6 +1,6 @@
 ---
 title: "Imagining an AI Seminar"
-date: "2026-12-16T19:34:32-06:00"
+date: "2026-12-17T08:34:32-06:00"
 slug: "an-ai-syllabus"
 lede: "My imagined seminar on history and generative AI"
 tags: [teaching, artificial-intelligence, digital-history]
