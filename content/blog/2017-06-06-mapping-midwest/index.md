@@ -3,6 +3,7 @@ title: Mapping Midwest
 date: 2017-06-06
 tags:
   - digital-history
+  - mapping-and-visualization
 lede: An overview of the keynote address I gave at the 2017 Midwestern History Conference.
 ---
 

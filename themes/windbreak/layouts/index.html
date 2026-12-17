@@ -1,8 +1,6 @@
 {{ define "main" }}
 <div class="sg-prose">
-        <p><strong>Hello. My name is <a href="/about/">Jason Heppler</a></strong>. I am a historian of the twentieth-century North American West, Great Plains, and Canadian Prairies. I am the senior developer-scholar at the <a href="https://rrchnm.org">Roy Rosenzweig Center for History and New Media</a> and <a href="https://historyarthistory.gmu.edu/people/jheppler">Adjunct Professor of History</a> at George Mason University, and an Affiliate Fellow at the <a href="https://plains.unl.edu">Center for Great Plains Studies</a> at the University of Nebraska-Lincoln. I split my time between Nebraska and Virginia.</p>
-
-        <p>Because we live in an era of climate emergency, most of my work is concerned with land, water, and energy, and the history tied up within these: who controlled access to them, how they were owned and used, what stories we tell about places, and how the landscape is a record of history and power.</p>
+  <p><strong>Hello. I'm <a href="/about/">Jason Heppler</a></strong>, an environmental and digital historian of the North American West, Great Plains, and Canadian Prairies. I study the environment, politics, and political economy in the twentieth century. I am the senior developer-scholar at the <a href="https://rrchnm.org">Roy Rosenzweig Center for History and New Media</a> and an <a href="https://historyarthistory.gmu.edu/people/jheppler">adjunct professor of history</a> at George Mason University. I am also an affiliate fellow at the <a href="https://plains.unl.edu">Center for Great Plains Studies</a> at the University of Nebraska-Lincoln.</p>
 
         {{ with index (sort (where (where site.RegularPages "Section" "publications") ".Params.image" "ne" nil) ".Params.year" "desc") 0 }}
         <div class="sg-bookcard">

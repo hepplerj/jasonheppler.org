@@ -4,6 +4,7 @@ date: 2024-11-02T13:50:00-0600
 lastmod: 2025-11-29T22:28:09-0600
 tags:
   - newsletter
+  - the-west
 ---
 
 In 1892, the People’s Party gathered in Omaha to <a href="https://www.americanyawp.com/reader/16-capital-and-labor/the-omaha-platform-of-the-peoples-party-1892/" rel="noopener noreferrer nofollow">declare</a> within their first platform that “we have witnessed for more than a quarter of a century the struggles of the two great political parties for power and plunder, while grievous wrongs have been inflicted upon the suffering.” Prairie progressives seem poised to reclaim that platform.

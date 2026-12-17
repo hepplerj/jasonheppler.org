@@ -3,6 +3,7 @@ author: Jason Heppler
 date: 2012-01-05T10:12:16Z
 tags:
   - academia
+  - conferences
 title: Digital History at the AHA
 url: /2012/01/05/digital-history-at-the-aha/
 lede: My inaugural attendance at the American Historical Association conference.

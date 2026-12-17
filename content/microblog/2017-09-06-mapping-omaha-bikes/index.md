@@ -3,6 +3,7 @@ title: Mapping Omaha Bikes
 date: 2017-09-06
 tags:
   - personal
+  - mapping-and-visualization
 lede: How can we make Omaha safer for bicyclists?
 ---
 

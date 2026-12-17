@@ -3,6 +3,7 @@ date: 2012-01-04T12:50:14Z
 description: My proposal for THATCamp AHA in Chicago.
 tags:
   - digital-history
+  - conferences
 title: "THATCamp Proposal: Programming in the Humanities"
 url: /2012/01/04/programming-in-the-humanities/
 lede: My proposal for THATCamp AHA in Chicago.

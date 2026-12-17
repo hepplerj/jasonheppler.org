@@ -3,6 +3,7 @@ title: AHA 2019
 date: 2019-01-02
 tags:
   - academia
+  - conferences
 lede: I'll be at AHA talking digital history.
 ---
 

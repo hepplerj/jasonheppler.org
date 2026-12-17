@@ -2,6 +2,7 @@
 date: 2011-06-29T21:13:22Z
 tags:
   - place
+  - the-west
 title: Silicon Valley and the Cold War
 url: /2011/06/29/silicon-valley-and-the-cold-war/
 lede: Silicon Valley's military history in the Cold War.

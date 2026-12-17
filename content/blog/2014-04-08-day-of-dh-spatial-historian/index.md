@@ -6,6 +6,7 @@ image:
   thumb:
 tags:
   - digital-history
+  - mapping-and-visualization
 title: "Day of DH: The Spatial Historian"
 url: /2014/04/08/day-of-dh-spatial-historian/
 lede: My Day of DH 2014.

@@ -3,7 +3,8 @@ title: 63rd Annual Western History Association Conference
 date: 2023-10-24T20:04:53-0600
 lastmod: 2025-01-03T19:08:11-0600
 tags:
-- research
+  - academia
+  - conferences
 ---
 
 This week is the [Western History Association](https://westernhistory.org)'s [annual meeting](https://www.westernhistory.org/2023/program). We're gathering in Los Angeles and this year should be a terrific time. On deck for me this week, in between panels, meetings, networking, drinks and meals, and rest:

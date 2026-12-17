@@ -3,6 +3,7 @@ title: The View from New York
 date: 2014-12-31
 tags:
   - academia
+  - conferences
 lede: I'll be presenting at a couple of conference at the AHA.
 ---
 

@@ -4,6 +4,7 @@ date: 2018-10-23
 lede: "Analyzing Twitter during #WHA2018."
 tags:
   - academia
+  - conferences
 ---
 
 For the past few years following the [Western History Association's annual

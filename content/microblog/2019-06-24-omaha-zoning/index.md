@@ -4,6 +4,7 @@ date: 2019-06-23T19:35:46-05:00
 slug: omaha-zoning
 tags:
   - place
+  - mapping-and-visualization
 lede: Mapping Omaha's single-family zoning versus multifamily zoning.
 ---
 

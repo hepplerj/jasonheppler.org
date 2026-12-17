@@ -6,4 +6,5 @@ source: AHA Perspectives
 lede: Silicon Valley's postwar development created landscapes of stark environmental inequality — prosperity and pollution distributed along racial and class lines.
 tags:
   - environmental-history
+  - the-west
 ---
