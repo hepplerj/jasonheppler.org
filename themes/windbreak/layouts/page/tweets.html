@@ -32,11 +32,18 @@
   {{ $microMonthCounts = merge $microMonthCounts (dict .month .count) }}
 {{ end }}
 
+{{/* Bluesky counts by year-month (data/bluesky.json, from `just bluesky`) */}}
+{{ $bskyMonthCounts := dict }}
+{{ range hugo.Data.bluesky }}
+  {{ $bskyMonthCounts = merge $bskyMonthCounts (dict .month .count) }}
+{{ end }}
+
 {{/* Combined month list + chart data JSON */}}
 {{ $allMonths := slice }}
 {{ range $ym, $_ := $tweetMonthCounts }}{{ if not (in $allMonths $ym) }}{{ $allMonths = $allMonths | append $ym }}{{ end }}{{ end }}
 {{ range $ym, $_ := $postMonthCounts }}{{ if not (in $allMonths $ym) }}{{ $allMonths = $allMonths | append $ym }}{{ end }}{{ end }}
 {{ range $ym, $_ := $microMonthCounts }}{{ if not (in $allMonths $ym) }}{{ $allMonths = $allMonths | append $ym }}{{ end }}{{ end }}
+{{ range $ym, $_ := $bskyMonthCounts }}{{ if not (in $allMonths $ym) }}{{ $allMonths = $allMonths | append $ym }}{{ end }}{{ end }}
 {{ $allMonths = sort $allMonths }}
 {{ $chartData := slice }}
 {{ range $allMonths }}
@@ -44,8 +51,9 @@
   {{ $tc := index $tweetMonthCounts $ym | default 0 }}
   {{ $pc := index $postMonthCounts $ym | default 0 }}
   {{ $mc := index $microMonthCounts $ym | default 0 }}
-  {{ if or (gt $tc 0) (or (gt $pc 0) (gt $mc 0)) }}
-    {{ $chartData = $chartData | append (dict "month" $ym "tweets" $tc "posts" $pc "microblog" $mc) }}
+  {{ $bc := index $bskyMonthCounts $ym | default 0 }}
+  {{ if or (gt $tc 0) (gt $pc 0) (gt $mc 0) (gt $bc 0) }}
+    {{ $chartData = $chartData | append (dict "month" $ym "tweets" $tc "posts" $pc "microblog" $mc "bluesky" $bc) }}
   {{ end }}
 {{ end }}
 
@@ -115,8 +123,8 @@ var items = document.querySelectorAll('.tw-item');
 var yearSections = document.querySelectorAll('.tw-year-section');
 var monthSections = document.querySelectorAll('.tw-month-section');
 var raw = typeof _postMonthData === "string" ? JSON.parse(_postMonthData) : _postMonthData;
-var postsByMonth = {}, microByMonth = {};
-raw.forEach(function (d) { if (d.posts > 0) postsByMonth[d.month] = d.posts; if (d.microblog > 0) microByMonth[d.month] = d.microblog; });
+var postsByMonth = {}, microByMonth = {}, bskyByMonth = {};
+raw.forEach(function (d) { if (d.posts > 0) postsByMonth[d.month] = d.posts; if (d.microblog > 0) microByMonth[d.month] = d.microblog; if (d.bluesky > 0) bskyByMonth[d.month] = d.bluesky; });
 var shortMonth = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function fmtYM(ym) { var p = ym.split("-"); return shortMonth[parseInt(p[1], 10) - 1] + " " + p[0]; }
 function buildChart() {
@@ -126,7 +134,7 @@ function buildChart() {
     var ym = item.querySelector('time').getAttribute('datetime').slice(0, 7);
     tweetsByMonth[ym] = (tweetsByMonth[ym] || 0) + 1;
   });
-  var allYM = new Set([].concat(Object.keys(tweetsByMonth), Object.keys(postsByMonth), Object.keys(microByMonth)));
+  var allYM = new Set([].concat(Object.keys(tweetsByMonth), Object.keys(postsByMonth), Object.keys(microByMonth), Object.keys(bskyByMonth)));
   var sorted = [...allYM].sort();
   var data = [];
   sorted.forEach(function (ym) {
@@ -134,6 +142,7 @@ function buildChart() {
     if (tweetsByMonth[ym]) data.push({ label: label, count: tweetsByMonth[ym], type: "Tweets" });
     if (postsByMonth[ym]) data.push({ label: label, count: postsByMonth[ym], type: "Blog posts" });
     if (microByMonth[ym]) data.push({ label: label, count: microByMonth[ym], type: "Micro.blog" });
+    if (bskyByMonth[ym]) data.push({ label: label, count: bskyByMonth[ym], type: "Bluesky" });
   });
   var allLabels = sorted.map(fmtYM);
   var seen = new Set(), tickValues = [], tickLabels = {};
@@ -142,7 +151,7 @@ function buildChart() {
     width: Math.min(720, histEl.clientWidth), height: 220, marginBottom: 40,
     x: { label: null, domain: allLabels, ticks: tickValues, tickFormat: function (d) { return tickLabels[d] || ""; }, tickRotate: -45 },
     y: { label: "Posts", grid: true },
-    color: { domain: ["Tweets", "Blog posts", "Micro.blog"], range: ["#3a6ea5", "#2f5a43", "#c8a85a"], legend: true },
+    color: { domain: ["Tweets", "Blog posts", "Micro.blog", "Bluesky"], range: ["#3a6ea5", "#2f5a43", "#c8a85a", "#1185fe"], legend: true },
     style: { background: "transparent", color: ink, fontSize: "12px", fontFamily: "var(--mono)" },
     marks: [ Plot.barY(data, Plot.groupX({ y: "sum" }, { x: "label", y: "count", fill: "type", tip: true })), Plot.ruleY([0]) ]
   });
