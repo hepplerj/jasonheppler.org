@@ -3,6 +3,7 @@
 This repository contains the source code for my personal site at 
 [https://jasonheppler.org](https://jasonheppler.org). The site runs on 
 [Hugo](https://gohugo.io).
+
 ## Table of contents
 
 A post or course page can show a "Contents" box listing its headings.
