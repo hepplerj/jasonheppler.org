@@ -1239,4 +1239,6 @@ a.sg-chip { text-decoration: none; font-size: 14px; padding: 4px 12px; }
 .sg-toc li { margin: 2px 0; }
 .sg-toc a { color: var(--ink); text-decoration: none; }
 .sg-toc a:hover { color: var(--accent); }
-.sg-prose :is(h2, h3) { scroll-margin-top: 1.5em; }
+.sg-prose :is(h2, h3, h4) { scroll-margin-top: 1.5em; }
+.sg-main details.sg-toc > summary { font-weight: normal; }
+.sg-main details.sg-toc > summary .sg-label { display: inline; margin: 0; }
