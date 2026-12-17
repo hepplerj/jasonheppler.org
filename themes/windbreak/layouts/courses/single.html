@@ -25,6 +25,7 @@
 </aside>
 {{ end }}
 
+{{ with .Params.toc }}{{ partial "toc.html" (dict "page" $ "opts" (cond (reflect.IsMap .) . dict)) }}{{ end }}
 <div class="sg-prose">
   {{ .Content }}
 </div>

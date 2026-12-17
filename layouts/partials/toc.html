@@ -1,0 +1,12 @@
+{{/* Table of contents. Called with dict "page" "opts":
+     opts.collapse (true → closed <details>), opts.from / opts.to (heading levels, default 2–3).
+     Used by the {{< toc >}} shortcode and by front matter `toc: true` or `toc: {collapse: true, from: 2, to: 4}`. */}}
+{{ $o := .opts }}
+{{ $list := .page.Fragments.ToHTML (int ($o.from | default 2)) (int ($o.to | default 3)) false }}
+{{ if $list }}
+{{ if eq (printf "%v" $o.collapse) "true" }}
+<details class="sg-toc"><summary><span class="sg-label">Contents</span></summary>{{ $list }}</details>
+{{ else }}
+<nav class="sg-toc" aria-label="Contents"><p class="sg-label">Contents</p>{{ $list }}</nav>
+{{ end }}
+{{ end }}
