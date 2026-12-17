@@ -125,8 +125,6 @@ var monthSections = document.querySelectorAll('.tw-month-section');
 var raw = typeof _postMonthData === "string" ? JSON.parse(_postMonthData) : _postMonthData;
 var postsByMonth = {}, microByMonth = {}, bskyByMonth = {};
 raw.forEach(function (d) { if (d.posts > 0) postsByMonth[d.month] = d.posts; if (d.microblog > 0) microByMonth[d.month] = d.microblog; if (d.bluesky > 0) bskyByMonth[d.month] = d.bluesky; });
-var shortMonth = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-function fmtYM(ym) { var p = ym.split("-"); return shortMonth[parseInt(p[1], 10) - 1] + " " + p[0]; }
 function buildChart() {
   var tweetsByMonth = {};
   items.forEach(function (item) {
@@ -138,22 +136,20 @@ function buildChart() {
   var sorted = [...allYM].sort();
   var data = [];
   sorted.forEach(function (ym) {
-    var label = fmtYM(ym);
+    var label = new Date(ym + "-01T00:00:00Z");
     if (tweetsByMonth[ym]) data.push({ label: label, count: tweetsByMonth[ym], type: "Tweets" });
     if (postsByMonth[ym]) data.push({ label: label, count: postsByMonth[ym], type: "Blog posts" });
     if (microByMonth[ym]) data.push({ label: label, count: microByMonth[ym], type: "Micro.blog" });
     if (bskyByMonth[ym]) data.push({ label: label, count: bskyByMonth[ym], type: "Bluesky" });
   });
-  var allLabels = sorted.map(fmtYM);
-  var seen = new Set(), tickValues = [], tickLabels = {};
-  allLabels.forEach(function (label) { var y = label.split(" ")[1]; if (!seen.has(y)) { seen.add(y); tickValues.push(label); tickLabels[label] = y; } });
+  var w = Math.min(720, histEl.clientWidth);
   var chart = Plot.plot({
-    width: Math.min(720, histEl.clientWidth), height: 220, marginBottom: 40,
-    x: { label: null, domain: allLabels, ticks: tickValues, tickFormat: function (d) { return tickLabels[d] || ""; }, tickRotate: -45 },
+    width: w, height: 220, marginBottom: 28,
+    x: { type: "utc", label: null, ticks: w < 480 ? "5 years" : w < 680 ? "2 years" : "year", tickFormat: "%Y" },
     y: { label: "Posts", grid: true },
     color: { domain: ["Tweets", "Blog posts", "Micro.blog", "Bluesky"], range: ["#3a6ea5", "#2f5a43", "#c8a85a", "#1185fe"], legend: true },
     style: { background: "transparent", color: ink, fontSize: "12px", fontFamily: "var(--mono)" },
-    marks: [ Plot.barY(data, Plot.groupX({ y: "sum" }, { x: "label", y: "count", fill: "type", tip: true })), Plot.ruleY([0]) ]
+    marks: [ Plot.rectY(data, { x: "label", interval: "month", y: "count", fill: "type", inset: 0, tip: { format: { x: "%b %Y" } } }), Plot.ruleY([0]) ]
   });
   histEl.replaceChildren(chart);
 }
