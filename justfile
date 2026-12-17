@@ -21,6 +21,10 @@ _new SECTION TITLE:
     BLOG_TITLE="$2" hugo new content "$dir"
     ${VISUAL:-${EDITOR:-open}} "content/$dir/index.md"
 
+# Refresh Bluesky and micro.blog monthly post counts for the /tweets/ chart
+counts:
+    python3 scripts/post-counts.py
+
 # Run local dev server
 serve:
     hugo serve --port 1313 --buildDrafts --buildFuture --disableFastRender
