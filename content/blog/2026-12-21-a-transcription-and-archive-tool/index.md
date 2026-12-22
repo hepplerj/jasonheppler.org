@@ -1,8 +1,8 @@
 ---
-title: "Building Carrel: A Local Workbench for Archival Research"
+title: "Building Carrel, a Local Workbench for Archival Research"
 date: "2026-12-21T08:11:08-06:00"
-slug: "a-transcription-and-archive-tool"
-lede: "Building a bespoke research tool for primary sources."
+slug: "building-carrel"
+lede: "Bespoke research tools are now cheap to build."
 tags: [artificial-intelligence, digital-history, programming, obsidian, plain-text]
 ---
 
@@ -14,7 +14,7 @@ Carrel is my small, single-user, local-first web workbench that bridges this fri
 
 ![Carrel's library in list view, with items grouped by year and columns for creator, collection, type, pages, and date](carrel-source-list.webp)
 
-![A 1940 Forest Service letter in Carrel, with the photographed page on the left and its transcription on the right](carrel-item-transcription.webp)
+![A 1940 letter in Carrel, with the photographed page on the left and its transcription on the right](carrel-item-transcription.webp)
 
 Carrel works with a single project and is local-first, running on a `localhost` server backed by SQLite and built upon Flask. Things are intentionally minimal and offline-friendly (minus the agents). Carrel works by reading my directory of photographs and PDFs, which I keep in iCloud and structure the way I found them in the archives (that is, a single document is in a folder named after the archival folder it came from, nested in the box, nested in the collection, nested in the archive). This file system structure is a long holdover of mine from graduate school and it's always been nice to have a re-creation of a source's provenance right from my folders. Carrel never moves or does anything with these files except read them. 
 
@@ -77,4 +77,4 @@ So what does all this mean for me, the historian? The LLMs aren't the historians
 
 The other takeaway is that these bespoke tools are cheap to build and evolve with you, the researcher. Sometimes that's risky---it's gotten *so* easy that scope creep can be a real challenge (I've had to stop myself a few times from implementing "this would be cool" ideas until I really thought through it). But I really do enjoy the work in my workbench, of my initial pass through sources in Carrel before the heavier work of notes and writing start happening in Obsidian. 
 
-Carrel isn't open source yet, but it will be for anybody who wants to use it.
+If anyone would like to give it a look and maybe a whirl, [I've open sourced Carrel](https://github.com/hepplerj/carrel-app)---although I'll mention that this is structured pretty tightly to my work and my filesystem so you may need an agent of your own to double check the setup.
