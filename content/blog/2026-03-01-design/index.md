@@ -4,6 +4,7 @@ lede: Design updates for 2026
 date: 2026-03-02
 tags:
   - indie-web
+  - obsidian
 draft: false
 ---
 My website just went through a big re-design and I wanted to document some of the changes here. I entered this design work with some self-imposed constraints: 

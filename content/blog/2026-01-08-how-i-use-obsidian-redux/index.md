@@ -4,6 +4,7 @@ date: 2026-01-08T07:53:45-0600
 lastmod: 2026-01-09T09:07:32-0600
 tags:
   - plain-text
+  - obsidian
 lede: An update on how I use Obsidian for historical research.
 ---
 
