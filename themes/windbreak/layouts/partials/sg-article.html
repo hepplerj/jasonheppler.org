@@ -5,6 +5,11 @@
     <time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
     {{ end }}
   </header>
+  {{ with .Params.hero }}
+  <figure>
+    <img class="u-featured" src="/assets/images/{{ . }}" alt="{{ $.Params.hero_alt | default $.Title }}" fetchpriority="high" decoding="async">
+  </figure>
+  {{ end }}
   {{ with .Params.toc }}{{ partial "toc.html" (dict "page" $ "opts" (cond (reflect.IsMap .) . dict)) }}{{ end }}
   <div class="sg-prose e-content">
     {{ .Content }}
