@@ -1,0 +1,5 @@
+{{- /* Row of images, click to zoom: {{< gallery caption="..." >}} markdown images, one per line {{< /gallery >}} */ -}}
+<figure class="gallery">
+<div class="gallery-row">{{ trim .Inner "\n " | .Page.RenderString (dict "display" "inline") }}</div>
+{{ with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

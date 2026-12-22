@@ -765,6 +765,13 @@ img, video, iframe { max-width: 100%; height: auto; }
 
 .sg-main figcaption p { margin: 0; }
 
+/* {{< gallery >}}: images side by side, stacked on phones */
+.sg-main .gallery-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
 /* Photo collections: <div class="masonry-grid"> in post content */
 .sg-main .masonry-grid {
   columns: 3;
