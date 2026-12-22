@@ -3,7 +3,7 @@ title: "Building Carrel: A Local Workbench for Archival Research"
 date: "2026-12-21T08:11:08-06:00"
 slug: "a-transcription-and-archive-tool"
 lede: "Building a bespoke research tool for primary sources."
-tags: [artificial-intelligence, digital-history, research]
+tags: [artificial-intelligence, digital-history, programming, obsidian, plain-text]
 ---
 
 Over the past couple of months I've been building a small web app I've called Carrel (like a study carrel), which is designed to hold the primary sources I'm working with in my book project. I've used various tools over the years for managing the mass of images, PDFs, and other documents that come my way in book projects, with DEVONthink and Tropy the most successful ones. Tropy especially is fantastic for dumping in photographs after an archival trip, getting everything cataloged and ready for reading. But Tropy's notetaking system, where notes are tied to a source, as well as the friction I created between Tropy and Obsidian, left me wanting a bit more. 
@@ -59,15 +59,21 @@ Finally, I have some exploratory analysis and discovery built into Carrel. First
 
 This is brand new, but I can also talk with my archive. Inspired by Bill Turkel's recent ["Talking with the Archive"](https://williamjturkel.net/autonomous-history-hacks/posts/20261218-talking-with-the-archive-part-1.html) posts, I recently added a read-only MCP server (a standard way for agents to use outside tools) that is agent agnostic. AI agents can research the archive through eleven tools I've defined:
 
-- `overview`, `search`, `similar`, `see_also`, `read`, and `analysis_notes` give agents full-text and semantic search.
-- `keyword_in_context`, `entity`, `named`, and `together` let me run semantic queries about people mentioned together, getting keywords in context, and entity-specific information. 
-- `verify` checks whether a quote exists word-for-word in a transcription, returning to me the exact page number and clickable item link.
+- *Getting oriented*: `overview` describes the shape of the archive: its size, years, collections, and how much I've reviewed.
+- *Finding sources*: `search` looks for words, `similar` looks for passages close in meaning, and `see_also` finds what my own notes in Obsidian place near a source.
+- *Reading*: `read` opens a source in full, with its transcription, metadata, and my notes. `analysis_notes` does the same for my analysis notes in Obsidian.
+- *Tracing people and language*: `entity` pulls up the sources connected to a person, place, organization, or theme; `named` lists who and what comes up most across a topic; `together` finds sources that name two or more people, places, or organizations; and `keyword_in_context` shows how a phrase is used over time.
+- *Checking*: `verify` tests whether a quote appears word-for-word in a transcription and returns the page number and a link to it.
 
-I also wrote a `/historical-query` workflow, a shared Markdown instruction file that exposes to Claude Code and other MCP clients that walks an agent through a sequence: *orient → gather → read before quoting → verify every quote → cite page & review status → report gaps*. For example, with this in place, I can ask questions like "build me a chronology of debates over the Garrison Diversion" or "show me the key players in North Dakota's conservation legislation" and get a sourced result back. 
+I also wrote a `/historical-query` workflow, a shared Markdown instruction file (available to Claude Code and other MCP clients) that walks an agent through a sequence: *orient → gather → read before quoting → verify every quote → cite page & review status → report gaps*. For example, with this in place, I can ask questions like "build me a chronology of debates over the Garrison Diversion" or "show me the key players in North Dakota's conservation legislation" and get a sourced result back. 
+
+Here's an example. I asked for a short chronology of the Garrison Diversion debates in North Dakota. Claude matched 527 sources, read thirteen, and gave me six dated entries from 1976 to 1988, each with a verified quote and a link to the page. It also told me where the current sourcing is weak, telling me it found no direct account of the 1965 authorization debate or much information on Canada's objections.
+
+![A chronology of the Garrison Diversion debates in Claude Code, with a verified quote and page link for each entry](carrel-historical-query.webp)
 
 ---
 
-So what does all this mean for me, the historian? To repeat myself, the LLMs aren't the historians. They [can't understand or know meaning behind my questions or the things in my research archive](https://jasonheppler.org/2025/12/22/generative-ai-and-the-work-of-history/) (nor do they have access to everything---since I write about people who are sometimes still alive, I'm very careful about their privacy and won't give everything over to the machines). The transcriptions are exceedingly useful, as are the exploratory analysis tools. But the real work of deciphering, reviewing, and interpreting---that's all on me still, as it should be. 
+So what does all this mean for me, the historian? The LLMs aren't the historians; in fact, they're quite bad at it. They [can't understand or know meaning behind my questions or the things in my research archive](https://jasonheppler.org/2025/12/22/generative-ai-and-the-work-of-history/) (nor do they have access to everything---since I write about people who are sometimes still alive, I'm very careful about their privacy and won't give everything over to the transcription tools). The transcriptions are quite useful, as are the exploratory analysis tools. But the real work of deciphering, reviewing, and interpreting---that's all on me still, as it should be. 
 
 The other takeaway is that these bespoke tools are cheap to build and evolve with you, the researcher. Sometimes that's risky---it's gotten *so* easy that scope creep can be a real challenge (I've had to stop myself a few times from implementing "this would be cool" ideas until I really thought through it). But I really do enjoy the work in my workbench, of my initial pass through sources in Carrel before the heavier work of notes and writing start happening in Obsidian. 
 
