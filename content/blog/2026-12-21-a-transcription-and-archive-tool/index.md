@@ -8,12 +8,12 @@ tags: [artificial-intelligence, digital-history, programming, obsidian, plain-te
 
 Over the past couple of months I've been building a small web app I've called Carrel (like a study carrel), which is designed to hold the primary sources I'm working with in my book project. I've used various tools over the years for managing the mass of images, PDFs, and other documents that come my way in book projects, with DEVONthink and Tropy the most successful ones. Tropy especially is fantastic for dumping in photographs after an archival trip, getting everything cataloged and ready for reading. But Tropy's notetaking system, where notes are tied to a source, as well as the friction I created between Tropy and Obsidian, left me wanting a bit more. 
 
-I toyed around with a Tropy plugin to solve this---[it's available here, but not under active development at the moment](https://github.com/hepplerj/tropymd). But still the friction of work in Tropy being in sync with Obsidian, which is where I do all my note-taking, left me with too much overhead to manage. So instead, I wondered about creating something built around the way I want to work. 
+I toyed around with a Tropy plugin to solve this---[it's available here](https://github.com/hepplerj/tropymd), but not under active development at the moment (although it should work fine for you). But still the friction of work in Tropy being in sync with Obsidian, which is where I do all my note-taking, left me with too much overhead to manage. So instead, I wondered about creating something built around the way I want to work. 
 
 Carrel is my small, single-user, local-first web workbench that bridges this friction. It started as a way to transcribe my sources: after I import documents, I can send them to Claude or Gemini and get back a transcribed document. Ideally Carrel will eventually support local models, which would be better for privacy and be more accessible.
 
 ![Carrel's library in list view, with items grouped by year and columns for creator, collection, type, pages, and date](carrel-source-list.webp)
-
+ork fine for you)
 ![A 1940 letter in Carrel, with the photographed page on the left and its transcription on the right](carrel-item-transcription.webp)
 
 Carrel works with a single project and is local-first, running on a `localhost` server backed by SQLite and built upon Flask. Things are intentionally minimal and offline-friendly (minus the agents). Carrel works by reading my directory of photographs and PDFs, which I keep in iCloud and structure the way I found them in the archives (that is, a single document is in a folder named after the archival folder it came from, nested in the box, nested in the collection, nested in the archive). This file system structure is a long holdover of mine from graduate school and it's always been nice to have a re-creation of a source's provenance right from my folders. Carrel never moves or does anything with these files except read them. 
@@ -37,11 +37,11 @@ Finally, I have some exploratory analysis and discovery built into Carrel. First
 
 1. Networks: These show me correspondence networks (who writes to whom), but also give me a co-mention network (people mentioned together in sources) and a co-organization network (people and organizations tagged together in the sources). 
 
-   {{< gallery caption="Three networks: correspondence, people mentioned together, and people mentioned with organizations." >}}
    ![Network graph of who wrote to whom](carrel-correspondence-network.webp)
+
    ![Network graph of people mentioned together, with Orrin Hatch selected](carrel-people-network.webp)
+
    ![Network graph of people mentioned with organizations, with the Bureau of Land Management selected](carrel-people-organizations-network.webp)
-   {{< /gallery >}}
 
 2. Language over time: My terms over time chart lets me search for keywords and see their trends over time. I can also click a point on this graph to get a keyword-in-context view to see how these words are being used in the sources. 
 
@@ -59,11 +59,11 @@ Finally, I have some exploratory analysis and discovery built into Carrel. First
 
 This is brand new, but I can also talk with my archive. Inspired by Bill Turkel's recent ["Talking with the Archive"](https://williamjturkel.net/autonomous-history-hacks/posts/20261218-talking-with-the-archive-part-1.html) posts, I recently added a read-only MCP server (a standard way for agents to use outside tools) that is agent agnostic. AI agents can research the archive through eleven tools I've defined:
 
-- *Getting oriented*: `overview` describes the shape of the archive: its size, years, collections, and how much I've reviewed.
-- *Finding sources*: `search` looks for words, `similar` looks for passages close in meaning, and `see_also` finds what my own notes in Obsidian place near a source.
-- *Reading*: `read` opens a source in full, with its transcription, metadata, and my notes. `analysis_notes` does the same for my analysis notes in Obsidian.
-- *Tracing people and language*: `entity` pulls up the sources connected to a person, place, organization, or theme; `named` lists who and what comes up most across a topic; `together` finds sources that name two or more people, places, or organizations; and `keyword_in_context` shows how a phrase is used over time.
-- *Checking*: `verify` tests whether a quote appears word-for-word in a transcription and returns the page number and a link to it.
+- **Getting oriented**: `overview` describes the shape of the archive: its size, years, collections, and how much I've reviewed.
+- **Finding sources**: `search` looks for words, `similar` looks for passages close in meaning, and `see_also` finds what my own notes in Obsidian place near a source.
+- **Reading**: `read` opens a source in full, with its transcription, metadata, and my notes. `analysis_notes` does the same for my analysis notes in Obsidian.
+- **Tracing people and language**: `entity` pulls up the sources connected to a person, place, organization, or theme; `named` lists who and what comes up most across a topic; `together` finds sources that name two or more people, places, or organizations; and `keyword_in_context` shows how a phrase is used over time.
+- **Checking**: `verify` tests whether a quote appears word-for-word in a transcription and returns the page number and a link to it.
 
 I also wrote a `/historical-query` workflow, a shared Markdown instruction file (available to Claude Code and other MCP clients) that walks an agent through a sequence: *orient → gather → read before quoting → verify every quote → cite page & review status → report gaps*. For example, with this in place, I can ask questions like "build me a chronology of debates over the Garrison Diversion" or "show me the key players in North Dakota's conservation legislation" and get a sourced result back. 
 
@@ -77,4 +77,4 @@ So what does all this mean for me, the historian? The LLMs aren't the historians
 
 The other takeaway is that these bespoke tools are cheap to build and evolve with you, the researcher. Sometimes that's risky---it's gotten *so* easy that scope creep can be a real challenge (I've had to stop myself a few times from implementing "this would be cool" ideas until I really thought through it). But I really do enjoy the work in my workbench, of my initial pass through sources in Carrel before the heavier work of notes and writing start happening in Obsidian. 
 
-If anyone would like to give it a look and maybe a whirl, [I've open sourced Carrel](https://github.com/hepplerj/carrel-app)---although I'll mention that this is structured pretty tightly to my work and my filesystem so you may need an agent of your own to double check the setup.
+If anyone would like to give it a look and a try, [I've open sourced Carrel](https://github.com/hepplerj/carrel-app)---although I'll mention that this is structured pretty tightly to my work and my filesystem so you may need an agent of your own to double check the setup.
