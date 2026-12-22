@@ -1,6 +1,6 @@
 ---
 title: "Building Carrel, a Local Workbench for Archival Research"
-date: "2026-12-21T08:11:08-06:00"
+date: "2026-12-22T08:01:08-06:00"
 slug: "building-carrel"
 lede: "Bespoke research tools are now cheap to build."
 tags: [artificial-intelligence, digital-history, programming, obsidian, plain-text]
