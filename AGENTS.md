@@ -17,6 +17,10 @@ Cloudflare Pages builds and deploys every push to `main`. Its Hugo version is th
 
 Hugo must be the extended edition, 0.158 or later. The live theme needs no Node; `package.json` is only for the old `big-sky` theme.
 
+## Project board
+
+Work is tracked on the `jasonheppler.org` board: owner `hepplerj`, project number `1`, <https://github.com/users/hepplerj/projects/1>. Its statuses are `Todo`, `In Progress`, and `Done`. New issues are not added automatically, so add each one. Closing an issue moves it to `Done`.
+
 ## Content
 
 - `content/blog/`: essays
