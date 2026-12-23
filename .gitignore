@@ -69,8 +69,9 @@ content/blog/.Ulysses-Group.plist
 # Obsidian Templater templates
 _templates/
 
-# Claude Code local settings
-.claude/
+# Claude Code local settings and worktrees (skills are shared)
+.claude/*
+!.claude/skills/
 
 # Raw tweet archive source files
 tweets/
