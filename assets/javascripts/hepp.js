@@ -134,25 +134,28 @@ function openLightbox(img) {
     const box = document.createElement('dialog');
     box.className = 'photo-lightbox';
     box.setAttribute('aria-label', 'Enlarged image');
-    box.style.cssText = 'width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;';
+    box.style.cssText = 'width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;outline:0;';
+    box.tabIndex = -1;
 
     const full = document.createElement('img');
     full.src = img.dataset.microblogLightbox || img.src;
     full.alt = img.alt;
+    full.style.maxHeight = 'calc(100% - 88px)'; // leaves a strip for Close
 
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'photo-lightbox-close';
-    close.setAttribute('aria-label', 'Close');
-    close.textContent = '×';
-    close.style.cssText = 'position:absolute;top:1rem;right:1rem;width:44px;height:44px;padding:0;' +
-        'font:28px/1 system-ui,sans-serif;color:#fff;background:rgb(0 0 0 / .6);border:0;border-radius:50%;cursor:pointer;';
+    close.textContent = 'Close';
+    close.style.cssText = 'position:absolute;top:0;right:calc(4vw - 12px);height:44px;padding:0 12px;' +
+        'font:14px system-ui,sans-serif;color:#ebe7de;background:none;border:0;' +
+        'text-decoration:underline;text-underline-offset:2px;cursor:pointer;';
 
     box.append(full, close);
     box.addEventListener('click', () => box.close());
     box.addEventListener('close', () => box.remove());
     document.body.appendChild(box);
     box.showModal();
+    box.focus(); // not Close, which would look highlighted as soon as it opens
 }
 
 function initLightbox() {

@@ -820,7 +820,7 @@ img, video, iframe { max-width: 100%; height: auto; }
 /* Both overlays fill the window, so this keeps the page behind from scrolling */
 dialog:modal { overscroll-behavior: contain; }
 
-.photo-lightbox-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.photo-lightbox-close:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; border-radius: 8px; }
 
 .sg-prose img:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
