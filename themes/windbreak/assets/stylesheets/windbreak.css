@@ -13,7 +13,7 @@
   --hair: light-dark(#e5e1d7, #2b3032);
   --accent: light-dark(var(--acc-light, #AF3029), var(--acc-dark, #e2b354));
   --code: light-dark(#f1ede4, #1d2124);
-  --green: light-dark(#66800B, #879A39); /* Flexoki green-600 / green-400 */
+  --green: light-dark(#4A6B3C, #8FAE7A); /* sage, for the carbon estimate; Flexoki green is too faint for small text */
   /* icy blue on light: dark flakes read as dust on light paper */
   --snow: light-dark(#b8d4e2, color-mix(in srgb, var(--ink) 42%, #e0f7fa));
   /* System fonts only: zero font downloads */
