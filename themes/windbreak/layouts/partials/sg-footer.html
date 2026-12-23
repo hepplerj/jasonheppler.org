@@ -1,3 +1,3 @@
 <footer class="sg-footer">
-  <p>© 2008–{{ now.Format "2006" }} Jason A. Heppler · <a href="/feed.xml">RSS</a> · <a href="/feed.json">JSON</a> · <a href="https://buttondown.com/plainsink"><em>Tack &amp; Ink</em> newsletter</a> · <a href="/search/" id="openSearch">Search</a></p>
+  <p>© 2008–{{ now.Format "2006" }} Jason A. Heppler · <a href="/feed.xml">RSS</a> · <a href="/feed.json">JSON</a>{{ with site.Params.newsletter }} · <a href="{{ . }}"><em>Tack &amp; Ink</em> newsletter</a>{{ end }} · <a href="/search/" id="openSearch">Search</a></p>
 </footer>

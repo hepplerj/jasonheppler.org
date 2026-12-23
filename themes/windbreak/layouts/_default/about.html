@@ -51,7 +51,7 @@
       {{ with site.Params.social.knowledge_commons }}<li><a href="{{ . }}">Knowledge Commons</a></li>{{ end }}
       {{ with site.Params.social.orcid }}<li><a href="{{ . }}">ORCID</a></li>{{ end }}
       {{ with site.Params.social.zotero }}<li><a href="{{ . }}">Zotero</a></li>{{ end }}
-      <li><a href="https://www.tackandink.org/">Newsletter</a></li>
+      {{ with site.Params.newsletter }}<li><a href="{{ . }}">Newsletter</a></li>{{ end }}
     </ul>
   </div>
   <div class="sg-about-col">

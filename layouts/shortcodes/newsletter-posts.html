@@ -1,4 +1,4 @@
-{{ $rssUrl := "https://www.tackandink.org/rss" }}
+{{ $rssUrl := printf "%s/rss" site.Params.newsletter }}
 {{ $apiUrl := printf "https://api.rss2json.com/v1/api.json?rss_url=%s" $rssUrl }}
 {{ $resource := resources.GetRemote $apiUrl }}
 {{ $rssData := $resource | transform.Unmarshal }}
@@ -25,6 +25,6 @@
   {{ end }}
   
   <p class="more-posts">
-    <a href="https://www.tackandink.org" target="_blank" rel="noopener">View all newsletter posts →</a>
+    <a href="{{ site.Params.newsletter }}" target="_blank" rel="noopener">View all newsletter posts →</a>
   </p>
 </section>
