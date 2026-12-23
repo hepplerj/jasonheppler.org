@@ -53,6 +53,12 @@
     cursor: pointer;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
+  button.lm-links-btn {
+    width: 100%;
+    background: none;
+    color: var(--accent, inherit);
+    font: inherit;
+  }
   .lm-links-btn:hover,
   .lm-links-btn:focus-visible {
     border-color: var(--accent-line, currentColor);
@@ -91,10 +97,10 @@
     {{ end }}
     {{ with site.Params.Author.email }}
     <li>
-      <a class="lm-links-btn lm-email-link" data-name="{{ index (split . "@") 0 }}" data-domain="{{ index (split . "@") 1 }}">
+      <button type="button" class="lm-links-btn lm-email-link" data-name="{{ index (split . "@") 0 }}" data-domain="{{ index (split . "@") 1 }}">
         <span class="label">Email</span>
         <span class="handle">{{ index (split . "@") 0 }} at {{ index (split . "@") 1 }}</span>
-      </a>
+      </button>
     </li>
     {{ end }}
   </ul>

@@ -41,9 +41,15 @@ function initSearch(userConfig = {}) {
   let resultsAvailable = false;
   let firstRun       = true;
 
+  // A <dialog> gets focus containment, Esc and focus return from the browser.
+  // Older themes still use a <div>, which is shown and hidden by hand.
+  const isDialog = typeof fastSearch.showModal === 'function';
+
   function openSearch() {
+    if (document.querySelector('dialog[open]')) return;
     searchVisible = true;
-    fastSearch.style.display = 'flex';
+    if (isDialog) fastSearch.showModal();
+    else fastSearch.style.display = 'flex';
     if (firstRun) { loadSearchIndex(); firstRun = false; }
     searchInput.focus();
     searchInput.value = '';
@@ -51,12 +57,20 @@ function initSearch(userConfig = {}) {
   }
 
   function closeSearch() {
-    searchVisible = false;
+    if (isDialog) { fastSearch.close(); return; } // 'close' resets it below
     fastSearch.style.display = 'none';
     searchInput.blur();
+    resetSearch();
+  }
+
+  function resetSearch() {
+    searchVisible = false;
+    resultsAvailable = false;
     searchInput.value = '';
     searchResults.innerHTML = '';
   }
+
+  if (isDialog) fastSearch.addEventListener('close', resetSearch);
 
   // Close when clicking the backdrop (outside the box)
   fastSearch.addEventListener('click', (e) => {
@@ -124,9 +138,10 @@ function initSearch(userConfig = {}) {
       return;
     }
 
-    if (event.key === 'Escape' && searchVisible) { closeSearch(); return; }
+    if (event.key === 'Escape' && searchVisible && !isDialog) { closeSearch(); return; }
 
-    if (event.key === 'Enter' && searchVisible) {
+    // Enter in the field opens the first result; on a result, the link handles it
+    if (event.key === 'Enter' && searchVisible && document.activeElement === searchInput) {
       const first = searchResults.querySelector('a');
       if (first) { event.preventDefault(); window.location.href = first.href; }
     }
