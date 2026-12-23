@@ -113,9 +113,7 @@
 
 <script type="module">
 import * as Plot from "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6/+esm";
-var styles = getComputedStyle(document.documentElement);
-var ink = styles.getPropertyValue('--muted').trim() || '#8a8273';
-var blogRed = styles.colorScheme === 'dark' ? '#D14D41' : '#AF3029'; // Flexoki red-400 / red-600
+var blogRed = 'light-dark(#AF3029, #D14D41)'; // Flexoki red-600 / red-400
 var search = document.getElementById('tweetSearch');
 var hideRepliesBox = document.getElementById('hideReplies');
 var countEl = document.getElementById('tweetCount');
@@ -155,7 +153,7 @@ function buildChart() {
     x: { type: "utc", label: null, ticks: w < 480 ? "5 years" : w < 680 ? "2 years" : "year", tickFormat: "%Y" },
     y: { label: "Posts", grid: true },
     color: { domain: ["Tweets", "Blog posts", "Micro.blog", "Bluesky"], range: ["#3a6ea5", blogRed, "#c8a85a", "#1185fe"], legend: true },
-    style: { background: "transparent", color: ink, fontSize: "12px", fontFamily: "var(--mono)" },
+    style: { background: "transparent", color: "var(--muted)", fontSize: "12px", fontFamily: "var(--mono)" },
     marks: [ Plot.rectY(data, { x: "label", interval: "month", y: "count", fill: "type", inset: 0 }), Plot.ruleY([0]), Plot.tip(months, Plot.pointerX({ x: "x", y: "total", title: "text" })) ]
   });
   histEl.replaceChildren(chart);
