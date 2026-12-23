@@ -95,7 +95,7 @@ function initVimKeys() {
     };
 
     document.addEventListener('keydown', (e) => {
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return;
         const el = document.activeElement;
         if (/^(input|textarea|select)$/i.test(el?.tagName) || el?.isContentEditable) return;
 
@@ -129,21 +129,45 @@ initVimKeys();
 
 // ─── Photo gallery lightbox ────────────────────────────────────────────────────
 
+// Layout is set inline so every theme's .photo-lightbox styles work on a <dialog>.
+function openLightbox(img) {
+    const box = document.createElement('dialog');
+    box.className = 'photo-lightbox';
+    box.setAttribute('aria-label', 'Enlarged image');
+    box.style.cssText = 'width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;';
+
+    const full = document.createElement('img');
+    full.src = img.dataset.microblogLightbox || img.src;
+    full.alt = img.alt;
+
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'photo-lightbox-close';
+    close.setAttribute('aria-label', 'Close');
+    close.textContent = '×';
+    close.style.cssText = 'position:absolute;top:1rem;right:1rem;width:44px;height:44px;padding:0;' +
+        'font:28px/1 system-ui,sans-serif;color:#fff;background:rgb(0 0 0 / .6);border:0;border-radius:50%;cursor:pointer;';
+
+    box.append(full, close);
+    box.addEventListener('click', () => box.close());
+    box.addEventListener('close', () => box.remove());
+    document.body.appendChild(box);
+    box.showModal();
+}
+
 function initLightbox() {
     document.querySelectorAll('.post-body img, .prose img, .lm-prose img, .sg-prose img').forEach(img => {
+        if (img.closest('a, button')) return; // already does something when activated
         img.style.cursor = 'zoom-in';
-        img.addEventListener('click', () => {
-            const box = document.createElement('div');
-            box.className = 'photo-lightbox';
-            const full = document.createElement('img');
-            full.src = img.dataset.microblogLightbox || img.src;
-            full.alt = img.alt;
-            box.appendChild(full);
-            box.addEventListener('click', () => box.remove());
-            document.addEventListener('keydown', function onKey(e) {
-                if (e.key === 'Escape') { box.remove(); document.removeEventListener('keydown', onKey); }
-            });
-            document.body.appendChild(box);
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-haspopup', 'dialog');
+        img.setAttribute('aria-label', img.alt ? `Enlarge image: ${img.alt}` : 'Enlarge image');
+        img.addEventListener('click', () => openLightbox(img));
+        img.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            openLightbox(img);
         });
     });
 }

@@ -41,7 +41,7 @@
   <div class="sg-about-col">
     <p class="sg-label">Connect</p>
     <ul class="sg-link-list">
-      {{ with site.Params.Author.email }}<li><a class="sg-email-link" data-name="{{ index (split . "@") 0 }}" data-domain="{{ index (split . "@") 1 }}">Email</a></li>{{ end }}
+      {{ with site.Params.Author.email }}<li><button type="button" class="sg-email-link" data-name="{{ index (split . "@") 0 }}" data-domain="{{ index (split . "@") 1 }}">Email</button></li>{{ end }}
       {{ with site.Params.social.bluesky }}<li><a href="{{ . }}">Bluesky</a></li>{{ end }}
       {{ with site.Params.social.mastodon }}<li><a href="{{ . }}" rel="me">Mastodon</a></li>{{ end }}
       <li><a href="https://github.com/hepplerj">GitHub</a></li>

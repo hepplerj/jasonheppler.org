@@ -10,8 +10,9 @@
   </script>
 </head>
 <body class="sg">
+  <a class="sg-skip" href="#main-content">Skip to content</a>
   {{ partial "sg-header.html" . }}
-  <main class="sg-main">
+  <main class="sg-main" id="main-content" tabindex="-1">
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "sg-footer.html" . }}

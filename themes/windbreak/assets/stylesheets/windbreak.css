@@ -109,6 +109,20 @@ img, video, iframe { max-width: 100%; height: auto; }
 
 ::selection { background: var(--accent); color: var(--bg); }
 
+/* Hidden until it takes focus: the first Tab stop on every page */
+.sg-skip {
+  position: absolute;
+  top: 12px;
+  left: 28px;
+  z-index: 10;
+  padding: 6px 12px;
+  background: var(--bg);
+}
+
+.sg-skip:not(:focus) { clip-path: inset(50%); }
+
+.sg-main:focus { outline: none; } /* only focused by the skip link */
+
 /* ---- Chrome: mark, name, nav ---- */
 .sg-header {
   margin-bottom: 48px;
@@ -426,6 +440,17 @@ img, video, iframe { max-width: 100%; height: auto; }
   cursor: pointer;
 }
 
+.sg-email-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.sg-email-link:hover,
 .sg-link-list a:hover { text-decoration: underline; }
 
 @media (max-width: 640px) {
@@ -444,7 +469,7 @@ img, video, iframe { max-width: 100%; height: auto; }
   min-width: 200px;
 }
 
-.sg-search:focus { outline: none; border-color: var(--accent); }
+.sg-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .tw-histogram { margin: 30px 0 8px; overflow-x: auto; }
 
@@ -791,6 +816,13 @@ img, video, iframe { max-width: 100%; height: auto; }
   background: rgb(0 0 0 / .88);
   cursor: zoom-out;
 }
+
+/* Both overlays fill the window, so this keeps the page behind from scrolling */
+dialog:modal { overscroll-behavior: contain; }
+
+.photo-lightbox-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.sg-prose img:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .photo-lightbox img {
   max-width: 92vw;
@@ -1168,13 +1200,19 @@ a.sg-chip { text-decoration: none; font-size: 14px; padding: 4px 12px; }
 #fastSearch {
   position: fixed;
   inset: 0;
-  z-index: 1000;
-  display: flex;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 15vh;
+  padding: 15vh 0 0;
   background: rgb(0 0 0 / .45);
 }
+
+#fastSearch[open] { display: flex; }
 
 .fast-search-box {
   width: 90%;
@@ -1194,8 +1232,11 @@ a.sg-chip { text-decoration: none; font-size: 14px; padding: 4px 12px; }
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--hair);
-  outline: none;
 }
+
+/* Drawn inside, because the box and the list clip what overflows */
+#searchInput:focus,
+#searchResults a:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 #searchResults {
   list-style: none;
@@ -1219,7 +1260,6 @@ a.sg-chip { text-decoration: none; font-size: 14px; padding: 4px 12px; }
 #searchResults a:hover,
 #searchResults a:focus {
   background: var(--hair);
-  outline: none;
 }
 
 #searchResults .title { display: block; font-weight: 600; font-size: 15px; }

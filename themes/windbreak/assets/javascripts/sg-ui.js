@@ -1,7 +1,7 @@
 // Windbreak UI: email links, theme switcher, ink picker.
 
 // Email obfuscation: build the address from data attributes on click.
-document.querySelectorAll('a[data-name][data-domain]').forEach(function (el) {
+document.querySelectorAll('[data-name][data-domain]').forEach(function (el) {
   el.style.cursor = 'pointer';
   el.addEventListener('click', function () {
     window.location.href = 'mailto:' + el.dataset.name + '@' + el.dataset.domain;
