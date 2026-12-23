@@ -48,7 +48,7 @@ The repository is also an Obsidian vault, so uncommitted drafts in `content/` ar
 - `layouts/` at the root holds what every theme shares: feeds, search index, shortcodes, and the image render hook. A root template overrides a theme's template of the same name.
 - `assets/javascripts/hepp.js` at the root: ⌘/Ctrl shortcuts, vim keys, footnotes, and image zoom.
 
-Dark mode follows the system through `prefers-color-scheme`, and the toggle pins it with `data-theme` on `<html>`. The dark colors are therefore written twice in `windbreak.css`, in the media query and in `:root[data-theme="dark"]`; change both.
+Dark mode follows the system through `prefers-color-scheme`, and the toggle pins it with `data-theme` on `<html>`. Colors in `windbreak.css` are written once, as `light-dark(light, dark)`; `data-theme` only sets `color-scheme`. Script that needs a color should use `var(--token)`, since reading a token returns the `light-dark()` text.
 
 Content also uses some class names from older themes that `windbreak.css` styles on purpose, such as `.masonry-grid`, `.teaching`, and `.ba-swatch`. Search `content/` before removing a style.
 

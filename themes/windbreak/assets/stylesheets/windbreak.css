@@ -3,55 +3,37 @@
    partials and UI script; system fonts only.
    ============================================================ */
 
-/* ---- Tokens: follow the system (light base, dark when the OS is dark);
-   the toggle pins either mode via data-theme on <html> ---- */
+/* ---- Tokens: light-dark(light, dark) follows color-scheme, which follows
+   the system; the toggle pins either mode via data-theme on <html> ---- */
 :root {
-  --bg: #fbf9f4;
-  --ink: #1c1d1b;
-  --muted: #6c6b65;
-  --hair: #e5e1d7;
-  --accent: var(--acc-light, #AF3029);
-  --code: #f1ede4;
+  color-scheme: light dark;
+  --bg: light-dark(#fbf9f4, #15181a);
+  --ink: light-dark(#1c1d1b, #ebe7de);
+  --muted: light-dark(#6c6b65, #979a94);
+  --hair: light-dark(#e5e1d7, #2b3032);
+  --accent: light-dark(var(--acc-light, #AF3029), var(--acc-dark, #e2b354));
+  --code: light-dark(#f1ede4, #1d2124);
+  --green: light-dark(#66800B, #879A39); /* Flexoki green-600 / green-400 */
+  /* icy blue on light: dark flakes read as dust on light paper */
+  --snow: light-dark(#b8d4e2, color-mix(in srgb, var(--ink) 42%, #e0f7fa));
   /* System fonts only: zero font downloads */
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  color-scheme: light;
   /* token names some page content uses inline (style-guide swatches) */
   --paper: var(--bg);
   --field-bg: var(--code);
   --pine: var(--accent);
   --icon-filter: brightness(0);
-  --green: #66800B; /* Flexoki green-600 */
-  --snow: #b8d4e2; /* icy blue: dark flakes read as dust on light paper */
 }
 
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* light-dark() only takes colors, so this filter still needs both conditions */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #15181a;
-    --ink: #ebe7de;
-    --muted: #979a94;
-    --hair: #2b3032;
-    --accent: var(--acc-dark, #e2b354);
-    --code: #1d2124;
-    --icon-filter: brightness(0) invert(1);
-    --green: #879A39; /* Flexoki green-400 */
-    --snow: color-mix(in srgb, var(--ink) 42%, #e0f7fa);
-    color-scheme: dark;
-  }
+  :root:not([data-theme="light"]) { --icon-filter: brightness(0) invert(1); }
 }
-
-:root[data-theme="dark"] {
-  --bg: #15181a;
-  --ink: #ebe7de;
-  --muted: #979a94;
-  --hair: #2b3032;
-  --accent: var(--acc-dark, #e2b354);
-  --code: #1d2124;
-  --icon-filter: brightness(0) invert(1);
-  --green: #879A39;
-  --snow: color-mix(in srgb, var(--ink) 42%, #e0f7fa);
-  color-scheme: dark;
-}
+:root[data-theme="dark"] { --icon-filter: brightness(0) invert(1); }
 
 /* Colophon ink picker (sg-ui.js sets data-accent; .ba-swatch markup lives in content/colophon.md): Flexoki 600 on light, 400 on dark */
 :root[data-accent="red"] { --acc-light: #AF3029; --acc-dark: #D14D41; }
@@ -706,6 +688,11 @@ img, video, iframe { max-width: 100%; height: auto; }
 .sg-tags a:hover { color: var(--accent); }
 
 /* ---- Prose ---- */
+.sg-main :is(h1, h2, h3) { text-wrap: balance; }
+
+/* scoped to prose: too costly for the thousands of paragraphs on /tweets/ */
+.sg-article .sg-prose :is(p, li, blockquote, figcaption) { text-wrap: pretty; }
+
 .sg-prose a,
 .sg-main p a {
   text-decoration-thickness: 1px;
