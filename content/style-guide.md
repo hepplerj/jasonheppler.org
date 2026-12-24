@@ -8,7 +8,7 @@ This page collects the typography, patterns, and components that make up the sit
 
 ## Typography
 
-Body copy is set in the reader's **system sans-serif** at 18px with a 1.7 line height. Headings, navigation, buttons, and labels use that same system family at different weights and sizes. Code and monospaced metadata use the reader's **system monospace** face.
+Posts are set in a **serif** the reader's device already has, Charter or Georgia, at 19px with a 1.7 line height. Body copy on other pages is set in the reader's **system sans-serif** at 18px. Headings, navigation, buttons, and labels use that same system family at different weights and sizes. Code and monospaced metadata use the reader's **system monospace** face.
 
 ### Headings
 
