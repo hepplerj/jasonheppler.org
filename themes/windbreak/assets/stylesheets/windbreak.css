@@ -10,6 +10,7 @@
   --bg: light-dark(#fbf9f4, #15181a);
   --ink: light-dark(#1c1d1b, #ebe7de);
   --muted: light-dark(#6c6b65, #979a94);
+  --soft: color-mix(in srgb, var(--ink), var(--muted)); /* quotes and footnotes: softer than --ink, still over 7:1 */
   --hair: light-dark(#e5e1d7, #2b3032);
   --accent: light-dark(var(--acc-light, #AF3029), var(--acc-dark, #e2b354));
   --code: light-dark(#f1ede4, #1d2124);
@@ -18,6 +19,7 @@
   --snow: light-dark(#b8d4e2, color-mix(in srgb, var(--ink) 42%, #e0f7fa));
   /* System fonts only: zero font downloads */
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: Charter, "Bitstream Charter", ui-serif, Georgia, Cambria, serif; /* post text */
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   /* token names some page content uses inline (style-guide swatches) */
   --paper: var(--bg);
@@ -726,6 +728,13 @@ img, video, iframe { max-width: 100%; height: auto; }
 
 .sg-prose > :first-child { margin-top: 0; }
 
+/* Posts read in a serif, a pixel larger to match the sans in size. Headings,
+   captions and tables set their own sans. */
+.h-entry .sg-prose { font-family: var(--serif); font-size: 19px; }
+
+.h-entry pre { font-size: 18px; } /* code keeps its size */
+.h-entry .sg-toc { font-family: var(--sans); }
+
 .sg-main h2,
 .sg-main h3 {
   margin: 2.2em 0 .6em;
@@ -739,7 +748,7 @@ img, video, iframe { max-width: 100%; height: auto; }
   margin: 1.5em 0;
   padding-left: 20px;
   border-left: 2px solid var(--hair);
-  color: var(--muted);
+  color: var(--soft);
 }
 
 .sg-main hr {
@@ -899,8 +908,10 @@ dialog:modal { overscroll-behavior: contain; }
 .footnotes {
   margin-top: 48px;
   font-size: 15px;
-  color: var(--muted);
+  color: var(--soft);
 }
+
+.h-entry .footnotes { font-size: 16px; }
 
 .footnotes > hr { display: none; }
 
@@ -926,6 +937,8 @@ dialog:modal { overscroll-behavior: contain; }
   text-align: left;
   overflow-wrap: break-word;
 }
+
+.h-entry .footnote-popover { font-family: var(--serif); font-size: 17px; }
 
 .footnote-popover:focus { outline: none; } /* focused by script when it opens */
 

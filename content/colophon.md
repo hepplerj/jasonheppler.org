@@ -15,7 +15,7 @@ Styles are plain, hand-written CSS---no framework, no utility classes---minified
 
 ## Typography
 
-The site uses the operating system's native sans-serif stack for body text, headings, and interface elements: San Francisco on Apple platforms, Segoe UI on Windows, and the closest available system face elsewhere. Code uses the corresponding system monospace stack. There are no web-font downloads, which keeps the typography familiar and the page light.
+Posts are set in a serif, for long-form reading: Charter where a device has it, which includes Macs and iPhones, and usually Georgia elsewhere. Headings, navigation, and other pages use the operating system's native sans-serif stack: San Francisco on Apple platforms, Segoe UI on Windows, and the closest available system face elsewhere. Code uses the corresponding system monospace stack. There are no web-font downloads, which keeps the typography familiar and the page light.
 
 ## Writing Environment
 
