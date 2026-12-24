@@ -116,6 +116,8 @@
 <script type="module">
 var Plot; // loaded at the end, so search and filtering never wait for it
 var blogRed = 'light-dark(#AF3029, #D14D41)'; // Flexoki red-600 / red-400
+// From joining Twitter to the first tweet in the archive
+var gap = { x1: new Date(Date.UTC(2008, 8, 1)), x2: new Date(Date.UTC(2014, 4, 1)) };
 var search = document.getElementById('tweetSearch');
 var hideRepliesBox = document.getElementById('hideReplies');
 var countEl = document.getElementById('tweetCount');
@@ -157,7 +159,11 @@ function buildChart() {
     y: { label: "Posts", grid: true },
     color: { domain: ["Tweets", "Blog posts", "Micro.blog", "Bluesky"], range: ["#3a6ea5", blogRed, "#c8a85a", "#1185fe"], legend: true },
     style: { background: "transparent", color: "var(--muted)", fontSize: "12px", fontFamily: "var(--mono)" },
-    marks: [ Plot.rectY(data, { x: "label", interval: "month", y: "count", fill: "type", inset: 0 }), Plot.ruleY([0]), Plot.tip(months, Plot.pointerX({ x: "x", y: "total", title: "text" })) ]
+    marks: [
+      Plot.rect([gap], { x1: "x1", x2: "x2", fill: "var(--muted)", fillOpacity: 0.12 }),
+      Plot.text([gap], { x: function (d) { return (+d.x1 + +d.x2) / 2; }, text: function () { return w < 480 ? "Tweets\nnot saved" : "Tweets not saved"; }, frameAnchor: "top", dy: 8, fill: "var(--muted)" }),
+      Plot.rectY(data, { x: "label", interval: "month", y: "count", fill: "type", inset: 0 }), Plot.ruleY([0]), Plot.tip(months, Plot.pointerX({ x: "x", y: "total", title: "text" }))
+    ]
   });
   histEl.replaceChildren(chart);
 }
