@@ -25,6 +25,10 @@ _new SECTION TITLE:
 counts:
     python3 scripts/post-counts.py
 
+# Rebuild the local copy of Observable Plot: just vendor-plot 0.6.19
+vendor-plot VERSION:
+    scripts/vendor-plot.sh {{VERSION}}
+
 # Run local dev server
 serve:
     hugo serve --port 1313 --buildDrafts --buildFuture --disableFastRender

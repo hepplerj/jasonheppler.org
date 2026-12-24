@@ -11,6 +11,7 @@ just post "Title"   # New essay draft in content/blog/
 just note "Title"   # New short post draft in content/microblog/
 just sync-books     # Sync the reading log from micro.blog (dry run; --write applies)
 just counts         # Refresh the post counts behind /tweets/
+just vendor-plot 0.6.19  # Rebuild the local copy of Observable Plot (needs Node)
 ```
 
 Cloudflare Pages builds and deploys every push to `main`. Its Hugo version is the `HUGO_VERSION` variable in the Cloudflare dashboard, set separately for production and preview; keep both in step with local Hugo. `.github/workflows/hugo.yml` is not what deploys the site.
@@ -47,6 +48,8 @@ The repository is also an Obsidian vault, so uncommitted drafts in `content/` ar
 - `themes/windbreak/layouts/partials/`: `sg-head`, `sg-header`, `sg-footer`, `sg-article` (posts), `sg-list` (post lists), and others.
 - `layouts/` at the root holds what every theme shares: feeds, search index, shortcodes, and the image render hook. A root template overrides a theme's template of the same name.
 - `assets/javascripts/hepp.js` at the root: ⌘/Ctrl shortcuts, vim keys, footnotes, and image zoom.
+
+JavaScript libraries are committed as built, versioned files in `assets/javascripts/lib/`, not loaded from a CDN. Load one only on the pages that use it, as `themes/windbreak/layouts/page/tweets.html` does with Observable Plot.
 
 Dark mode follows the system through `prefers-color-scheme`, and the toggle pins it with `data-theme` on `<html>`. Colors in `windbreak.css` are written once, as `light-dark(light, dark)`; `data-theme` only sets `color-scheme`. Script that needs a color should use `var(--token)`, since reading a token returns the `light-dark()` text.
 

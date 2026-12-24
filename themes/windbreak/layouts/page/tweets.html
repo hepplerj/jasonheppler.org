@@ -111,8 +111,10 @@
 
 <a href="#" id="backToTop" class="tw-top" aria-label="Back to top">&uarr; Top</a>
 
+{{/* Observable Plot, built by `just vendor-plot` */}}
+{{ $plot := index (resources.Match "javascripts/lib/plot-*.min.js") 0 }}
 <script type="module">
-import * as Plot from "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6/+esm";
+var Plot; // loaded at the end, so search and filtering never wait for it
 var blogRed = 'light-dark(#AF3029, #D14D41)'; // Flexoki red-600 / red-400
 var search = document.getElementById('tweetSearch');
 var hideRepliesBox = document.getElementById('hideReplies');
@@ -125,6 +127,7 @@ var raw = typeof _postMonthData === "string" ? JSON.parse(_postMonthData) : _pos
 var postsByMonth = {}, microByMonth = {}, bskyByMonth = {};
 raw.forEach(function (d) { if (d.posts > 0) postsByMonth[d.month] = d.posts; if (d.microblog > 0) microByMonth[d.month] = d.microblog; if (d.bluesky > 0) bskyByMonth[d.month] = d.bluesky; });
 function buildChart() {
+  if (!Plot) return;
   var tweetsByMonth = {};
   items.forEach(function (item) {
     if (item.style.display === 'none') return;
@@ -175,6 +178,7 @@ function applyFilters() {
 search.addEventListener('input', applyFilters);
 hideRepliesBox.addEventListener('change', applyFilters);
 applyFilters();
+import("{{ $plot.RelPermalink }}").then(function (m) { Plot = m; buildChart(); }).catch(function (err) { histEl.hidden = true; console.error("Chart unavailable:", err); });
 var btn = document.getElementById('backToTop');
 window.addEventListener('scroll', function () {
   var show = window.scrollY > 400;
