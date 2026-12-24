@@ -1,8 +1,6 @@
-import accessibleFootnotes from "./accessibleFootnotes.js";
-import enableFloatingFootnotes from "./marginalia.js";
+import initFootnotes from "./footnotes.js";
 
-accessibleFootnotes();
-enableFloatingFootnotes();
+initFootnotes();
 
 // ─── Keyboard shortcuts ───────────────────────────────────────────────────────
 
