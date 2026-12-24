@@ -10,6 +10,7 @@
   --bg: light-dark(#fbf9f4, #15181a);
   --ink: light-dark(#1c1d1b, #ebe7de);
   --muted: light-dark(#6c6b65, #979a94);
+  --soft: color-mix(in srgb, var(--ink), var(--muted)); /* quotes and footnotes: softer than --ink, still over 7:1 */
   --hair: light-dark(#e5e1d7, #2b3032);
   --accent: light-dark(var(--acc-light, #AF3029), var(--acc-dark, #e2b354));
   --code: light-dark(#f1ede4, #1d2124);
@@ -747,7 +748,7 @@ img, video, iframe { max-width: 100%; height: auto; }
   margin: 1.5em 0;
   padding-left: 20px;
   border-left: 2px solid var(--hair);
-  color: var(--muted);
+  color: var(--soft);
 }
 
 .sg-main hr {
@@ -907,7 +908,7 @@ dialog:modal { overscroll-behavior: contain; }
 .footnotes {
   margin-top: 48px;
   font-size: 15px;
-  color: var(--muted);
+  color: var(--soft);
 }
 
 .h-entry .footnotes { font-size: 16px; }
