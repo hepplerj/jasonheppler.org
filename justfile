@@ -6,6 +6,10 @@ default:
 sync-books *ARGS:
     python3 scripts/sync-books.py {{ARGS}}
 
+# Download covers for the books read in a year: just book-covers 2026
+book-covers YEAR:
+    python3 scripts/book-covers.py {{YEAR}}
+
 # New essay draft: just post "Title"
 post TITLE: (_new "blog" TITLE)
 

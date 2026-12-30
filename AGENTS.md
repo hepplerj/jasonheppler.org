@@ -10,6 +10,7 @@ just build          # Production build into public/
 just post "Title"   # New essay draft in content/blog/
 just note "Title"   # New short post draft in content/microblog/
 just sync-books     # Sync the reading log from micro.blog (dry run; --write applies)
+just book-covers 2026  # Fetch covers for the books-year shortcode from Open Library
 just counts         # Refresh the post counts behind /tweets/
 just vendor-plot 0.6.19  # Rebuild the local copy of Observable Plot (needs Node)
 ```
@@ -38,6 +39,10 @@ Post front matter: `title`, `date`, `slug`, `lede`, `tags`, and optionally `exte
 Keep a post's images in its bundle and use plain Markdown, `![alt text](image.webp)`; the render hook adds dimensions and lazy loading. Images shared between pages live in `static/assets/images/` and are referenced as `/assets/images/...`. `/uploads/` is a broken legacy path.
 
 The repository is also an Obsidian vault, so uncommitted drafts in `content/` are normal. Leave them alone.
+
+### Books in a post
+
+`{{< books-year 2026 >}}` (or `{{< books-year year="2026" layout="list" >}}`) lists the books read that year from `content/books/`. Covers are `assets/images/books/<isbn>.jpg`.
 
 ## Theme
 
