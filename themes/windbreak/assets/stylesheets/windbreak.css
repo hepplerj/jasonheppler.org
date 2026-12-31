@@ -1185,6 +1185,57 @@ a.sg-chip { text-decoration: none; font-size: 14px; padding: 4px 12px; }
   text-decoration: none;
 }
 
+/* {{< books-year >}}: a year of reading inside a post, as covers or as rows */
+.sg-main .sg-books {
+  margin: 2em 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+}
+.sg-books li { margin: 0; }
+.sg-books-title { font-style: normal; font-weight: 600; }
+.sg-books-author, .sg-books-date { color: var(--muted); }
+
+.sg-books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 28px 20px;
+}
+.sg-books-grid :is(img, .sg-books-blank) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  margin-bottom: 10px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--hair);
+}
+.sg-books-grid :is(.sg-books-title, .sg-books-author) { display: block; font-size: 14px; line-height: 1.4; }
+.sg-books-grid .sg-books-author { font-size: 13px; }
+/* No cover on file: the title stands in */
+.sg-books-blank {
+  padding: 14px 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-top: 6px solid var(--accent);
+  background: var(--code);
+  font: 600 16px/1.3 var(--serif);
+}
+.sg-books-blank::before { content: attr(data-title); }
+
+.sg-books-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 24px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.sg-books-list .sg-books-title { font-size: 17px; line-height: 1.4; }
+.sg-books-list .sg-books-author { grid-column: 1; }
+.sg-books-list .sg-books-date { grid-area: 1 / 2; }
+.sg-books-list :is(.sg-books-author, .sg-books-date) { font-size: 14px; line-height: 1.7; }
+
 /* ---- Low Impact page: metrics panel (markup in content/page/low-impact.md) ---- */
 .sg-main .metrics_container {
   display: grid;

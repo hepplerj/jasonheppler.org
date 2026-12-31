@@ -159,6 +159,7 @@ function openLightbox(img) {
 function initLightbox() {
     document.querySelectorAll('.post-body img, .prose img, .lm-prose img, .sg-prose img').forEach(img => {
         if (img.closest('a, button')) return; // already does something when activated
+        if (img.closest('.sg-books')) return; // small covers from {{< books-year >}}
         img.style.cursor = 'zoom-in';
         img.tabIndex = 0;
         img.setAttribute('role', 'button');

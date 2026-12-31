@@ -1,0 +1,48 @@
+{{- /* Books read in a year, from content/books/, oldest first:
+       {{< books-year 2026 >}} or {{< books-year year="2026" layout="list" >}}
+       Covers are assets/images/books/<isbn>.jpg; `just book-covers 2026` fetches them. */ -}}
+{{- $year := "" -}}{{- $layout := "grid" -}}
+{{- if .IsNamedParams -}}
+  {{- $year = .Get "year" -}}{{- with .Get "layout" -}}{{- $layout = . -}}{{- end -}}
+{{- else -}}
+  {{- $year = .Get 0 -}}{{- with .Get 1 -}}{{- $layout = . -}}{{- end -}}
+{{- end -}}
+{{- $year = printf "%v" (or $year "") -}}
+{{- if not (findRE `^\d{4}$` $year) -}}{{- errorf "books-year needs a four-digit year: %s" .Position -}}{{- end -}}
+{{- if not (in (slice "grid" "list") $layout) -}}{{- errorf "books-year layout must be grid or list, not %q: %s" $layout .Position -}}{{- end -}}
+
+{{- /* A re-read book keeps every finish date in read_dates, and counts in each of those years */ -}}
+{{- $books := slice -}}
+{{- range $page := where site.RegularPages "Section" "books" -}}
+  {{- if not (in .Params.categories "reading") -}}
+    {{- $read := false -}}
+    {{- range slice .Date | append (.Params.read_dates | default slice) -}}
+      {{- $d := time . -}}
+      {{- if eq ($d.Format "2006") $year -}}{{- $read = $d -}}{{- end -}}
+    {{- end -}}
+    {{- with $read -}}{{- $books = $books | append (dict "page" $page "date" . "at" .Unix) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $books -}}{{- warnf "books-year found no books read in %s: %s" $year .Position -}}{{- end -}}
+
+<ul class="sg-books sg-books-{{ $layout }}">
+{{- range sort $books "at" }}
+{{- $p := .page -}}
+{{- $review := "" -}}{{- if $p.Params.reviewed -}}{{- $review = $p.Params.review_url | default $p.RelPermalink -}}{{- end -}}
+{{- $title := $p.Title -}}
+<li>
+{{- if eq $layout "grid" -}}
+  {{- $title = index (split $title ": ") 0 -}}
+  {{- with resources.Get (printf "images/books/%v.jpg" $p.Params.isbn) -}}
+    {{- with .Fit "320x480 webp" -}}
+<img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async">
+    {{- end -}}
+  {{- else -}}
+<span class="sg-books-blank" data-title="{{ $title }}" aria-hidden="true"></span>
+  {{- end -}}
+{{- end }}
+<cite class="sg-books-title">{{ with $review }}<a href="{{ . }}">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}</cite> <span class="sg-books-author">{{ $p.Params.author }}</span>
+{{- if eq $layout "list" }} <time class="sg-books-date" datetime="{{ .date.Format "2006-01-02" }}">{{ .date.Format "Jan 2" }}</time>{{ end -}}
+</li>
+{{- end }}
+</ul>
