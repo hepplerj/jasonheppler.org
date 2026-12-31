@@ -13,7 +13,7 @@ I toyed around with a Tropy plugin to solve this---[it's available here](https:/
 Carrel is my small, single-user, local-first web workbench that bridges this friction. It started as a way to transcribe my sources: after I import documents, I can send them to Claude or Gemini and get back a transcribed document. Ideally Carrel will eventually support local models, which would be better for privacy and be more accessible.
 
 ![Carrel's library in list view, with items grouped by year and columns for creator, collection, type, pages, and date](carrel-source-list.webp)
-ork fine for you)
+
 ![A 1940 letter in Carrel, with the photographed page on the left and its transcription on the right](carrel-item-transcription.webp)
 
 Carrel works with a single project and is local-first, running on a `localhost` server backed by SQLite and built upon Flask. Things are intentionally minimal and offline-friendly (minus the agents). Carrel works by reading my directory of photographs and PDFs, which I keep in iCloud and structure the way I found them in the archives (that is, a single document is in a folder named after the archival folder it came from, nested in the box, nested in the collection, nested in the archive). This file system structure is a long holdover of mine from graduate school and it's always been nice to have a re-creation of a source's provenance right from my folders. Carrel never moves or does anything with these files except read them. 
