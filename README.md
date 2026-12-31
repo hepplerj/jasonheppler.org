@@ -46,6 +46,18 @@ reading log in `content/books/`. Books still being read are left out.
 `grid` (the default) shows covers; `list` shows full titles with the date
 finished. A title links to its review when the book has one.
 
+Bring the reading log up to date first, so books you've finished are included:
+
+```bash
+just sync-books            # shows what would change
+just sync-books --write    # saves it
+```
+
+This needs a micro.blog app token (Account → App tokens) in `.env` at the root
+of the repository, as `MB_READ_LOG=<token>`. A `401 Unauthorized` error means
+micro.blog rejected the token. Git ignores `.env`, so a new worktree doesn't
+have one; run the sync from the main checkout.
+
 Covers are stored in `assets/images/books/`, named by ISBN. To fetch a year's
 covers from Open Library:
 
