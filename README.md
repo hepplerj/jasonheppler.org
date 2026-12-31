@@ -59,7 +59,7 @@ micro.blog rejected the token. Git ignores `.env`, so a new worktree doesn't
 have one; run the sync from the main checkout.
 
 Covers are stored in `assets/images/books/`, named by ISBN. To fetch a year's
-covers from Open Library:
+covers from Open Library and Apple Books:
 
 ```bash
 just book-covers 2026

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Download covers for the {{< books-year >}} shortcode from Open Library.
+Download covers for the {{< books-year >}} shortcode.
 
-Saves one JPEG per book, named by ISBN, in assets/images/books/. Tries the
-book's own ISBN first, then other editions with the same title and author.
+Saves one JPEG per book, named by ISBN, in assets/images/books/. Tries Open
+Library by ISBN, then Apple Books, then other editions on Open Library. The
+last two must match the book's main title and author.
 Books with a cover already are skipped, so a cover you add by hand
 (<isbn>.jpg) stays. Books without one get a plain lettered cover on the page.
 
@@ -71,8 +72,29 @@ def main_title(title):
     return words(re.split(r"[:(]", title)[0])
 
 
+def by_isbn(book):
+    return fetch(f"https://covers.openlibrary.org/b/isbn/{book['isbn']}-L.jpg?default=false")
+
+
+def same_book(book, title, authors):
+    surnames = {w for w in words(book["author"]) if len(w) > 2}
+    return main_title(title) == main_title(book["title"]) and bool(surnames & set(words(authors)))
+
+
+def apple_books(book):
+    query = urllib.parse.urlencode({
+        "term": " ".join(main_title(book["title"]) + [re.split(r",| and ", book["author"])[0]]),
+        "media": "ebook",
+        "limit": 10,
+    })
+    for item in json.loads(fetch(f"https://itunes.apple.com/search?{query}") or b"{}").get("results", []):
+        art = item.get("artworkUrl100", "")
+        if art and same_book(book, item.get("trackName", ""), item.get("artistName", "")):
+            return fetch(art.replace("100x100bb", "600x900bb"))
+    return None
+
+
 def other_edition(book):
-    """Cover of another edition whose main title and author both match."""
     query = urllib.parse.urlencode({
         "title": " ".join(main_title(book["title"])),
         "author": re.split(r",| and ", book["author"])[0],
@@ -81,9 +103,7 @@ def other_edition(book):
     })
     docs = json.loads(fetch(f"https://openlibrary.org/search.json?{query}") or b"{}").get("docs", [])
     for doc in docs:
-        authors = words(" ".join(doc.get("author_name", [])))
-        if (doc.get("cover_i") and main_title(doc["title"]) == main_title(book["title"])
-                and set(authors) & {w for w in words(book["author"]) if len(w) > 2}):
+        if doc.get("cover_i") and same_book(book, doc["title"], " ".join(doc.get("author_name", []))):
             return fetch(f"https://covers.openlibrary.org/b/id/{doc['cover_i']}-L.jpg?default=false")
     return None
 
@@ -92,16 +112,19 @@ def get_cover(book):
     path = COVERS_DIR / f"{book['isbn']}.jpg"
     if path.exists():
         return "have"
-    try:
-        image, source = fetch(f"https://covers.openlibrary.org/b/isbn/{book['isbn']}-L.jpg?default=false"), "saved"
-        if not image or len(image) < MIN_BYTES:
-            other = other_edition(book)
-            if other and len(other) > len(image or b""):
-                image, source = other, "saved (other edition)"
-    except (OSError, ValueError) as e:
-        return f"error: {e}"
+    image, source, problem = None, "", ""
+    for name, find in (("Open Library", by_isbn), ("Apple Books", apple_books), ("other edition", other_edition)):
+        try:
+            found = find(book)
+        except (OSError, ValueError) as e:
+            problem = f"error: {e}"  # one source failing shouldn't stop the next
+            continue
+        if found and len(found) > len(image or b""):
+            image, source = found, name
+        if image and len(image) >= MIN_BYTES:
+            break
     if not image or not image.startswith(b"\xff\xd8"):
-        return "none found"
+        return problem or "none found"
     path.write_bytes(image)
     return source
 

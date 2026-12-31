@@ -10,7 +10,7 @@ just build          # Production build into public/
 just post "Title"   # New essay draft in content/blog/
 just note "Title"   # New short post draft in content/microblog/
 just sync-books     # Sync the reading log from micro.blog (dry run; --write applies)
-just book-covers 2026  # Fetch covers for the books-year shortcode from Open Library
+just book-covers 2026  # Fetch covers for the books-year shortcode
 just counts         # Refresh the post counts behind /tweets/
 just vendor-plot 0.6.19  # Rebuild the local copy of Observable Plot (needs Node)
 ```
