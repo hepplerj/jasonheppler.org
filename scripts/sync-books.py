@@ -140,8 +140,13 @@ def match_key(title, author):
     toks = norm_tokens(title)
     return surname + "|" + "-".join(toks[:2])
 
+def main_key(title, author):
+    """Key without the subtitle: author surname + every main title word."""
+    surname = (author or "").strip().split()[-1].lower() if author else ""
+    return "main|" + surname + "|" + "-".join(norm_tokens((title or "").split(":")[0]))
+
 def build_index():
-    """Index existing files by isbn and by loose author/title key."""
+    """Index existing files by isbn and by loose author/title keys."""
     by_isbn, by_key, entries = {}, {}, {}
     for path in sorted(BOOKS_DIR.glob("*.md")):
         if path.name == "_index.md":
@@ -161,12 +166,21 @@ def build_index():
         if entry["isbn"]:
             by_isbn.setdefault(entry["isbn"], entry)
         by_key.setdefault(match_key(entry["title"], entry["author"]), entry)
+        by_key.setdefault(main_key(entry["title"], entry["author"]), entry)
     return by_isbn, by_key, entries
 
 def find_existing(book, by_isbn, by_key):
     if book["isbn"] and book["isbn"] in by_isbn:
         return by_isbn[book["isbn"]]
-    return by_key.get(match_key(book["title"], book["author"]))
+    entry = by_key.get(match_key(book["title"], book["author"]))
+    if entry:
+        return entry
+    # micro.blog often drops the subtitle ("Downriver"). If both titles have
+    # one, they are different books, such as volumes of a series.
+    entry = by_key.get(main_key(book["title"], book["author"]))
+    if entry and not (":" in book["title"] and ":" in entry["title"]):
+        return entry
+    return None
 
 # ---------------------------------------------------------------------------
 # Writing
