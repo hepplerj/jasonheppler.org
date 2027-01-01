@@ -1,0 +1,37 @@
+<article class="sg-article{{ if in (slice "blog" "microblog") .Section }} h-entry{{ end }}">
+  <header class="sg-article-head">
+    <h1 class="p-name">{{ .Title }}</h1>
+    {{ if in (slice "blog" "microblog") .Section }}
+    <time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+    {{ end }}
+  </header>
+  {{ with .Params.hero }}
+  <figure>
+    <img class="u-featured" src="/assets/images/{{ . }}" alt="{{ $.Params.hero_alt | default $.Title }}" fetchpriority="high" decoding="async">
+  </figure>
+  {{ end }}
+  {{ with .Params.toc }}{{ partial "toc.html" (dict "page" $ "opts" (cond (reflect.IsMap .) . dict)) }}{{ end }}
+  <div class="sg-prose e-content">
+    {{ .Content }}
+    {{ with .Params.external }}<p><a class="u-bookmark-of" href="{{ . }}">Visit link &rarr;</a></p>{{ end }}
+  </div>
+  {{ if in (slice "blog" "microblog") .Section }}
+  <footer class="sg-article-foot">
+    <div class="sg-signoff-row">
+      <p class="sg-tags">{{ partial "carbon.html" . }}{{ with .Params.tags }} · {{ range $i, $t := . }}{{ if $i }} · {{ end }}<a href="/tags/{{ $t | urlize }}/">{{ $t | humanize }}</a>{{ end }}{{ end }}</p>
+      <p class="sg-signoff">&mdash; <a href="/about/" class="sg-signoff-name">Jason A. Heppler</a></p>
+    </div>
+    <p class="sg-follow">Follow me via <a href="/feed.xml">RSS</a>, <a href="{{ site.Params.social.mastodon }}" rel="me">Mastodon</a>, <a href="{{ site.Params.social.microblog }}" rel="me">micro.blog</a>, or <a href="{{ site.Params.social.bluesky }}" rel="me">Bluesky</a>.</p>
+    {{/* Related content: Hugo's .Related ranks by shared tags, keywords and date (default config) */}}
+    {{ with first 3 ((where site.RegularPages "Section" "in" (slice "blog" "microblog")).Related .) }}
+    <h2 class="sg-section">Related</h2>
+    {{ partial "list.html" . }}
+    {{ end }}
+    {{/* Hidden prev/next so the vim keys h / l (hepp.js) can still step through posts */}}
+    {{ $pages := where site.RegularPages "Section" .Section }}
+    {{ with $pages.Prev . }}<a href="{{ .RelPermalink }}" rel="prev" hidden></a>{{ end }}
+    {{ with $pages.Next . }}<a href="{{ .RelPermalink }}" rel="next" hidden></a>{{ end }}
+    <a href="https://brid.gy/publish/bluesky" class="u-syndication" hidden></a>
+  </footer>
+  {{ end }}
+</article>

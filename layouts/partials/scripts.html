@@ -1,0 +1,17 @@
+<!-- Theme UI: email links, theme switcher, ink picker -->
+{{ $ui := resources.Get "javascripts/ui.js" | js.Build | resources.Minify | resources.Fingerprint "sha512" }}
+<script src="{{ $ui.RelPermalink }}" integrity="{{ $ui.Data.Integrity }}" defer></script>
+
+<!-- Keyboard shortcuts, footnotes, lightbox (hepp.js) -->
+{{ $js := resources.Get "javascripts/hepp.js" | js.Build | resources.Minify | resources.Fingerprint "sha512" }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" async></script>
+
+<!-- ⌘K fast search -->
+<dialog id="fastSearch" aria-label="Site search">
+  <div class="fast-search-box">
+    <input id="searchInput" tabindex="0" placeholder="Search…" aria-label="Search" autocomplete="off" spellcheck="false">
+    <ul id="searchResults"></ul>
+  </div>
+</dialog>
+{{ $search := resources.Get "javascripts/fastsearch.js" | js.Build | resources.Minify | resources.Fingerprint "sha512" }}
+<script src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}" defer></script>

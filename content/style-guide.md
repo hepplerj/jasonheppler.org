@@ -8,7 +8,7 @@ This page collects the typography, patterns, and components that make up the sit
 
 ## Typography
 
-Posts are set in a **serif** the reader's device already has, Charter or Georgia, at 19px with a 1.7 line height. Body copy on other pages is set in the reader's **system sans-serif** at 18px. Headings, navigation, buttons, and labels use that same system family at different weights and sizes. Code and monospaced metadata use the reader's **system monospace** face.
+Body copy is set in the reader's **system sans-serif** using fluid sizing (`1rem` on mobile up to `1.1875rem` on desktop) with a `1.5` line height. Headings, navigation, buttons, and labels use that same system family at different weights and sizes. Code and monospaced metadata use the reader's **system monospace** face.
 
 ### Headings
 
@@ -196,12 +196,12 @@ The site's accent colors borrow from Steph Ango's [Flexoki theme](https://stepha
 The paper, ink, and rule tones that appear on every page. These flip with the theme, which you can see sampled below from the current mode.
 
 <div class="sg-swatches sg-swatches--tokens">
-  <div class="sg-swatch"><span class="sg-chip sg-chip--token" style="background:var(--paper)"></span><span class="sg-label">paper</span></div>
-  <div class="sg-swatch"><span class="sg-chip sg-chip--token" style="background:var(--field-bg)"></span><span class="sg-label">field</span></div>
+  <div class="sg-swatch"><span class="sg-chip sg-chip--token" style="background:var(--bg)"></span><span class="sg-label">paper</span></div>
+  <div class="sg-swatch"><span class="sg-chip sg-chip--token" style="background:var(--code)"></span><span class="sg-label">field</span></div>
   <div class="sg-swatch"><span class="sg-chip sg-chip--token" style="background:var(--ink)"></span><span class="sg-label">ink</span></div>
   <div class="sg-swatch"><span class="sg-chip sg-chip--token" style="background:var(--muted)"></span><span class="sg-label">muted</span></div>
   <div class="sg-swatch"><span class="sg-chip sg-chip--token" style="background:var(--hair)"></span><span class="sg-label">rule</span></div>
-  <div class="sg-swatch"><span class="sg-chip sg-chip--token" style="background:var(--pine)"></span><span class="sg-label">accent</span></div>
+  <div class="sg-swatch"><span class="sg-chip sg-chip--token" style="background:var(--accent)"></span><span class="sg-label">accent</span></div>
 </div>
 
 <style>

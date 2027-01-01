@@ -1,0 +1,147 @@
+ignoreFiles:
+  - _templates/
+
+title: Jason A. Heppler
+description: >-
+  Jason Heppler is the senior web developer at the Roy Rosenzweig Center for
+  History and New Media at George Mason University.
+baseURL: "https://jasonheppler.org/"
+locale: en-us
+footnoteReturnLinkContents: " "
+
+permalinks:
+  blog: "/:year/:month/:day/:slug/"
+  microblog: "/:year/:month/:day/:slug/"
+  archive: "/:slug/"
+  page: "/:section/:slug/"
+
+taxonomies:
+  category: categories
+  tag: tags
+
+params:
+  Author:
+    name: Jason Heppler
+    email: jason@jasonheppler.org
+  social:
+    bluesky: https://bsky.app/profile/jasonheppler.org
+    mastodon: https://hcommons.social/@jaheppler
+    github: https://github.com/hepplerj
+    linkedin: https://www.linkedin.com/in/jasonheppler
+    microblog: https://updates.jasonheppler.org
+    buymeacoffee: https://buymeacoffee.com/jasonheppler
+    google_scholar: https://scholar.google.com/citations?user=X2hGnS4AAAAJ&hl=en
+    knowledge_commons: https://profile.hcommons.org/members/hepplerj/
+    orcid: https://orcid.org/0000-0003-4158-6186
+    zotero: https://www.zotero.org/hepplerj/
+  newsletter: https://buttondown.com/plainsink
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSONFeed
+    - JSON
+    - Markdown
+  page:
+    - HTML
+  section:
+    - HTML
+    - RSS
+    - JSONFeed
+  term:
+    - HTML
+    - RSS
+    - JSONFeed
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    guessSyntax: true
+    style: nord
+    lineNos: false
+    tabWidth: 4
+    codeFences: false
+
+mediaTypes:
+  "text/markdown":
+    suffixes:
+      - md
+  "application/feed+json":
+    suffixes:
+      - json
+
+outputFormats:
+  # Plain-Markdown copies of posts (/…/slug/index.md) and /index.md; adapted from
+  # Manton Reece's "Markdown everywhere!" Micro.blog plugin (MIT)
+  Markdown:
+    mediaType: "text/markdown"
+    baseName: index
+    isPlainText: true
+  RSS:
+    mediatype: application/rss
+    baseName: feed
+  JSONFeed:
+    mediaType: "application/feed+json"
+    baseName: feed
+    isPlainText: true
+    notAlternative: false
+
+# Markdown output only for essays and microblog posts
+cascade:
+  - target:
+      path: "{/blog/**,/microblog/**}"
+      kind: page
+    outputs:
+      - HTML
+      - Markdown
+
+sitemap:
+  changefreq: weekly
+  priority: 0.5
+  filename: sitemap.xml
+
+services:
+  rss:
+    limit: 20
+
+menu:
+  nav:
+    - name: Home
+      url: /
+      weight: 1
+    - name: About
+      url: /about/
+      weight: 2
+    - name: Blog
+      url: /archive/
+      weight: 3
+      params:
+        sections: [blog, microblog, tags]
+    - name: Books + Essays
+      url: /publications/
+      weight: 4
+      params:
+        sections: [publications]
+    - name: Projects
+      url: /research/
+      weight: 5
+      params:
+        sections: [projects]
+    - name: Reading
+      url: /books/
+      weight: 6
+      params:
+        sections: [books]
+
+enableGitInfo: true
+
+security:
+  allowContent:
+    - .*
+  funcs:
+    getenv:
+      - ^HUGO_
+      - ^BLOG_
