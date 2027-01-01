@@ -21,7 +21,7 @@
 
 {{ with site.Taxonomies.tags.Alphabetical }}
 <section class="sg-topics" aria-labelledby="sg-topics-heading">
-  <h2 id="sg-topics-heading" class="sg-section"><a href="/tags/">Topics</a></h2>
+  <h2 id="sg-topics-heading"><a href="/tags/">Topics</a></h2>
   <p class="sg-topics-list">
     {{- range $i, $t := . -}}
       {{- if $i }}<span class="sg-topics-sep">,</span> {{ end -}}

@@ -316,11 +316,11 @@ img, video, iframe { max-width: 100%; height: auto; }
 }
 
 /* ---- Homepage: topics list ---- */
-.sg-main .sg-topics .sg-section { margin: 32px 0 14px; }
+.sg-main .sg-topics h2 { margin: 32px 0 12px; }
 
-.sg-section a { color: inherit; text-decoration: none; }
+.sg-topics h2 a { color: inherit; text-decoration: none; }
 
-.sg-section a:hover { color: var(--accent); }
+.sg-topics h2 a:hover { color: var(--accent); }
 
 .sg-topics-list {
   margin: 0;
