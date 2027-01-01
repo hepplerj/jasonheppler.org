@@ -15,6 +15,8 @@
   {{ end }}
 </div>
 
+<hr>
+
 <div class="sg-projects">
   {{ range where hugo.Data.dh_projects "featured" "ne" true }}
   <a href="{{ .url }}" class="sg-project" rel="noopener">
