@@ -15,9 +15,9 @@ just counts         # Refresh the post counts behind /tweets/
 just vendor-plot 0.6.19  # Rebuild the local copy of Observable Plot (needs Node)
 ```
 
-Cloudflare Pages builds and deploys every push to `main`. Its Hugo version is the `HUGO_VERSION` variable in the Cloudflare dashboard, set separately for production and preview; keep both in step with local Hugo. `.github/workflows/hugo.yml` is not what deploys the site.
+Cloudflare Pages builds and deploys every push to `main`. Its Hugo version is the `HUGO_VERSION` variable in the Cloudflare dashboard, set separately for production and preview; keep both in step with local Hugo.
 
-Hugo must be the extended edition, 0.158 or later. The live theme needs no Node; `package.json` is only for the old `big-sky` theme.
+Hugo must be the extended edition, 0.158 or later. The site needs no Node.
 
 ## Project board
 
@@ -44,26 +44,27 @@ The repository is also an Obsidian vault, so uncommitted drafts in `content/` ar
 
 `{{< books-year 2026 >}}` (or `{{< books-year year="2026" layout="list" >}}`) lists the books read that year from `content/books/`. Covers are `assets/images/books/<isbn>.jpg`.
 
-## Theme
+## Design & Templates
 
-`theme:` in `config.yaml` names the live theme, `windbreak`. The others in `themes/` are earlier designs or experiments; don't edit them for a change to the live site.
+The Windbreak design lives directly in the root `layouts/` and `assets/` directories (no `themes/` directory), configured in `hugo.yaml`.
 
-- `themes/windbreak/assets/stylesheets/windbreak.css`: all the CSS, plain, with no build step beyond minifying. Classes are prefixed `sg-`.
-- `themes/windbreak/assets/javascripts/sg-ui.js`: theme switch and accent color picker.
-- `themes/windbreak/layouts/partials/`: `sg-head`, `sg-header`, `sg-footer`, `sg-article` (posts), `sg-list` (post lists), and others.
-- `layouts/` at the root holds what every theme shares: feeds, search index, shortcodes, and the image render hook. A root template overrides a theme's template of the same name.
-- `assets/javascripts/hepp.js` at the root: ⌘/Ctrl shortcuts, vim keys, footnotes, and image zoom.
+- `assets/stylesheets/windbreak.css`: all the CSS, plain, with no build step beyond minifying. Classes are prefixed `sg-`.
+- `assets/javascripts/ui.js`: theme switch and accent color picker.
+- `assets/javascripts/hepp.js`: ⌘/Ctrl shortcuts, vim keys, footnotes, and image zoom.
+- `assets/javascripts/fastsearch.js`: ⌘K / `/` search overlay reading `/index.json`.
+- `layouts/partials/`: `head`, `header`, `footer`, `article` (posts), `list` (post lists), `toc`, and others.
+- `layouts/`: page templates, feeds, search index, shortcodes, and the image render hook.
 
-JavaScript libraries are committed as built, versioned files in `assets/javascripts/lib/`, not loaded from a CDN. Load one only on the pages that use it, as `themes/windbreak/layouts/page/tweets.html` does with Observable Plot.
+JavaScript libraries are committed as built, versioned files in `assets/javascripts/lib/`, not loaded from a CDN. Load one only on the pages that use it, as `layouts/page/tweets.html` does with Observable Plot.
 
 Dark mode follows the system through `prefers-color-scheme`, and the toggle pins it with `data-theme` on `<html>`. Colors in `windbreak.css` are written once, as `light-dark(light, dark)`; `data-theme` only sets `color-scheme`. Script that needs a color should use `var(--token)`, since reading a token returns the `light-dark()` text.
 
-Content also uses some class names from older themes that `windbreak.css` styles on purpose, such as `.masonry-grid`, `.teaching`, and `.ba-swatch`. Search `content/` before removing a style.
+Content also uses some class names from older themes that `windbreak.css` styles on purpose, such as `.masonry-grid` and `.ba-swatch`. Search `content/` before removing a style.
 
-Posts carry microformats (`h-entry`, `p-name`, `e-content`) and a hidden Bridgy link for posting to Bluesky. Keep them when editing `sg-article.html`.
+Posts carry microformats (`h-entry`, `p-name`, `e-content`) and a hidden Bridgy link for posting to Bluesky. Keep them when editing `article.html`.
 
 ## Feeds and search
 
 - RSS at `/feed.xml` (`layouts/_default/rss.xml`) and JSON Feed at `/feed.json` (`layouts/_default/list.jsonfeed`): the 20 newest posts from `blog` and `microblog`.
 - Posts also have a Markdown copy at `index.md` under their URL (`layouts/_default/single.markdown.md`).
-- ⌘K search reads `/index.json` (`layouts/_default/index.json`) with `static/js/fastsearch.js`. It covers `blog`, `microblog`, `page`, and root pages.
+- ⌘K search reads `/index.json` (`layouts/_default/index.json`) with `assets/javascripts/fastsearch.js`. It covers `blog`, `microblog`, `page`, and root pages.

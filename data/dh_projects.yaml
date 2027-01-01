@@ -1,10 +1,17 @@
 # Digital & Public History projects — displayed on the /research/ page
-# image: thumbnail in static/assets/images/ (portfolio_*.webp)
+# image: thumbnail in static/assets/images/
+
+- title: "Governing Ground"
+  desc: "A digital history of the Sagebrush Rebellions: the recurring movements, from the 1930s to the present, over the transfer, ownership, and control of federal lands."
+  url: "https://governingground.org"
+  image: "govground-preview.jpg"
+  featured: true
 
 - title: "Westward"
-  desc: "An endless scroll of public-domain photographs of the American West."
+  desc: "An endless scroll of public-domain photographs of the American West drawn from public repositories."
   url: "https://westward.jasonheppler.org"
-  image: "portfolio_westward.webp"
+  image: "westward-preview.webp"
+  featured: true
 
 - title: "Mapping Private Investigations"
   desc: "Mapping the operations, agents, and impact of the Pinkerton National Detective Agency across the United States."

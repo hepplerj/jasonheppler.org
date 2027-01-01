@@ -1,6 +1,6 @@
-{{- $.Scratch.Add "index" slice -}}
-{{- range where .Site.RegularPages ".Section" "in" (slice "blog" "microblog" "page" "") -}}
-    {{- $.Scratch.Add "index" (dict
+{{- $index := slice -}}
+{{- range where site.RegularPages ".Section" "in" (slice "blog" "microblog" "page" "") -}}
+    {{- $index = $index | append (dict
         "title"     (.Title | htmlUnescape)
         "permalink" .Permalink
         "section"   (.Section | title)
@@ -8,4 +8,4 @@
         "date"      (cond .Date.IsZero "" (.Date.Format "Jan 2006"))
     ) -}}
 {{- end -}}
-{{- $.Scratch.Get "index" | jsonify -}}
+{{- $index | jsonify -}}

@@ -17,17 +17,10 @@ My goal here is to create a light-weight website that reduces data transfer. To 
 7. Limits the amount of light emitted by the screen.
 8. Optimizes and limits the use of custom fonts. 
 
-<div class="metrics_container">
-  <div class="metrics-left">
-    <div class="metrics_container_item">
-      <img class="metrics__img" src="/assets/images/bolt.svg" alt="Saved energy while browsing on this website">
-    </div>
-    <p>This page uses ~<strong>3.8kb</strong> of data. You've generated around <strong>0.31g</strong> of CO2 by visiting.</p>
-  </div>
-  <div class="metrics-right">
-    <p>If this website received 10,000 visitors per month (far, far less than I usually get even in a year) that'd be the equivalent of 37.06kg of CO2. That's about as much CO2 as boiling 5,022 cups of coffee. Put another way, this website emits the amount of carbon that a single tree absorbs in a year.</p>
-  </div>
-</div>
+<aside>
+  <p>This page uses ~<strong>3.8kb</strong> of data. You've generated around <strong>0.31g</strong> of CO2 by visiting.</p>
+  <p>If this website received 10,000 visitors per month (far, far less than I usually get even in a year) that'd be the equivalent of 37.06kg of CO2. That's about as much CO2 as boiling 5,022 cups of coffee. Put another way, this website emits the amount of carbon that a single tree absorbs in a year.</p>
+</aside>
 
 While we can take individual steps to reduce our own impact on the planet,
 don't mistake our individual consumer choices as an [overall solution to the

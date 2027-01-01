@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{ .Content }}
+
+{{ with index (sort (where (where site.RegularPages "Section" "publications") ".Params.image" "ne" nil) ".Params.year" "desc") 0 }}
+<article class="sg-card sg-card--featured">
+  <a href="{{ .RelPermalink }}" class="sg-card-cover" tabindex="-1" aria-hidden="true">
+    <img src="/assets/images/{{ .Params.image }}" alt="" loading="lazy" decoding="async">
+  </a>
+  <div class="sg-card-body">
+    <p class="sg-card-title"><a href="{{ .RelPermalink }}"><em>{{ .Title }}</em></a></p>
+    <p class="sg-card-meta">{{ .Params.publisher }} · {{ .Params.year }}</p>
+    {{ with .Params.short_quote }}
+    <blockquote class="sg-card-quote">
+      <p>&ldquo;{{ .text }}&rdquo;</p>
+      <cite>{{ .author }}, {{ with .url }}<a href="{{ . }}">{{ end }}<em>{{ .publication }}</em>{{ with .url }}</a>{{ end }}</cite>
+    </blockquote>
+    {{ end }}
+  </div>
+</article>
+{{ end }}
+
+{{ with site.Taxonomies.tags.Alphabetical }}
+<section class="sg-topics" aria-labelledby="sg-topics-heading">
+  <h2 id="sg-topics-heading"><a href="/tags/">Topics</a></h2>
+  <p class="sg-topics-list">
+    {{- range $i, $t := . -}}
+      {{- if $i }}<span class="sg-topics-sep">,</span> {{ end -}}
+      <a href="{{ $t.Page.RelPermalink }}">{{ $t.Page.Title | humanize | lower }}</a>
+    {{- end -}}
+  </p>
+</section>
+{{ end }}
+
+<p class="sg-follow sg-home-follow">Follow me via <a href="/feed.xml">RSS</a>, <a href="{{ site.Params.social.mastodon }}" rel="me">Mastodon</a>, <a href="{{ site.Params.social.microblog }}" rel="me">micro.blog</a>, or <a href="{{ site.Params.social.bluesky }}" rel="me">Bluesky</a>, or find more links on <a href="/about/">About</a>.</p>
+{{ end }}
