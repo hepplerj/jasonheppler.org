@@ -1,12 +1,12 @@
-{{- $pages := (where .Site.RegularPages "Type" "in" (slice "blog" "microblog")).ByDate.Reverse | first 20 -}}
+{{- $pages := (where site.RegularPages "Type" "in" (slice "blog" "microblog")).ByDate.Reverse | first 20 -}}
 {
   "version": "https://jsonfeed.org/version/1.1",
-  "title": {{ .Site.Title | jsonify }},
-  "home_page_url": {{ .Site.BaseURL | jsonify }},
+  "title": {{ site.Title | jsonify }},
+  "home_page_url": {{ site.BaseURL | jsonify }},
   "feed_url": {{ (.OutputFormats.Get "JSONFeed").Permalink | jsonify }},
-  {{ with .Site.Params.description }}"description": {{ . | jsonify }},
+  {{ with site.Params.description }}"description": {{ . | jsonify }},
   {{ end -}}
-  "authors": [{"name": {{ .Site.Params.Author.name | jsonify }}}],
+  "authors": [{"name": {{ site.Params.Author.name | jsonify }}}],
   "items": [
     {{- range $i, $page := $pages }}
     {{- if $i }},{{ end }}
